@@ -1,0 +1,24 @@
+---
+import Photo from '@/features/photos/Photo.astro';
+
+interface Props {
+  kicker: string;
+  title: string;
+  lede: string;
+  photo: string;
+}
+const { kicker, title, lede, photo } = Astro.props;
+---
+
+<header class="wm-top">
+  <div class="wm-id">
+    <p class="kick">{kicker}</p>
+    <h1>{title}</h1>
+    <p class="wm-lede">{lede}</p>
+  </div>
+  <div class="wm-figs">
+    <figure class="wm-fig">
+      <Photo id={photo} where="working-with-me/header" sizes="(max-width:640px) 40vw, 24vw" eager />
+    </figure>
+  </div>
+</header>

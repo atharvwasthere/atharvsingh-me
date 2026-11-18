@@ -1,0 +1,42 @@
+{
+  "groups": [
+    {
+      "id": "keep",
+      "label": "Lines worth keeping"
+    },
+    {
+      "id": "said",
+      "label": "Said to him"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "feelings",
+      "group": "keep",
+      "line": "I just have a lot of feelings.",
+      "still": "7d9c0f89"
+    },
+    {
+      "id": "stella",
+      "group": "keep",
+      "line": "I don’t want Stella back, okay?",
+      "source": "How I Met Your Mother",
+      "still": "f-528ef19f_f1_t1.2s"
+    },
+    {
+      "id": "timing",
+      "group": "keep",
+      "line": "If you have chemistry, you only need one other thing. — What’s that? — Timing. — But timing’s a bitch.",
+      "source": "How I Met Your Mother",
+      "still": "x-96561983",
+      "credit": "@scenesofhimym"
+    },
+    {
+      "id": "therapist",
+      "group": "said",
+      "line": "smart to tu hai / therapist banja",
+      "still": "f7195a8b",
+      "hand": true
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+---
+import '@/styles/base.css';
+import '@/features/photos/photos.css';
+import Seo from '@/features/seo/Seo.astro';
+import Footer from '@/features/site/Footer.astro';
+import serif from '@/assets/fonts/GeistSerif-Variable.woff2?url';
+import sans from '@/assets/fonts/Satoshi-Variable.woff2?url';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  type?: 'profile' | 'website';
+  jsonld: object;
+  bodyClass: string;
+  skipTo?: string;
+  home?: boolean;
+}
+const { bodyClass, skipTo = '#main', home = false, ...seo } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <Seo {...seo} />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href={skipTo}>Skip to content</a>
+    <slot />
+    <Footer home={home} />
+    <script>
+      import '@/shared/islands';
+    </script>
+  </body>
+</html>

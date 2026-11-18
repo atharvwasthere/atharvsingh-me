@@ -1,0 +1,48 @@
+{
+  "clusters": [
+    {
+      "main": {
+        "id": "7a1a4532",
+        "sizes": "(max-width:599px) 56vw, (max-width:1023px) 30vw, 19vw"
+      },
+      "detail": {
+        "id": "c6fc6bdf",
+        "sizes": "(max-width:599px) 24vw, (max-width:1023px) 20vw, 9vw"
+      }
+    },
+    {
+      "main": {
+        "id": "8c402ab9",
+        "sizes": "(max-width:599px) 56vw, (max-width:1023px) 30vw, 19vw"
+      },
+      "detail": {
+        "id": "9bd21bb8",
+        "sizes": "(max-width:599px) 24vw, (max-width:1023px) 20vw, 9vw"
+      }
+    },
+    {
+      "main": {
+        "id": "4439d970",
+        "sizes": "(max-width:599px) 56vw, (max-width:1023px) 30vw, 19vw"
+      },
+      "detail": {
+        "id": "c94164a8",
+        "sizes": "(max-width:599px) 24vw, (max-width:1023px) 20vw, 9vw"
+      }
+    },
+    {
+      "main": {
+        "id": "f-8df8d8e3_f1_t0.0s"
+      },
+      "detail": {
+        "id": "f-4cba4807_f1_t16.8s"
+      }
+    },
+    {
+      "main": {
+        "id": "ed87f77f",
+        "sizes": "(max-width:599px) 34vw, (max-width:1023px) 14vw, 8vw"
+      }
+    }
+  ]
+}

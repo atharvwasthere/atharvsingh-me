@@ -1,0 +1,236 @@
+{
+  "lede": "Films and shows he goes back to. Not a ranking.",
+  "credit": "Posters and key art © their studios and distributors, shown small as a reference to the work. Files supplied by Atharv; sources listed in the site’s poster notes.",
+  "featured": [
+    {
+      "slug": "serendipity",
+      "title": "Serendipity",
+      "meta": "2001 · film",
+      "note": "could watch a billion times",
+      "art": {
+        "key": "posters/serendipity",
+        "width": 700,
+        "height": 394,
+        "alt": "Serendipity, key art",
+        "sizes": "(max-width:767px) 92vw, 52vw",
+        "bigWidth": 1400
+      }
+    },
+    {
+      "slug": "the-martian",
+      "title": "The Martian",
+      "meta": "2015 · film",
+      "art": {
+        "key": "posters/the-martian",
+        "width": 700,
+        "height": 393,
+        "alt": "The Martian, key art",
+        "sizes": "(max-width:767px) 76vw, 37vw",
+        "bigWidth": 1000
+      }
+    },
+    {
+      "slug": "severance",
+      "title": "Severance",
+      "meta": "2022– · series",
+      "art": {
+        "key": "posters/severance",
+        "width": 700,
+        "height": 998,
+        "alt": "Severance, poster",
+        "sizes": "(max-width:767px) 44vw, 22vw",
+        "bigWidth": 1000
+      }
+    },
+    {
+      "slug": "oppenheimer",
+      "title": "Oppenheimer",
+      "meta": "2023 · film",
+      "art": {
+        "key": "posters/oppenheimer-wide",
+        "width": 700,
+        "height": 394,
+        "alt": "Oppenheimer, key art",
+        "sizes": "(max-width:767px) 60vw, 37vw",
+        "bigWidth": 1400
+      }
+    },
+    {
+      "slug": "love-rosie",
+      "title": "Love, Rosie",
+      "meta": "2014 · film",
+      "art": {
+        "key": "posters/love-rosie",
+        "width": 700,
+        "height": 998,
+        "alt": "Love, Rosie, poster",
+        "sizes": "(max-width:767px) 30vw, 14vw",
+        "bigWidth": 1000
+      }
+    }
+  ],
+  "rest": [
+    {
+      "slug": "27-dresses",
+      "title": "27 Dresses",
+      "meta": "2008 · film",
+      "tone": "paper"
+    },
+    {
+      "slug": "about-fate",
+      "title": "About Fate",
+      "meta": "2022 · film",
+      "art": {
+        "key": "posters/about-fate",
+        "width": 700,
+        "height": 933,
+        "alt": "About Fate, poster",
+        "sizes": "(max-width:767px) 140px, 210px",
+        "bigWidth": 1086
+      }
+    },
+    {
+      "slug": "forgetting-sarah-marshall",
+      "title": "Forgetting Sarah Marshall",
+      "meta": "2008 · film",
+      "art": {
+        "key": "posters/forgetting-sarah-marshall",
+        "width": 700,
+        "height": 394,
+        "alt": "Forgetting Sarah Marshall, key art",
+        "sizes": "(max-width:767px) 260px, 420px",
+        "bigWidth": 1400
+      }
+    },
+    {
+      "slug": "anjaana-anjaani",
+      "title": "Anjaana Anjaani",
+      "meta": "2010 · film",
+      "tone": "rust"
+    },
+    {
+      "slug": "3-body-problem",
+      "title": "3 Body Problem",
+      "meta": "2024– · series",
+      "art": {
+        "key": "posters/3-body-problem",
+        "width": 700,
+        "height": 998,
+        "alt": "3 Body Problem, poster",
+        "sizes": "(max-width:767px) 140px, 210px",
+        "bigWidth": 1000
+      }
+    },
+    {
+      "slug": "the-proposal",
+      "title": "The Proposal",
+      "meta": "2009 · film",
+      "art": {
+        "key": "posters/the-proposal",
+        "width": 700,
+        "height": 998,
+        "alt": "The Proposal, poster",
+        "sizes": "(max-width:767px) 140px, 210px",
+        "bigWidth": 1000
+      }
+    },
+    {
+      "slug": "the-fall-guy",
+      "title": "The Fall Guy",
+      "meta": "2024 · film",
+      "art": {
+        "key": "posters/the-fall-guy",
+        "width": 700,
+        "height": 998,
+        "alt": "The Fall Guy, poster",
+        "sizes": "(max-width:767px) 140px, 210px",
+        "bigWidth": 1000
+      }
+    },
+    {
+      "slug": "upgraded",
+      "title": "Upgraded",
+      "meta": "2024 · film",
+      "tone": "paper"
+    },
+    {
+      "slug": "one-night-only",
+      "title": "One Night Only",
+      "meta": "2026 · film",
+      "tbc": true,
+      "tone": "bay"
+    },
+    {
+      "slug": "silo",
+      "title": "Silo",
+      "meta": "2023– · series",
+      "art": {
+        "key": "posters/silo",
+        "width": 700,
+        "height": 394,
+        "alt": "Silo, key art",
+        "sizes": "(max-width:767px) 260px, 420px",
+        "bigWidth": 1400
+      }
+    },
+    {
+      "slug": "masters-of-the-air",
+      "title": "Masters of the Air",
+      "meta": "2024 · miniseries",
+      "art": {
+        "key": "posters/masters-of-the-air-wide",
+        "width": 700,
+        "height": 394,
+        "alt": "Masters of the Air, key art",
+        "sizes": "(max-width:767px) 260px, 420px",
+        "bigWidth": 1400
+      }
+    },
+    {
+      "slug": "the-lincoln-lawyer",
+      "title": "The Lincoln Lawyer",
+      "meta": "2022– · series",
+      "tbc": true,
+      "art": {
+        "key": "posters/the-lincoln-lawyer",
+        "width": 700,
+        "height": 999,
+        "alt": "The Lincoln Lawyer, poster",
+        "sizes": "(max-width:767px) 140px, 210px",
+        "bigWidth": 1050
+      }
+    },
+    {
+      "slug": "dunkirk",
+      "title": "Dunkirk",
+      "meta": "2017 · film",
+      "art": {
+        "key": "posters/dunkirk",
+        "width": 700,
+        "height": 998,
+        "alt": "Dunkirk, poster",
+        "sizes": "(max-width:767px) 140px, 210px",
+        "bigWidth": 1000
+      }
+    },
+    {
+      "slug": "top-gun",
+      "title": "Top Gun",
+      "meta": "year · film",
+      "tbc": true,
+      "tone": "ochre"
+    },
+    {
+      "slug": "mission-impossible",
+      "title": "Mission: Impossible",
+      "meta": "1996– · film series",
+      "tone": "paper"
+    },
+    {
+      "slug": "lucifer",
+      "title": "Lucifer",
+      "meta": "2016–2021 · series",
+      "tone": "bay"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+/* The R6 shelf, made real: each dashed rectangle is one quote. Without JavaScript every quote is listed below it. */
+.shelf-r button.sl{background:none;padding:0;cursor:pointer;position:relative;color:var(--ink);transition:border-color .16s,background-color .16s,transform .2s var(--ease)}
+.shelf-r button.sl::before{content:"";position:absolute;inset:-6px -5px 0}
+.shelf-r button.sl:hover,.shelf-r button.sl:focus-visible,.shelf-r button.sl[aria-expanded=true]{border-style:solid;border-color:var(--ink);background:rgba(42,27,17,.06)}
+.shelf-r button.sl[aria-expanded=true]{background:var(--ink)}
+.shelf-r button.sl:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.shelf-out{margin-top:52px;display:grid;gap:28px;text-align:left}
+.sq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);column-gap:var(--gap);align-items:center;margin:0}
+.sq blockquote{margin:0;grid-column:1}
+.sq-l{font:400 clamp(1.45rem,1.1rem + 1.4vw,2.3rem)/1.12 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.sq-l::before{content:"“"}
+.sq-l::after{content:"”"}
+.sq-hand .sq-l{font-family:var(--hand,'Nanum Pen Script',cursive);font-size:clamp(1.9rem,1.4rem + 1.8vw,2.9rem);color:#2337C6;letter-spacing:0}
+.sq-src{grid-column:1;margin-top:8px;font-size:.875rem;color:var(--ink-3)}
+.sq-st{grid-column:2;grid-row:1/3;transform:rotate(1.5deg)}
+.sq:nth-child(even) .sq-st{transform:rotate(-1.5deg)}
+.shelf.is-ready .shelf-out{min-height:10.5rem;gap:0}
+.shelf.is-ready .sq{display:none}
+.shelf.is-ready .sq.is-open{display:grid;animation:sq-in .22s ease both}
+@keyframes sq-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:599px){
+ .sq{grid-template-columns:1fr}
+ .sq-st{grid-column:1;grid-row:auto;width:min(100%,260px);margin-top:14px}
+}
+@media (prefers-reduced-motion:reduce){.shelf.is-ready .sq.is-open{animation:none}
+}

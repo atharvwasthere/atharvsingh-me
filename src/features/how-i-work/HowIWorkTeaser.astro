@@ -1,0 +1,21 @@
+---
+import './how-i-work.css';
+import type { HowIWork } from '@/content/schema';
+
+interface Props {
+  home: HowIWork['home'];
+}
+const { home } = Astro.props;
+---
+
+<section class="ch how7" id="how" aria-labelledby="how-h">
+  <div class="wrap how7-in">
+    <h2 id="how-h">How I work</h2>
+    <ul class="how7-q">
+      {home.questions.map((q) => <li><h3>{q}</h3></li>)}
+    </ul>
+    <p class="how7-go">
+      <a class="go" href={home.cta.href}>{home.cta.label} <span aria-hidden="true">→</span></a>
+    </p>
+  </div>
+</section>

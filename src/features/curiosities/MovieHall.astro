@@ -1,0 +1,86 @@
+---
+import { mediaUrl } from '@/shared/media';
+import type { Film, Films } from '@/content/schema';
+
+interface Props {
+  films: Films;
+}
+const { films } = Astro.props;
+const note = films.featured.find((f) => f.note);
+
+const tile = (film: Film, index: number) => {
+  const art = film.art;
+  const ratio = art ? art.width / art.height : 0;
+  return {
+    film,
+    art,
+    cls: art ? ['hf-t', 'has-p', ratio > 1 ? 'hf-wide' : 'hf-tall'] : ['hf-t', `hf-${film.tone}`, 'hf-type'],
+    style: art ? `--ar:${ratio.toFixed(4)};--i:${index}` : `--i:${index}`,
+    srcset: art
+      ? `${mediaUrl(`${art.key}-350.webp`)} 350w, ${mediaUrl(`${art.key}-700.webp`)} 700w, ${mediaUrl(`${art.key}-1400.webp`)} ${art.bigWidth}w`
+      : '',
+  };
+};
+const featured = films.featured.map((f, i) => tile(f, i));
+const rest = films.rest.map((f, i) => tile(f, i + films.featured.length));
+---
+
+<div class="hf" aria-labelledby="hf-h">
+  <div class="hf-head">
+    <h3 id="hf-h">Hall of fame</h3>
+    <p>{films.lede}</p>
+  </div>
+  <div class="hf-stage">
+    <ul class="hf-feat">
+      {
+        featured.map(({ film, art, cls, style, srcset }) => (
+          <li class:list={cls} style={style}>
+            {art && (
+              <img src={mediaUrl(`${art.key}-350.webp`)} srcset={srcset} sizes={art.sizes} width={art.width} height={art.height} alt={art.alt} loading="lazy" decoding="async" />
+            )}
+            <span class="hf-meta">
+              <b>{film.title}</b> {film.meta}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+    {
+      note && (
+        <p class="hf-his">
+          <span class="sr">His note on {note.title}: </span>“{note.note}”
+          <span class="hf-his-k" aria-hidden="true">
+            his words, on {note.title}
+          </span>
+        </p>
+      )
+    }
+  </div>
+  <div class="hf-strip" tabindex="0" role="region" aria-label="More favourites, scrolls sideways">
+    <ul class="hf-rest">
+      {
+        rest.map(({ film, art, cls, style, srcset }) => (
+          <li class:list={cls} style={style}>
+            {art ? (
+              <img src={mediaUrl(`${art.key}-350.webp`)} srcset={srcset} sizes={art.sizes} width={art.width} height={art.height} alt={art.alt} loading="lazy" decoding="async" />
+            ) : (
+              <span class="hf-word" aria-hidden="true">
+                {film.title}
+              </span>
+            )}
+            <span class="hf-meta">
+              <b>{film.title}</b> {film.meta}
+              {film.tbc && (
+                <>
+                  {' '}
+                  <span class="tbc">tbc</span>
+                </>
+              )}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <p class="hf-credit">{films.credit}</p>
+</div>

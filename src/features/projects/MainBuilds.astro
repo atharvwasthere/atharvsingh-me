@@ -1,0 +1,29 @@
+---
+import Tbc from '@/shared/Tbc.astro';
+import type { Projects } from '@/content/schema';
+
+interface Props {
+  builds: Projects['builds'];
+  more: string;
+}
+const { builds, more } = Astro.props;
+---
+
+<section class="wrap pe-wrap" aria-labelledby="pe-h">
+  <h2 id="pe-h" class="pj-h2">Main builds</h2>
+  <div class="pe-list">
+    {
+      builds.map((b) => (
+        <article class={`pe pe-${b.key}`} id={b.key}>
+          <h3>{b.name}</h3>
+          <p class="pe-what">{b.what}</p>
+          {b.facts.length > 0 && (
+            <ul>{b.facts.map((f) => <li>{f.text}{f.link && <a href={f.link.href}>{f.link.label}</a>}</li>)}</ul>
+          )}
+          <p class="pe-l">{'tbc' in b.link ? <Tbc text={b.link.tbc} /> : <a href={b.link.href}>{b.link.label} <span aria-hidden="true">↗</span></a>}</p>
+        </article>
+      ))
+    }
+  </div>
+  <p class="pe-more">{more} <a href="/work/">the work page</a>.</p>
+</section>

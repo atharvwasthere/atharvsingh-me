@@ -1,0 +1,19 @@
+{
+  "id": "nights",
+  "placeholder": true,
+  "dark": true,
+  "spreads": [
+    {
+      "desktop": { "h": 44, "slots": [
+        { "photoId": "207f8754", "x": 0, "y": 0, "w": 30, "h": 44 },
+        { "photoId": "08433ff2", "x": 34, "y": 0, "w": 32, "h": 36 },
+        { "photoId": "400cb4f4", "x": 70, "y": 4, "w": 30, "h": 40 }
+      ] },
+      "phone": { "h": 138, "slots": [
+        { "photoId": "207f8754", "x": 0, "y": 0, "w": 58, "h": 96 },
+        { "photoId": "400cb4f4", "x": 62, "y": 14, "w": 38, "h": 64 },
+        { "photoId": "08433ff2", "x": 20, "y": 100, "w": 80, "h": 38 }
+      ] }
+    }
+  ]
+}

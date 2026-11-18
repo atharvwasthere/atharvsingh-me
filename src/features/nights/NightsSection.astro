@@ -1,0 +1,60 @@
+---
+import './nights.css';
+import './light-map.css';
+import Composition from '@/features/photos/Composition.astro';
+import Photo from '@/features/photos/Photo.astro';
+import type { Composition as CompositionData, Lights } from '@/content/schema';
+
+interface Props {
+  lights: Lights;
+  before: CompositionData;
+  after: CompositionData;
+}
+const { lights, before, after } = Astro.props;
+const points = lights.reduce((sum, photo) => sum + photo.pts.length, 0);
+---
+
+<section class="ch nights" id="nights" aria-labelledby="nights-h">
+  <div class="wrap">
+    <div class="ni-open">
+      <figure class="ni-slab">
+        <Photo id="ea43db90-slab" where="home/nights/slab" sizes="(max-width:599px) 37vw, (max-width:1023px) 29vw, 21vw" />
+      </figure>
+      <div class="ni-t"><h2 id="nights-h">Night, mapped in light.</h2></div>
+    </div>
+  </div>
+  <Composition composition={before} where="home/nights" />
+  <div class="wrap">
+    <div class="lt" id="lights" data-island="light-map" data-on="visible">
+      <div class="lt-txt">
+        <h3>Every light, from {lights.length} night photos</h3>
+        <p class="lt-say">
+          Each dot is a light from one of {lights.length} night photos. Pick one to open the night it came from.
+        </p>
+        <fieldset class="seg seg-n">
+          <legend class="sr">Arrangement</legend>
+          <label><input type="radio" name="ltm" value="stack" checked /><span>All at once</span></label>
+          <label><input type="radio" name="ltm" value="apart" /><span>One per photo</span></label>
+        </fieldset>
+        <p class="lt-count" id="lt-count">{points} points from {lights.length} photos.</p>
+      </div>
+      <div class="lt-field" id="lt-field" aria-hidden="true">
+        <div class="lt-ph" id="lt-ph"></div>
+        <canvas id="lt-cv"></canvas>
+        <p class="lt-cap" id="lt-cap"></p>
+      </div>
+      <ul class="lt-th" id="lt-th" aria-label={`The ${lights.length} photos the lights come from`}>
+        {
+          lights.map((photo, i) => (
+            <li>
+              <button type="button" data-i={i} aria-pressed="false" aria-label={`${photo.note}, ${photo.pts.length} lights`}>
+                <span class="lt-tile" />
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <Composition composition={after} where="home/nights-after" />
+</section>

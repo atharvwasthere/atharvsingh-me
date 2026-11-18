@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SubBar from '@/features/site/SubBar.astro';
+import RecruiterHeader from '@/features/recruiter/RecruiterHeader.astro';
+import Numbers from '@/features/recruiter/Numbers.astro';
+import Results from '@/features/recruiter/Results.astro';
+import Experience from '@/features/recruiter/Experience.astro';
+import Cases from '@/features/recruiter/Cases.astro';
+import RecruiterProjects from '@/features/recruiter/RecruiterProjects.astro';
+import Skills from '@/features/recruiter/Skills.astro';
+import Education from '@/features/recruiter/Education.astro';
+import Contact from '@/features/recruiter/Contact.astro';
+import '@/styles/pages-shared.css';
+import '@/features/recruiter/recruiter.css';
+import { projects, site, work } from '@/content';
+import { workGraph } from '@/features/seo/jsonld';
+
+const { page } = work;
+---
+
+<BaseLayout {...site.seo.work} path="/work/" jsonld={workGraph()} bodyClass="pg pg-work">
+  <SubBar current="work" />
+  <main id="main" class="wrap rw">
+    <RecruiterHeader kicker={page.kicker} person={site.person} links={site.links} />
+    <Numbers numbers={page.numbers} />
+    <Results note={page.resultsNote} results={page.results} />
+    <Experience employers={work.employers} />
+    <Cases />
+    <RecruiterProjects builds={projects.builds} />
+    <Skills skills={page.skills} note={page.skillsNote} />
+    <Education education={page.education} />
+    <Contact />
+  </main>
+</BaseLayout>

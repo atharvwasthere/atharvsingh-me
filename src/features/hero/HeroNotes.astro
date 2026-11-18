@@ -1,0 +1,18 @@
+---
+import type { Site } from '@/content/schema';
+
+interface Props {
+  notes: Site['heroNotes'];
+}
+const { notes } = Astro.props;
+---
+
+<div class="mg-layer" id="mg-layer" data-island="hero-marks" data-on="idle">
+  {
+    notes.map((n) => (
+      <p class="mg-n" id={`mg-${n.id}`} role="note" data-style={n.style} data-place={n.place}>
+        {n.note}
+      </p>
+    ))
+  }
+</div>

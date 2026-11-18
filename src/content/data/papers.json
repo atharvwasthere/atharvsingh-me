@@ -1,0 +1,49 @@
+{
+  "note": {
+    "tbc": "Atharv to confirm whether The Other Half of Caching is the Memcache post"
+  },
+  "papers": [
+    {
+      "title": "Scaling Memcache at Facebook",
+      "venue": "NSDI ’13",
+      "url": "https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala",
+      "status": "next"
+    },
+    {
+      "title": "TAO: Facebook’s Distributed Data Store for the Social Graph",
+      "venue": "USENIX ATC ’13",
+      "url": "https://www.usenix.org/conference/atc13/technical-sessions/presentation/bronson",
+      "status": "next"
+    },
+    {
+      "title": "Dapper, a Large-Scale Distributed Systems Tracing Infrastructure",
+      "venue": "Google, 2010",
+      "url": "https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/",
+      "status": "next"
+    },
+    {
+      "title": "Life Beyond Distributed Transactions",
+      "venue": "Helland, CIDR ’07",
+      "url": "https://www.cidrdb.org/cidr2007/papers/cidr07p15.pdf",
+      "status": "next"
+    },
+    {
+      "title": "The Tail at Scale",
+      "venue": "CACM ’13",
+      "url": "https://cacm.acm.org/research/the-tail-at-scale/",
+      "status": "next"
+    },
+    {
+      "title": "In Search of an Understandable Consensus Algorithm (Raft)",
+      "venue": "USENIX ATC ’14",
+      "url": "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
+      "status": "next"
+    },
+    {
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM)",
+      "venue": "SOSP ’23",
+      "url": "https://arxiv.org/abs/2309.06180",
+      "status": "next"
+    }
+  ]
+}

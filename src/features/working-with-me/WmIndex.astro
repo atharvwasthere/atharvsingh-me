@@ -1,0 +1,12 @@
+---
+import type { HowIWork } from '@/content/schema';
+
+interface Props {
+  groups: HowIWork['page']['groups'];
+}
+const { groups } = Astro.props;
+---
+
+<nav class="wm-idx" aria-label="Questions on this page">
+  <ol>{groups.map((g) => <li><span class="wm-gk">{g.label}</span>{g.questions.map((q) => <a href={`#${q.id}`}>{q.short}</a>)}</li>)}</ol>
+</nav>

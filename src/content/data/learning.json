@@ -1,0 +1,26 @@
+{
+  "approach": "Build a naive version first, hit the real bottleneck, read the paper that solves it, then reimplement and measure.",
+  "background": "No prior ML background.",
+  "path": [
+    {
+      "step": "nanoGPT, built from scratch",
+      "status": null
+    },
+    {
+      "step": "KV cache",
+      "status": null
+    },
+    {
+      "step": "PagedAttention",
+      "status": null
+    },
+    {
+      "step": "Batching",
+      "status": null
+    },
+    {
+      "step": "Reimplement and measure",
+      "status": null
+    }
+  ]
+}

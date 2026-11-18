@@ -1,0 +1,58 @@
+---
+import './quotes-shelf.css';
+import Photo from '@/features/photos/Photo.astro';
+import type { Quotes } from '@/content/schema';
+
+interface Props {
+  quotes: Quotes;
+}
+const { quotes } = Astro.props;
+const groups = quotes.groups.map((group) => ({
+  ...group,
+  quotes: quotes.quotes.filter((q) => q.group === group.id),
+}));
+---
+
+<div class="shelf" aria-labelledby="shelf-h" data-island="quotes-shelf" data-on="visible">
+  <h3 id="shelf-h" class="sr">Lines and things said to him</h3>
+  <ul class="shelf-r">
+    {
+      groups.map((group) => (
+        <li>
+          {group.quotes.map((q, i) => (
+            <button
+              type="button"
+              class="sl"
+              aria-expanded="false"
+              aria-controls={`q-${q.id}`}
+              aria-label={`${group.label}, ${i + 1} of ${group.quotes.length}`}
+            />
+          ))}
+          <b>{group.label}</b>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="shelf-out">
+    {
+      quotes.quotes.map((q) => (
+        <figure class:list={['sq', { 'sq-hand': q.hand }]} id={`q-${q.id}`}>
+          <blockquote>
+            <p class="sq-l">{q.line}</p>
+          </blockquote>
+          {(q.source || q.credit) && (
+            <figcaption class="sq-src">
+              {q.source}
+              {q.credit && <span class="sq-cr">{q.source ? ' · ' : ''}via {q.credit}</span>}
+            </figcaption>
+          )}
+          {q.still && (
+            <div class="sq-st">
+              <Photo id={q.still} where={`home/quotes/${q.id}`} sizes="(max-width:599px) 80vw, 320px" />
+            </div>
+          )}
+        </figure>
+      ))
+    }
+  </div>
+</div>

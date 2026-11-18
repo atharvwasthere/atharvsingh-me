@@ -1,0 +1,141 @@
+{
+  "home": {
+    "intro": "Started UI-first. Fell in love with scaling. Now solving distributed backend problems.",
+    "links": [
+      { "label": "For recruiters: the case studies, drawn out", "href": "/work/" },
+      { "label": "Projects and side builds", "href": "/projects/" }
+    ]
+  },
+  "employers": [
+    {
+      "id": "powerplay",
+      "name": "Powerplay",
+      "logo": "powerplay",
+      "when": "Currently",
+      "role": "Full Stack & Applied AI Engineer",
+      "dates": "Since 23 Jun 2026",
+      "pageRole": "Full Stack & Applied AI Engineer · since 23 Jun 2026",
+      "what": "Series B construction-tech company, backed by Accel and Surge. Procurement and cash-flow infrastructure on top of project-management software.",
+      "pageWhat": "Series B construction-tech company (backed by Accel and Surge). Procurement and cash-flow infrastructure on top of project-management software.",
+      "homeBullets": [
+        {
+          "text": "The Drive bulk download service.",
+          "link": { "label": "Write-up", "href": "https://blogs.atharvsingh.me/blog/how-i-designed-a-bulk-download-system-that-could-actually-scale" }
+        },
+        { "text": "Backend workflows, exports and reports." },
+        { "text": "Production debugging and ownership." }
+      ],
+      "items": [
+        {
+          "key": "bulk-download",
+          "featured": true,
+          "title": "Bulk download service (owner)",
+          "metric": "283 MB peak for a 2.86 GB zip · 346 s → 152 s",
+          "detail": "Inherited a weak first pass. Streamed S3 objects through archiver into an S3 multipart upload so nothing touches disk (peak memory 283 MB for a 2.86 GB request). Hit the 900 s Lambda limit, so fanned out over SQS: a 50-file / 7.4 GB job went from ~346 s serial to 152 s across 3 workers. Replaced a check-then-act completion trigger with two atomic DynamoDB counters plus a conditional per-chunk write in one TransactWriteItems, so SQS redelivery can't double-count.",
+          "post": "https://blogs.atharvsingh.me/blog/how-i-designed-a-bulk-download-system-that-could-actually-scale"
+        },
+        {
+          "key": "requirements",
+          "featured": true,
+          "title": "Business requirement tickets",
+          "metric": "~7 days → 2 days turnaround",
+          "detail": "Picks up 30–35 business requirement tickets a sprint; turnaround dropped from about 7 days to 2."
+        },
+        {
+          "key": "clickhouse",
+          "title": "ClickHouse inventory export",
+          "metric": "page size ×10, scans collapsed",
+          "detail": "Found a CTE re-materialised on every page (rows read stayed flat regardless of offset), then raised page size 10× to collapse the scan count."
+        },
+        {
+          "key": "excel-export",
+          "title": "Excel report export rework",
+          "metric": "streamed, not buffered",
+          "detail": "Streams rows instead of buffering the workbook, plus query fixes across report generators."
+        },
+        {
+          "key": "index-sync",
+          "title": "MongoDB index sync",
+          "metric": "release vs quarterly",
+          "detail": "Revamped default:create:indexes into a minimal release command and a quarterly default:sync:indexes report (with --apply)."
+        },
+        { "key": "uom", "title": "Script → product feature", "detail": "Turned a recurring UOM-change ticket script into a product feature." },
+        { "key": "sentry-repro", "title": "sentry-repro skill", "detail": "Playwright reproduction of Sentry errors that proposes a fix and raises a PR." },
+        { "key": "preview", "title": "Preview surfaces redesign", "detail": "Moving legacy file/image viewers onto the shared previewer and deciding the layouts." }
+      ]
+    },
+    {
+      "id": "surgegrowth",
+      "name": "SurgeGrowth",
+      "when": "Previously",
+      "role": "Internship",
+      "dates": { "tbc": "dates tbc" },
+      "pageRole": { "tbc": "Intern (title tbc)" },
+      "pageWhat": "Internship. 239 branches, 1,614 commits (his retrospective).",
+      "homeBullets": [
+        { "text": "Credit ledger." },
+        { "text": "Vertex AI batch inference." },
+        { "text": "Facebook Ad Library caching and leader election." },
+        { "text": "Billing systems." },
+        { "text": "Go-based job processing and scheduling." }
+      ],
+      "items": [
+        {
+          "key": "vertex",
+          "featured": true,
+          "title": "Vertex AI batch pipeline",
+          "metric": "5 h → 14–24 min · ~50% cost",
+          "detail": "50K+ ad videos through Gemini. 13K rows had been 13K jobs against a ~25–30 concurrent-job quota. Moved to one Vertex Batch Prediction job (JSONL with row IDs), plus a 10-minute poller that re-maps responses by ID because output order isn't guaranteed."
+        },
+        {
+          "key": "fb-cache",
+          "featured": true,
+          "title": "Facebook Ad Library caching + leader election",
+          "metric": "40% cache hits · ~75% cost · 500–700 ms → ~5 ms race window",
+          "detail": "TTL strategy, piggyback execution, fire-and-forget caching. DB-first leader election via a unique partial index and ON CONFLICT."
+        },
+        {
+          "key": "ledger",
+          "title": "Credit ledger",
+          "metric": "Reserve → Commit → Release",
+          "detail": "Built the reservation flow on top of an existing basic ledger, debt recovery (next recharge splits 70% to debt, 30% to top-up) and the dollar-to-credit migration. Idempotent events; nothing double-charges."
+        },
+        {
+          "key": "billing",
+          "title": "Billing page",
+          "metric": "4 s → <1 s",
+          "detail": "Collapsed three chained useEffects into one call, resolved Clerk → DB → Dodo server-side in one endpoint, and reused a persistent httpx.AsyncClient."
+        },
+        { "key": "softdelete", "title": "Soft delete", "detail": "SQLAlchemy before_flush and do_orm_execute hooks auto-inject deleted_at IS NULL." },
+        { "key": "tat", "title": "Bug turnaround", "metric": "< 30 min report → deploy", "detail": "Production bug turnaround consistently under 30 minutes." },
+        { "key": "go", "title": "Go job server and job scheduler", "metric": "Go in production", "detail": "Go-based job processing and scheduling: the job server and the job scheduler." }
+      ]
+    }
+  ],
+  "page": {
+    "kicker": "For recruiters · the 60-second version",
+    "numbers": [
+      { "value": "5 h → 14–24 min", "label": "Vertex AI batch pipeline, SurgeGrowth" },
+      { "value": "~346 s → 152 s", "label": "Bulk download fan-out, Powerplay" },
+      { "value": "~7 → 2 days", "label": "Requirement-ticket turnaround, Powerplay" }
+    ],
+    "resultsNote": "Real numbers only. Ranges stay ranges.",
+    "results": [
+      { "what": "Vertex AI batch pipeline", "where": "SurgeGrowth", "before": "5 h", "after": "14–24 min", "context": "~50% cost; one batch job instead of 13K" },
+      { "what": "Bulk download, fan-out", "where": "Powerplay", "before": "~346 s", "after": "152 s", "context": "50 files / 7.4 GB across 3 workers" },
+      { "what": "Bulk download, memory", "where": "Powerplay", "after": "283 MB peak", "context": "for a 2.86 GB zip, nothing on disk" },
+      { "what": "Leader election race window", "where": "SurgeGrowth", "before": "500–700 ms", "after": "~5 ms", "context": "DB-first, unique partial index + ON CONFLICT" },
+      { "what": "Ad Library caching", "where": "SurgeGrowth", "after": "40% cache hits", "context": "~75% cost" },
+      { "what": "Billing page", "where": "SurgeGrowth", "before": "4 s", "after": "<1 s", "context": "three chained useEffects became one call" },
+      { "what": "Requirement tickets", "where": "Powerplay", "before": "~7 days", "after": "2 days", "context": "30–35 a sprint" },
+      { "what": "Production bug turnaround", "where": "SurgeGrowth", "after": "< 30 min", "context": "report → deploy, consistently" }
+    ],
+    "skills": [
+      { "label": "Languages", "items": ["Go", "Python", "TypeScript"] },
+      { "label": "Infra & data", "items": ["AWS (Lambda, SQS, S3, DynamoDB)", "GCP (Vertex AI, Pub/Sub)", "MongoDB", "PostgreSQL", "ClickHouse", "Redis"] },
+      { "label": "Frontend", "items": ["React", "TanStack Start"] }
+    ],
+    "skillsNote": { "tbc": "list to confirm: TypeScript, React, TanStack and PostgreSQL are inferred from the work" },
+    "education": { "school": "VIT", "logo": "vit", "years": "2022–2026", "cgpa": "8.52", "degree": { "tbc": "B.Tech CSE (confirm wording)" } }
+  }
+}

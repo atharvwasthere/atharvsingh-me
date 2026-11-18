@@ -1,0 +1,28 @@
+{
+  "id": "days",
+  "placeholder": true,
+  "spreads": [
+    {
+      "desktop": { "h": 46, "slots": [
+        { "photoId": "0f973e9d", "x": 0, "y": 0, "w": 58, "h": 42 },
+        { "photoId": "33ae6267", "x": 62, "y": 6, "w": 30, "h": 40 }
+      ] },
+      "phone": { "h": 150, "slots": [
+        { "photoId": "0f973e9d", "x": 0, "y": 0, "w": 100, "h": 72 },
+        { "photoId": "33ae6267", "x": 40, "y": 76, "w": 60, "h": 74 }
+      ] }
+    },
+    {
+      "desktop": { "h": 40, "slots": [
+        { "photoId": "9ba13030", "x": 0, "y": 0, "w": 30, "h": 40 },
+        { "photoId": "666f762e", "x": 34, "y": 4, "w": 32, "h": 32 },
+        { "photoId": "9f0f2ad7", "x": 70, "y": 0, "w": 30, "h": 40 }
+      ] },
+      "phone": { "h": 132, "slots": [
+        { "photoId": "9ba13030", "x": 0, "y": 0, "w": 48, "h": 64 },
+        { "photoId": "9f0f2ad7", "x": 52, "y": 10, "w": 48, "h": 64 },
+        { "photoId": "666f762e", "x": 0, "y": 80, "w": 100, "h": 52 }
+      ] }
+    }
+  ]
+}

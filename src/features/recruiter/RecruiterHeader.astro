@@ -1,0 +1,33 @@
+---
+import Photo from '@/features/photos/Photo.astro';
+import Tbc from '@/shared/Tbc.astro';
+import type { Site } from '@/content/schema';
+
+interface Props {
+  kicker: string;
+  person: Site['person'];
+  links: Site['links'];
+}
+const { kicker, person, links } = Astro.props;
+const { resume, linkedin, email } = links;
+---
+
+<header class="rw-top">
+  <div class="rw-id">
+    <p class="kick">{kicker}</p>
+    <h1>{person.name}</h1>
+    <p class="rw-role">{`${person.role} at ${person.employer}, since ${person.since} · ${person.city}`}</p>
+    <p class="rw-sum">{person.description}</p>
+  </div>
+  <figure class="rw-ph">
+    <Photo id="ddbf37fb" where="work/header" sizes="(max-width:640px) 28vw, 21vw" eager style="object-position:50% 30%" />
+  </figure>
+  <ul class="rw-links">
+    <li>{typeof resume === 'string' ? <a href={resume}>Resume</a> : <Tbc text={resume.tbc} />}</li>
+    <li><a href={links.github}>GitHub</a></li>
+    <li>{typeof linkedin === 'string' ? <a href={linkedin}>LinkedIn</a> : <Tbc text={linkedin.tbc} />}</li>
+    <li>{typeof email === 'string' ? <a href={`mailto:${email}`}>Email</a> : <Tbc text={email.tbc} />}</li>
+    <li><a href={links.blog}>Blog</a></li>
+    <li><button class="btn-s" type="button" id="print" data-island="print-page" data-on="load">Print this page</button></li>
+  </ul>
+</header>

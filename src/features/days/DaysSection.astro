@@ -1,0 +1,21 @@
+---
+import './days.css';
+import Composition from '@/features/photos/Composition.astro';
+import type { Composition as CompositionData, Site } from '@/content/schema';
+
+interface Props {
+  person: Site['person'];
+  composition: CompositionData;
+}
+const { person, composition } = Astro.props;
+---
+
+<section class="ch days" id="days" aria-labelledby="days-h">
+  <div class="wrap">
+    <header class="days-top">
+      <h2 id="days-h" class="days-title">Days</h2>
+      <p class="days-lede">{person.description} Based in {person.city}, from {person.home}. His camera roll, newest trip first.</p>
+    </header>
+  </div>
+  <Composition composition={composition} where="home/days" />
+</section>

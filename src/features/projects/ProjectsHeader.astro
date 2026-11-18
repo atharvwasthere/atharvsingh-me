@@ -1,0 +1,24 @@
+---
+import Photo from '@/features/photos/Photo.astro';
+import type { Projects } from '@/content/schema';
+
+interface Props {
+  kicker: string;
+  title: string;
+  lede: string;
+  photo: Projects['photo'];
+}
+const { kicker, title, lede, photo } = Astro.props;
+---
+
+<header class="wrap pj-top">
+  <div class="pj-id">
+    <p class="kick">{kicker}</p>
+    <h1>{title}</h1>
+    <p class="pj-lede">{lede}</p>
+  </div>
+  <figure class="pj-fig">
+    <Photo id={photo.id} where="projects/header" sizes="(max-width:640px) 28vw, 21vw" eager />
+    <figcaption>{photo.caption}</figcaption>
+  </figure>
+</header>

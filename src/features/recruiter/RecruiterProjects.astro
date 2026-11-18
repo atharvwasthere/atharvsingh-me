@@ -1,0 +1,23 @@
+---
+import Tbc from '@/shared/Tbc.astro';
+import type { Projects } from '@/content/schema';
+
+interface Props {
+  builds: Projects['builds'];
+}
+const { builds } = Astro.props;
+---
+
+<section class="rw-sec rw-split" aria-labelledby="p-h">
+  <h2 id="p-h">Projects</h2>
+  <div>
+    <ul class="rp">
+      {
+        builds.map((b) => (
+          <li><b>{b.name}</b> <span>{b.what}</span> {'tbc' in b.link ? <Tbc text={b.link.tbc} /> : <a href={b.link.href}>{b.link.label}</a>}</li>
+        ))
+      }
+    </ul>
+    <p class="rw-more"><a class="go go-s" href="/projects/">Projects in detail <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>

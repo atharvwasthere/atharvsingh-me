@@ -1,0 +1,89 @@
+{
+  "kicker": "Projects",
+  "title": "Built, read, used",
+  "lede": "His own builds first. Then what he is learning, the tools and how he uses them, and the earlier projects.",
+  "photo": { "id": "c90a3f44", "caption": "Sarvam Epoch Buildathon, Jul 2026" },
+  "builds": [
+    {
+      "key": "inferscope", "name": "InferScope",
+      "what": "LLM observability SDK (pip-installable), self-host-first collector.",
+      "facts": [
+        { "text": "Envelope encryption: DEK + KEK via AWS KMS, AES-256-GCM, fail-closed" },
+        { "text": "Stream abort fanned over Redis pub/sub so any replica can cancel" },
+        { "text": "Test suite 130 → 188 tests" },
+        { "text": "XAUTOCLAIM failure test run: dead consumer's entry reassigned and reprocessed" }
+      ],
+      "link": { "tbc": "link tbc" }
+    },
+    {
+      "key": "fastlane", "name": "Fastlane",
+      "what": "Go CLI for network benchmarking: ping, download, upload, packet loss.",
+      "facts": [
+        { "text": "Convergence stopping via coefficient of variation (Welford)" },
+        { "text": "Prometheus output, CI threshold flags" },
+        { "text": "cobra + lipgloss + bubbletea" }
+      ],
+      "link": { "label": "github.com/atharvwasthere/fastlane", "href": "https://github.com/atharvwasthere/fastlane" }
+    },
+    {
+      "key": "veritas", "name": "Veritas",
+      "what": "Agentic VC diligence: enter a company's domain, it gathers public info, scores it and generates a deck.",
+      "facts": [
+        { "text": "First built at a hackathon in 3–4 hours, placed 4th" },
+        { "text": "V1 live; V2 adds claim-level verification against SEBI/MCA/Economic Times" }
+      ],
+      "link": { "label": "veritas.atharvsingh.me", "href": "https://veritas.atharvsingh.me" }
+    },
+    {
+      "key": "sarvam", "name": "Vernacular technical screening (Sarvam Epoch Buildathon, Jul 2026)",
+      "what": "Competence scoring that never touches language fluency.",
+      "facts": [
+        { "text": "Sarvam Saaras v3 STT (translate) + Sarvam-30B intent extraction" },
+        { "text": "16-feature verdict rubric with not_addressed as a first-class state" },
+        { "text": "Built with teammate ", "link": { "label": "Vibhanshu", "href": "https://github.com/vibhusharma101" } }
+      ],
+      "link": { "tbc": "link tbc" }
+    },
+    {
+      "key": "relay", "name": "Relay (parked prototype)",
+      "what": "Agent-to-agent hiring protocol. Unfinished, treated as a prototype.",
+      "facts": [],
+      "link": { "tbc": "link tbc" }
+    }
+  ],
+  "buildsMore": "Production work at Powerplay and SurgeGrowth is on",
+  "shelfLede": "The papers behind “I shipped this, then read the paper that invented it”. Three drawers: Done, Now, Next.",
+  "tools": [
+    { "name": "Go", "paras": [
+      "Go-based job processing and scheduling at SurgeGrowth: the job server and the job scheduler.",
+      "Fastlane, his network-benchmarking CLI, is Go too: cobra, lipgloss and bubbletea, with convergence stopping on the coefficient of variation and Prometheus output."
+    ] },
+    { "name": "AWS", "paras": [
+      "The Drive bulk download service runs on it: Lambda, S3 multipart uploads, an SQS fan-out, and DynamoDB counters with a conditional per-chunk write in one TransactWriteItems.",
+      "InferScope encrypts with envelope keys held in AWS KMS."
+    ] },
+    { "name": "Databases: MongoDB, DynamoDB, PostgreSQL, ClickHouse", "paras": [
+      "MongoDB: turned default:create:indexes into a minimal release command and a quarterly sync report. ClickHouse: found a CTE re-materialised on every page of an export, then raised the page size 10× to collapse the scans.",
+      "DynamoDB holds the bulk download completion counters. Leader election at SurgeGrowth moved into the database: a unique partial index and ON CONFLICT."
+    ] },
+    { "name": "Python / FastAPI", "paras": [
+      "SurgeGrowth’s backend: soft delete through SQLAlchemy before_flush and do_orm_execute hooks, and a persistent httpx.AsyncClient that helped take the billing page from 4 s to under 1 s.",
+      "InferScope is a pip-installable SDK."
+    ] },
+    { "name": "AI / ML", "paras": [
+      "Vertex AI Batch Prediction and Gemini for 50K+ ad videos; Sarvam Saaras v3 and Sarvam-30B for vernacular screening at a buildathon; InferScope for LLM observability.",
+      "Learning inference itself from no ML background (the path above)."
+    ] },
+    { "name": "TypeScript / React", "paras": [
+      "He started React-first. The billing page lost a three-step useEffect waterfall.",
+      "Now moving legacy file and image viewers onto a shared previewer at Powerplay."
+    ] }
+  ],
+  "earlier": [
+    { "name": "Encryptify", "what": "File encryption in C++: chunks processed in parallel threads, system calls and memory-mapped I/O.", "href": "https://github.com/atharvwasthere/encryptify", "label": "github.com/atharvwasthere/encryptify" },
+    { "name": "Signal", "what": "A C++17 chat system on Boost.Asio: a 4-byte length-prefixed protocol, multi-room routing, per-session queues, backpressure for slow readers.", "href": "https://github.com/atharvwasthere/signal", "label": "github.com/atharvwasthere/signal" },
+    { "name": "TuneIt", "what": "A Node.js CLI for downloading YouTube videos and Google Drive files, with a queue, proxy and conversion support.", "href": "https://github.com/atharvwasthere/tuneit", "label": "github.com/atharvwasthere/tuneit" },
+    { "name": "EveSpark", "what": "A full-stack campus events app: registration, discovery and administration in one place.", "href": "https://github.com/atharvwasthere/EveSpark", "label": "github.com/atharvwasthere/EveSpark" },
+    { "name": "OSTools", "what": "A C++ recreation of core OS ideas: memory management, process scheduling, pipelines, deadlock handling.", "href": "https://github.com/atharvwasthere/OS", "label": "github.com/atharvwasthere/OS" }
+  ]
+}

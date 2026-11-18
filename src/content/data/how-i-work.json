@@ -1,0 +1,81 @@
+{
+  "home": {
+    "questions": [
+      "What do I do when I have absolutely no idea how to solve something?",
+      "What does taking ownership actually mean when something breaks?",
+      "What happens when I disagree with a technical decision?"
+    ],
+    "cta": { "label": "What it’s actually like to work with me", "href": "/working-with-me/" }
+  },
+  "page": {
+    "kicker": "Working with me",
+    "title": "What is it like to work with Atharv?",
+    "lede": "Eight questions a future teammate would ask. Under each, what is already on record.",
+    "anchorPhoto": "b2fe1d9f",
+    "groups": [
+      {
+        "label": "Starting",
+        "questions": [
+          {
+            "id": "unfamiliar", "short": "Unfamiliar problems", "q": "How does he approach an unfamiliar problem?",
+            "records": [
+              { "label": "Learning approach", "text": "Build a naive version first, hit the real bottleneck, read the paper that solves it, then reimplement and measure." },
+              { "label": "From his notes", "text": "Learning approach: build the dumb version first, then read the paper." }
+            ]
+          },
+          {
+            "id": "investigate", "short": "Investigating", "q": "How does he investigate, and decide?",
+            "records": [
+              { "label": "ClickHouse inventory export, Powerplay", "text": "Found a CTE re-materialised on every page (rows read stayed flat regardless of offset), then raised page size 10× to collapse the scan count." }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Owning it",
+        "questions": [
+          {
+            "id": "ownership", "short": "Ownership", "q": "What does ownership look like?",
+            "records": [
+              { "label": "Bulk download service (owner), Powerplay", "text": "Inherited a weak first pass." }
+            ]
+          },
+          { "id": "blockers", "short": "Progress and blockers", "q": "How does he communicate progress and blockers?", "records": [] }
+        ]
+      },
+      {
+        "label": "Friction",
+        "questions": [
+          {
+            "id": "disagree", "short": "Disagreement", "q": "How does he handle disagreement and feedback?",
+            "records": [
+              { "label": "From his notes", "text": "Disagreed with his engineering lead on bulk-download chunk state; the lead's two-table design shipped, and Atharv added the conditional write and replaced check-then-act with atomic counters." }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Day to day",
+        "questions": [
+          {
+            "id": "expect-him", "short": "What to expect", "q": "What can teammates expect from him?", "photo": "i-ll-make-it-work-i-m-insane",
+            "records": [{ "label": "Bug turnaround, SurgeGrowth", "text": "Production bug turnaround consistently under 30 minutes." }]
+          },
+          { "id": "expect-you", "short": "What he expects", "q": "What does he expect from collaborators?", "records": [] }
+        ]
+      },
+      {
+        "label": "Still growing",
+        "questions": [
+          {
+            "id": "learning", "short": "Still learning", "q": "Where is he still learning?",
+            "records": [
+              { "label": "Background", "text": "No prior ML background." },
+              { "label": "Path", "text": "nanoGPT build-from-scratch → KV cache → PagedAttention (vLLM) → Batching" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

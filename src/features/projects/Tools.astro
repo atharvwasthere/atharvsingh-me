@@ -1,0 +1,13 @@
+---
+import type { Projects } from '@/content/schema';
+
+interface Props {
+  tools: Projects['tools'];
+}
+const { tools } = Astro.props;
+---
+
+<section class="wrap tt-wrap" aria-labelledby="tt-h">
+  <h2 id="tt-h" class="pj-h2">Tools, and how I use them</h2>
+  <div class="tls">{tools.map((t) => <div class="tl"><h3>{t.name}</h3>{t.paras.map((p) => <p>{p}</p>)}</div>)}</div>
+</section>

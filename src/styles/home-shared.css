@@ -1,0 +1,7 @@
+.ch{position:relative}
+figcaption{font-size:.8125rem;line-height:1.4;color:var(--ink-2)}
+.hf-t.has-p .hf-meta .tbc{color:#F2D9C6}
+@media (prefers-reduced-motion:no-preference){
+ @media (hover:hover){.hf-rest>li:hover{transform:translateY(-6px)}
+}
+}

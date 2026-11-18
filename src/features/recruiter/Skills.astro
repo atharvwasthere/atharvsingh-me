@@ -1,0 +1,18 @@
+---
+import Tbc from '@/shared/Tbc.astro';
+import type { Work } from '@/content/schema';
+
+interface Props {
+  skills: Work['page']['skills'];
+  note: Work['page']['skillsNote'];
+}
+const { skills, note } = Astro.props;
+---
+
+<section class="rw-sec rw-split" aria-labelledby="s-h">
+  <h2 id="s-h">Skills</h2>
+  <div>
+    <dl class="rs">{skills.map((s) => <div><dt>{s.label}</dt><dd>{s.items.join(', ')}</dd></div>)}</dl>
+    {note && <p class="rw-note">{typeof note === 'string' ? note : <Tbc text={note.tbc} />}</p>}
+  </div>
+</section>

@@ -1,0 +1,46 @@
+---
+import Tbc from '@/shared/Tbc.astro';
+import { DEFAULT_DRAWER, NAME, ORDER, byStatus, sayFor, titles } from './lib/shelf';
+import type { Papers } from '@/content/schema';
+
+interface Props {
+  lede: string;
+  papers: Papers['papers'];
+  note: Papers['note'];
+}
+const { lede, papers, note } = Astro.props;
+const groups = byStatus(papers);
+const open = DEFAULT_DRAWER;
+const data = JSON.stringify(titles(groups)).replace(/</g, '\\u003c');
+---
+
+<div class="lp7-shelf">
+  <h3>The paper shelf</h3>
+  <p class="lp-ap">{lede}</p>
+  <div class="ps" id="ps" data-island="paper-shelf" data-on="visible">
+    <div class="ps-fig">
+      <div class="ps-hl" id="ps-hl" aria-label="A filing cabinet of three drawers: Done, Now and Next. Point at a drawer, or use the buttons, to open that shelf." role="img"></div>
+      <ol class="ps-lab" aria-hidden="true">{ORDER.map((s) => <li>{NAME[s]}</li>)}</ol>
+    </div>
+    <div class="ps-side">
+      <div class="ps-bs" role="group" aria-label="Open a drawer">
+        {ORDER.map((s) => <button type="button" class="ps-b" data-s={s} aria-pressed={s === open ? 'true' : 'false'}><b>{NAME[s]}</b> <span>{groups[s].length}</span></button>)}
+      </div>
+      <p class="ps-say" id="ps-say" aria-live="polite">{sayFor(open, groups[open].length)}</p>
+      {
+        ORDER.map((s) => (
+          <div class="ps-list" data-s={s} hidden={s !== open}>
+            <h4 class="sr">{NAME[s]}</h4>
+            {groups[s].length > 0 ? (
+              <ol>{groups[s].map((p) => <li><a href={p.url}>{p.title} <span aria-hidden="true">↗</span></a><span class="ps-v">{p.venue}</span></li>)}</ol>
+            ) : (
+              <p class="ps-empty">Nothing here yet.</p>
+            )}
+          </div>
+        ))
+      }
+      <p class="ps-note">A paper moves to Done when a post based on it is published.{note && <Fragment>{' '}{typeof note === 'string' ? note : <Tbc text={note.tbc} />}</Fragment>}</p>
+    </div>
+    <script is:inline type="application/json" id="ps-data" set:html={data} />
+  </div>
+</div>

@@ -1,0 +1,16 @@
+<article class="cs cs-al" id="case-fb-cache" data-v="app" aria-labelledby="cs-al-h">
+ <header class="cs-h"><p class="cs-at">SurgeGrowth · Facebook Ad Library cache + leader election</p><h3 id="cs-al-h">Closing the race window</h3>
+  <p class="cs-num"><s>500–700 ms</s> <span aria-hidden="true">→</span> <b>~5 ms</b> <span class="cs-x">40% cache hits · ~75% lower cost</span></p></header>
+ <p class="cs-ctx">Two requests for the same Ad Library page arrive close together. Only one should do the fetch; the other should piggyback on it.</p>
+ <form class="cs-ctl" autocomplete="off"><fieldset class="seg"><legend class="sr">Where the check lives</legend><label><input type="radio" name="alv" value="app" checked><span>Check in the app</span></label><label><input type="radio" name="alv" value="db"><span>Unique index in the DB</span></label></fieldset></form>
+ <div class="al" role="img" aria-labelledby="al-say">
+  <div class="al-axis" aria-hidden="true"><span style="--x:0.00%">0 ms</span><span style="--x:14.29%">100 ms</span><span style="--x:28.57%">200 ms</span><span style="--x:42.86%">300 ms</span><span style="--x:57.14%">400 ms</span><span style="--x:71.43%">500 ms</span><span style="--x:85.71%">600 ms</span><span style="--x:100.00%">700 ms</span></div>
+  <div class="al-lanes">
+   <div class="al-win"><span class="al-wl">race window</span></div>
+   <div class="al-lane"><span class="al-who">Request A</span><span class="al-ev al-a1" style="--x:0%"><i></i><em class="for-app">checks: nothing pending</em><em class="for-db">inserts the pending row</em></span><span class="al-bar al-fetch" style="--x:1%;--w:84%">fetch from Ad Library</span><span class="al-ev al-a2 for-app" style="--x:85.7%"><i></i><em>writes the row</em></span></div>
+   <div class="al-lane"><span class="al-who">Request B</span><span class="al-ev al-b1" style="--x:40%"><i></i><em class="for-app">checks: nothing pending yet</em><em class="for-db">insert conflicts → IntegrityError</em></span><span class="al-bar al-dup for-app" style="--x:41%;--w:56%">fetches again</span><span class="al-bar al-wait for-db" style="--x:41%;--w:44.7%">piggybacks on A’s fetch</span></div>
+  </div>
+ </div>
+ <p class="cs-cap" id="al-say"><span class="for-app">The check and the write are separate steps, 500–700 ms apart. Anything that lands in between sees nothing pending and fetches too.</span><span class="for-db">A unique partial index on page ID + pending status makes the insert itself the check. The second insert hits ON CONFLICT / IntegrityError and waits for the first. The window shrinks to about 5 ms.</span></p>
+ <p class="cs-foot">Around it: a TTL strategy, piggyback execution and fire-and-forget async caching. Where A and B sit on the axis is illustrative; the window sizes are the measured ones.</p>
+</article>

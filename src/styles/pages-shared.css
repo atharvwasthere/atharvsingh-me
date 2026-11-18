@@ -1,0 +1,16 @@
+.pg h1{font:400 clamp(3rem,7.4vw,6.8rem)/.9 var(--serif);letter-spacing:-.045em}
+.btn-s{font-size:.875rem;padding:0 16px}
+@media (max-width:640px){
+ .pg h1{font-size:clamp(2.6rem,12vw,3.4rem)}
+}
+@media print{
+ @page{margin:14mm 14mm}
+ body{background:#fff;color:#000;font-size:10pt;line-height:1.4}
+ .bar,.ft,.skip{display:none!important}
+ figure{display:none!important}
+ .wrap{padding:0;max-width:none}
+ a{text-decoration:none}
+ .tbc{border-color:#888}
+}
+.co-n{display:flex;align-items:center;gap:.3em}
+.co-logo{height:.7em;width:auto;flex:none;color:var(--ink)}

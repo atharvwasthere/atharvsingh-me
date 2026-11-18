@@ -1,0 +1,49 @@
+---
+import ContactLinks from './ContactLinks.astro';
+import Photo from '@/features/photos/Photo.astro';
+import { site } from '@/content';
+
+interface Props {
+  home?: boolean;
+}
+const { home = false } = Astro.props;
+const { person } = site;
+---
+
+<footer class:list={['ft', { 'ft-home': home }]} id="contact">
+  <div class="wrap ft-in">
+    <div class="ft-l">
+      <h2 class="ft-k">Say hello</h2>
+      <ContactLinks class="ft-links" />
+    </div>
+    {
+      home && (
+        <figure class="ft-story">
+          <Photo id="ecffcb0f" where="home/footer" sizes="(max-width:640px) 96px, (max-width:900px) 29vw, 21vw" />
+        </figure>
+      )
+    }
+    <div class="ft-meta">
+      <p>{person.name} · {person.city} · from {person.home}</p>
+      <p class="ft-dot">
+        The dot on the i changes with who you are: round for anyone, square for <span class="e25">recruiters</span>, a
+        triangle for <span class="e50">finance folks</span>, a heart for <span class="e100">curiosities</span>.
+      </p>
+      <p class="ft-nav">
+        <a href="/work/">The 60-second version</a>
+        <a href="/working-with-me/">Working with me</a>
+        <a href="/projects/">Projects</a>
+      </p>
+      {
+        home && (
+          <p class="ft-mg">
+            <button type="button" class="mg-sw" id="mg-switch" aria-pressed="true">
+              <i aria-hidden="true" />
+              Notes by hand
+            </button>
+          </p>
+        )
+      }
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,67 @@
+---
+import './week.css';
+import { categoryAt, clock } from './lib/schedule';
+import type { Schedule } from '@/content/schema';
+
+interface Props {
+  schedule: Schedule;
+}
+const { schedule } = Astro.props;
+// server default; the island follows the visitor's own clock once it mounts
+const START = 21 * 60;
+const day = schedule.days[schedule.dayTypes.weekday?.day ?? ''] ?? '';
+const now = categoryAt(schedule, 'weekday', START);
+const cells = [...day].map((code) => schedule.categories.find((c) => c.code === code)?.key ?? 'sleep');
+---
+
+<section class="ch week" id="week" aria-labelledby="week-h">
+  <div class="wrap">
+    <header class="we-head">
+      <div class="ruler" aria-hidden="true"></div>
+      <h2 id="week-h" class="seg-t">A week</h2>
+      {!schedule.confirmed && <p class="we-stamp">Illustrative until Atharv adds real hours</p>}
+      <p class="we-lede">
+        What he would usually be doing right now.
+        {!schedule.confirmed && ' The hours are a placeholder until Atharv adds real ones.'}
+      </p>
+    </header>
+    <div class="dy" id="dy" data-island="day-timeline" data-on="visible">
+      <script type="application/json" set:html={JSON.stringify(schedule)} />
+      <h3 class="we-q" id="dy-h">Drag through a day</h3>
+      <p class="dy-say" id="dy-say">
+        At <b class="dy-t">{clock(START)}</b> on <span class="dy-dt">{schedule.dayTypes.weekday?.label}</span>, I’d
+        usually be <mark class={`k-${now.key}`}>{now.doing}</mark>.
+      </p>
+      <div class="dy-ctl">
+        <fieldset class="seg">
+          <legend class="sr">Day</legend>
+          <label><input type="radio" name="dyt" value="weekday" checked /><span>Weekday</span></label>
+          <label><input type="radio" name="dyt" value="saturday" /><span>Saturday</span></label>
+          <label><input type="radio" name="dyt" value="sunday" /><span>Sunday</span></label>
+        </fieldset>
+        <button type="button" class="btn-s" id="dy-play" aria-pressed="false">Play the day</button>
+        <button type="button" class="btn-s" id="dy-now" hidden>Back to now</button>
+        <span class="dy-live" id="dy-live" hidden>Following your clock</span>
+      </div>
+      <div class="dy-band" style={`--p:${(START + 7.5) / 1440}`}>
+        <div class="dy-cells" aria-hidden="true">
+          {cells.map((key) => <i class={`k-${key}`} />)}
+        </div>
+        <div class="dy-head" aria-hidden="true"></div>
+        <input
+          type="range"
+          id="dy-r"
+          min="0"
+          max="1425"
+          step="15"
+          value={START}
+          aria-label="Time of day"
+          aria-valuetext={`${clock(START)}, ${now.name}${schedule.confirmed ? '' : ' (illustrative)'}`}
+        />
+      </div>
+      <div class="dy-ticks" aria-hidden="true">
+        {['00', '03', '06', '09', '12', '15', '18', '21', '24'].map((tick) => <span>{tick}</span>)}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+---
+import Employer from './Employer.astro';
+import type { Work } from '@/content/schema';
+
+interface Props {
+  employers: Work['employers'];
+}
+const { employers } = Astro.props;
+---
+
+<section class="rw-sec" aria-labelledby="x-h">
+  <h2 id="x-h">Experience</h2>
+  {employers.map((e) => <Employer employer={e} />)}
+</section>

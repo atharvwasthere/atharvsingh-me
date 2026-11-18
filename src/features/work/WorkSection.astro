@@ -1,0 +1,65 @@
+---
+import './work.css';
+import PowerplayLogo from '@/features/site/PowerplayLogo.astro';
+import Tbc from '@/shared/Tbc.astro';
+import type { Work } from '@/content/schema';
+
+interface Props {
+  work: Work;
+}
+const { work } = Astro.props;
+const isTbc = (value: Work['employers'][number]['dates']): value is { tbc: string } => typeof value !== 'string';
+---
+
+<section class="ch work" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <header class="wk-run">
+      <h2 id="work-h">Work</h2>
+      <p class="wk-q">{work.home.intro}</p>
+    </header>
+    <div class="cos">
+      {
+        work.employers.map((co) => (
+          <article class="co">
+            <header class="co-h">
+              <p class="co-when">{co.when}</p>
+              <h3 class="co-n">
+                {co.logo === 'powerplay' && <PowerplayLogo />}
+                <span>{co.name}</span>
+              </h3>
+              <p class="co-role">{co.role}</p>
+              <p class="co-dt">{isTbc(co.dates) ? <Tbc text={co.dates.tbc} /> : co.dates}</p>
+            </header>
+            <div class="co-b">
+              {co.what && <p class="co-what">{co.what}</p>}
+              <ul class="co-pts">
+                {co.homeBullets.map((b) => (
+                  <li>
+                    {b.text}
+                    {b.link && (
+                      <>
+                        {' '}
+                        <a href={b.link.href}>
+                          {b.link.label} <span aria-hidden="true">↗</span>
+                        </a>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <p class="wk-go">
+      {
+        work.home.links.map((l) => (
+          <a class="go" href={l.href}>
+            {l.label} <span aria-hidden="true">→</span>
+          </a>
+        ))
+      }
+    </p>
+  </div>
+</section>

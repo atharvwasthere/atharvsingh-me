@@ -1,0 +1,25 @@
+---
+import Signature from './Signature.astro';
+import { site } from '@/content';
+
+interface Props {
+  current: 'work' | 'projects' | 'working-with-me';
+}
+const { current } = Astro.props;
+const items = [
+  { id: 'home', label: 'Home', href: '/' },
+  { id: 'work', label: 'For recruiters', href: '/work/' },
+  { id: 'projects', label: 'Projects', href: '/projects/' },
+  { id: 'working-with-me', label: 'Working with me', href: '/working-with-me/' },
+];
+---
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="bar-a" href="/" aria-label={`${site.person.name}, home`}><Signature /></a>
+    <nav class="bar-nav" aria-label="Main">
+      {items.map((i) => <a href={i.href} aria-current={i.id === current ? 'page' : undefined}>{i.label}</a>)}
+      <a href={site.links.blog}>Writing ↗</a>
+    </nav>
+  </div>
+</header>

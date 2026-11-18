@@ -1,0 +1,27 @@
+---
+import Photo from '@/features/photos/Photo.astro';
+import type { HowIWork } from '@/content/schema';
+
+interface Props {
+  question: HowIWork['page']['groups'][number]['questions'][number];
+}
+const { question: q } = Astro.props;
+---
+
+<section class="wm-q" id={q.id} aria-labelledby={`${q.id}-h`}>
+  <h2 id={`${q.id}-h`}>{q.q}</h2>
+  {
+    q.photo && (
+      <figure class="wm-qfig">
+        <Photo id={q.photo} where={`working-with-me/${q.id}`} sizes="(max-width:400px) 100vw, 360px" />
+      </figure>
+    )
+  }
+  {
+    q.records.length > 0 ? (
+      <dl class="wm-recs">{q.records.map((r) => <div class="wm-rec"><dt>{r.label}</dt><dd>{r.text}</dd></div>)}</dl>
+    ) : (
+      <p class="wm-none">Nothing on record yet.</p>
+    )
+  }
+</section>

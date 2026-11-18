@@ -1,0 +1,21 @@
+---
+import type { Learning } from '@/content/schema';
+
+interface Props {
+  learning: Learning;
+}
+const { learning } = Astro.props;
+---
+
+<div class="lp7-path">
+  <h3>Inference, from zero</h3>
+  <p class="lp-ap">{learning.approach}</p>
+  <p class="lp-bg">{learning.background}</p>
+  <ol class="lp-path">
+    {
+      learning.path.map((p, i) => (
+        <li><span class="lp-i">{String(i + 1).padStart(2, '0')}</span><b>{p.step}</b><span class="lp-s">{p.status ?? 'status not set'}</span></li>
+      ))
+    }
+  </ol>
+</div>

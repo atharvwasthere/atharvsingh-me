@@ -1,0 +1,28 @@
+---
+import type { Work } from '@/content/schema';
+
+interface Props {
+  note: string;
+  results: Work['page']['results'];
+}
+const { note, results } = Astro.props;
+---
+
+<section class="rw-sec" aria-labelledby="r-h">
+  <h2 id="r-h">Results <small>{note}</small></h2>
+  <table class="res">
+    <caption class="sr">Measured results</caption>
+    <thead><tr><th scope="col">What · where</th><th scope="col">Result</th><th scope="col">Context</th></tr></thead>
+    <tbody>
+      {
+        results.map((r) => (
+          <tr>
+            <td class="w"><b>{r.what}</b><span class="o">{r.where}</span></td>
+            <td class="n">{r.before ? <Fragment><s>{r.before}</s> → {r.after}</Fragment> : r.after}</td>
+            <td class="x">{r.context}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</section>

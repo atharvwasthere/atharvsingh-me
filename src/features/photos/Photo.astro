@@ -1,0 +1,46 @@
+---
+import { mediaUrl } from '@/shared/media';
+import { place } from './placement';
+
+interface Props {
+  id: string;
+  /** Where this photo sits, for the one-placement check: "route/section/slot". */
+  where: string;
+  sizes?: string;
+  class?: string;
+  eager?: boolean;
+  style?: string;
+}
+const { id, where, sizes = '100vw', class: cls, eager = false, style } = Astro.props;
+const p = place(id, where);
+const ready = p.key && p.hash && p.widths?.length && p.width && p.height;
+const srcset = (ext: string) =>
+  (p.widths ?? []).map((w) => `${mediaUrl(`${p.key}/${p.hash}/w${w}.${ext}`)} ${w}w`).join(', ');
+const w = p.width ?? 1050;
+const h = p.height ?? 1400;
+// an empty image of the photo's own proportions, so every layout rule written for the real <img> applies unchanged
+const blank = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}'/%3E`;
+---
+
+{
+  ready ? (
+    <picture>
+      <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
+      <img
+        class={cls}
+        src={mediaUrl(`${p.key}/${p.hash}/w${p.widths![0]}.webp`)}
+        srcset={srcset('webp')}
+        sizes={sizes}
+        width={p.width}
+        height={p.height}
+        alt={p.alt}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
+        decoding="async"
+        style={`background:${p.colour ?? 'transparent'};${style ?? ''}`}
+      />
+    </picture>
+  ) : (
+    <img class:list={['ph-slot', cls]} src={blank} width={w} height={h} alt={p.alt} data-photo={id} loading={eager ? 'eager' : 'lazy'} decoding="async" style={style} />
+  )
+}

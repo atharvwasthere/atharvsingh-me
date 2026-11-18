@@ -1,0 +1,64 @@
+{
+  "confirmed": false,
+  "categories": [
+    {
+      "code": "j",
+      "key": "job",
+      "name": "Day job",
+      "doing": "on the day job"
+    },
+    {
+      "code": "p",
+      "key": "side",
+      "name": "Side projects",
+      "doing": "on side projects"
+    },
+    {
+      "code": "r",
+      "key": "read",
+      "name": "Reading & papers",
+      "doing": "on reading & papers"
+    },
+    {
+      "code": "w",
+      "key": "write",
+      "name": "Writing",
+      "doing": "on writing"
+    },
+    {
+      "code": "c",
+      "key": "cafe",
+      "name": "Cafés & people",
+      "doing": "on cafés & people"
+    },
+    {
+      "code": "z",
+      "key": "sleep",
+      "name": "Sleep",
+      "doing": "asleep"
+    }
+  ],
+  "days": {
+    "Mon": "zzzzzzzzrjjjjjjjjjcpprwz",
+    "Tue": "zzzzzzzzrjjjjjjjjjcpprwz",
+    "Wed": "zzzzzzzzrjjjjjjjjjcpprwz",
+    "Thu": "zzzzzzzzrjjjjjjjjjcpprwz",
+    "Fri": "zzzzzzzzrjjjjjjjjjcccpzz",
+    "Sat": "zzzzzzzzzzcpppprwccccpzz",
+    "Sun": "zzzzzzzzzzccrrwwppccrpzz"
+  },
+  "dayTypes": {
+    "weekday": {
+      "day": "Wed",
+      "label": "a weekday"
+    },
+    "saturday": {
+      "day": "Sat",
+      "label": "a Saturday"
+    },
+    "sunday": {
+      "day": "Sun",
+      "label": "a Sunday"
+    }
+  }
+}

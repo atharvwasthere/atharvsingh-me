@@ -1,0 +1,45 @@
+---
+import PowerplayLogo from '@/features/site/PowerplayLogo.astro';
+import Tbc from '@/shared/Tbc.astro';
+import type { Work } from '@/content/schema';
+
+interface Props {
+  employer: Work['employers'][number];
+}
+const { employer: e } = Astro.props;
+const featured = e.items.filter((i) => i.featured);
+const rest = e.items.filter((i) => !i.featured);
+---
+
+<article class="rx">
+  <header class="rx-h">
+    <h3 class="co-n">{e.logo === 'powerplay' && <PowerplayLogo />}<span>{e.name}</span></h3>
+    <p class="rx-role">{typeof e.pageRole === 'string' ? e.pageRole : <Tbc text={e.pageRole.tbc} />}{typeof e.dates !== 'string' && <Fragment> <Tbc text={e.dates.tbc} /></Fragment>}</p>
+    <p class="rx-what">{e.pageWhat}</p>
+  </header>
+  <div class="rx-b">
+    <ul class="rx-items">
+      {
+        featured.map((i) => (
+          <li id={i.key}>
+            <h4>{i.title}</h4>
+            {i.metric && <p class="rx-m">{i.metric}</p>}
+            <p>{i.detail}{i.post && <Fragment> <a href={i.post}>Write-up <span aria-hidden="true">↗</span></a></Fragment>}</p>
+          </li>
+        ))
+      }
+    </ul>
+    {
+      rest.length > 0 && (
+        <details class="rx-more">
+          <summary>{`${rest.length} more at ${e.name}`}</summary>
+          <ul>
+            {rest.map((i) => (
+              <li id={i.key}><b>{i.title}</b>{i.metric ? ` · ${i.metric}. ${i.detail}` : `. ${i.detail}`}</li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
+  </div>
+</article>

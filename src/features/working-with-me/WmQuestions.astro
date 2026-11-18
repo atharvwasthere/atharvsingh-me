@@ -1,0 +1,20 @@
+---
+import WmQuestion from './WmQuestion.astro';
+import type { HowIWork } from '@/content/schema';
+
+interface Props {
+  groups: HowIWork['page']['groups'];
+}
+const { groups } = Astro.props;
+---
+
+<div class="wm-qs">
+  {
+    groups.map((g) => (
+      <div class="wm-grp">
+        <p class="wm-gl" aria-hidden="true">{g.label}</p>
+        <div class="wm-gq">{g.questions.map((q) => <WmQuestion question={q} />)}</div>
+      </div>
+    ))
+  }
+</div>

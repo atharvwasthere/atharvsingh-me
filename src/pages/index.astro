@@ -1,0 +1,31 @@
+---
+import '@/styles/home-shared.css';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/features/hero/Hero.astro';
+import HeroNotes from '@/features/hero/HeroNotes.astro';
+import HeroPreload from '@/features/hero/HeroPreload.astro';
+import WorkSection from '@/features/work/WorkSection.astro';
+import HowIWorkTeaser from '@/features/how-i-work/HowIWorkTeaser.astro';
+import DaysSection from '@/features/days/DaysSection.astro';
+import NightsSection from '@/features/nights/NightsSection.astro';
+import WritingSection from '@/features/writing/WritingSection.astro';
+import CuriositiesSection from '@/features/curiosities/CuriositiesSection.astro';
+import DayTimeline from '@/features/week/DayTimeline.astro';
+import { homeGraph } from '@/features/seo/jsonld';
+import { compositions, curiosities, films, howIWork, lights, quotes, schedule, site, work, writing } from '@/content';
+---
+
+<BaseLayout {...site.seo.home} path="/" type="profile" jsonld={homeGraph()} bodyClass="home" skipTo="#work" home>
+  <HeroPreload slot="head" />
+  <main id="main">
+    <Hero site={site} />
+    <WorkSection work={work} />
+    <HowIWorkTeaser home={howIWork.home} />
+    <DaysSection person={site.person} composition={compositions.days} />
+    <NightsSection lights={lights} before={compositions.nights} after={compositions.nightsAfter} />
+    <WritingSection writing={writing} blog={site.blog} blogUrl={site.links.blog} />
+    <CuriositiesSection interests={site.interests} curiosities={curiosities} films={films} quotes={quotes} />
+    <DayTimeline schedule={schedule} />
+    <HeroNotes notes={site.heroNotes} />
+  </main>
+</BaseLayout>

@@ -1,0 +1,45 @@
+{
+  "posts": [
+    {
+      "title": "How I Designed a Bulk-Download System That Could Actually Scale",
+      "date": "2026-09-01",
+      "href": "https://blogs.atharvsingh.me/blog/how-i-designed-a-bulk-download-system-that-could-actually-scale"
+    },
+    {
+      "title": "Why does macOS need a Linux VM to run a 'Linux' container?",
+      "date": "2026-07-08",
+      "href": "https://blogs.atharvsingh.me/blog/why-does-macos-need-a-linux-vm-to-run-a-linux-container"
+    },
+    {
+      "title": "The Other Half of Caching",
+      "date": "2026-06-29",
+      "href": "https://blogs.atharvsingh.me/blog/the-other-half-of-caching"
+    },
+    {
+      "title": "The click that did nothing (sometimes)",
+      "date": "2026-06-26",
+      "href": "https://blogs.atharvsingh.me/blog/the-click-that-did-nothing-sometimes"
+    }
+  ],
+  "series": {
+    "name": "I shipped this, then read the paper that invented it",
+    "papers": [
+      "Scaling Memcache at Facebook (NSDI '13)",
+      "TAO (ATC '13)",
+      "Dapper (Google, 2010)",
+      "Life Beyond Distributed Transactions (Helland, CIDR '07)",
+      "The Tail at Scale (CACM '13)"
+    ],
+    "next": [
+      "Raft",
+      "vLLM / PagedAttention"
+    ],
+    "progress": {
+      "tbc": "progress per paper: Atharv to add"
+    }
+  },
+  "photos": [
+    "512d8f74",
+    "d5dee4e3"
+  ]
+}

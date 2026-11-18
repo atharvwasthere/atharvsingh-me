@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SubBar from '@/features/site/SubBar.astro';
+import ProjectsHeader from '@/features/projects/ProjectsHeader.astro';
+import MainBuilds from '@/features/projects/MainBuilds.astro';
+import Learning from '@/features/projects/Learning.astro';
+import Tools from '@/features/projects/Tools.astro';
+import Earlier from '@/features/projects/Earlier.astro';
+import '@/styles/pages-shared.css';
+import '@/features/projects/projects.css';
+import { learning, papers, projects, site } from '@/content';
+import { projectsGraph } from '@/features/seo/jsonld';
+---
+
+<BaseLayout {...site.seo.projects} path="/projects/" jsonld={projectsGraph()} bodyClass="pg pg-proj">
+  <SubBar current="projects" />
+  <main id="main">
+    <ProjectsHeader kicker={projects.kicker} title={projects.title} lede={projects.lede} photo={projects.photo} />
+    <MainBuilds builds={projects.builds} more={projects.buildsMore} />
+    <Learning shelfLede={projects.shelfLede} papers={papers} learning={learning} />
+    <Tools tools={projects.tools} />
+    <Earlier earlier={projects.earlier} />
+  </main>
+</BaseLayout>

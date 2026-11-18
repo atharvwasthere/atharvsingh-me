@@ -1,0 +1,115 @@
+{
+  "person": {
+    "name": "Atharv Singh",
+    "short": "Atharv",
+    "city": "Bangalore (HSR Layout)",
+    "home": "Bhopal",
+    "role": "Full Stack & Applied AI Engineer",
+    "employer": "Powerplay",
+    "since": "23 Jun 2026",
+    "description": "Backend-first engineer who drifts toward product, incentives and how people actually use things."
+  },
+  "links": {
+    "site": "https://atharvsingh.me",
+    "blog": "https://blogs.atharvsingh.me",
+    "github": "https://github.com/atharvwasthere",
+    "email": { "tbc": "Email: address tbc" },
+    "linkedin": { "tbc": "LinkedIn: link tbc" },
+    "resume": { "tbc": "Resume: PDF tbc" }
+  },
+  "blog": { "name": "Not a Blogger", "tagline": "I break systems so you don't have to." },
+  "knowsAbout": ["Go", "Python", "AWS", "GCP", "Backend systems"],
+  "alumniOf": "VIT",
+  "interests": [
+    "Cafe-hopping",
+    "Reading classic CS research papers",
+    "Writing on the blog",
+    "Rabbit holes about startups and finance",
+    "Finance geek, not a pro: reads about markets and invests"
+  ],
+  "personas": [
+    {
+      "id": "anyone",
+      "label": "For anyone",
+      "text": [
+        { "t": "Hi, I’m Atharv. I build " },
+        { "t": "backend systems", "em": true },
+        { "t": " in Bangalore, read " },
+        { "t": "old CS papers", "em": true, "note": "hero-papers" },
+        { "t": " in cafés, and keep asking why things are " },
+        { "t": "slow", "em": true, "note": "hero-slow" },
+        { "t": "." }
+      ],
+      "cta": { "label": "What I’m up to", "href": "#days", "arrow": "↓" }
+    },
+    {
+      "id": "recruiters",
+      "label": "Recruiters",
+      "text": [
+        { "t": "Engineer at " },
+        { "t": "Powerplay", "em": true },
+        { "t": ". Before that SurgeGrowth, where a " },
+        { "t": "5-hour Vertex AI pipeline became 14–24 minutes", "em": true },
+        { "t": ". Go, Python, AWS, GCP." }
+      ],
+      "cta": { "label": "The 60-second version", "href": "/work/", "arrow": "→" }
+    },
+    {
+      "id": "pm",
+      "label": "Product managers",
+      "text": [
+        { "t": "I started out " },
+        { "t": "building interfaces", "em": true },
+        { "t": ", so I still notice friction. A script I kept re-running for support tickets " },
+        { "t": "became a product feature", "em": true },
+        { "t": "." }
+      ],
+      "cta": { "label": "What working with me is like", "href": "/working-with-me/", "arrow": "→" }
+    },
+    {
+      "id": "finance",
+      "label": "Finance folks",
+      "text": [
+        { "t": "Finance geek, not a pro.", "em": true },
+        { "t": " I read about markets for fun and still can’t tell if " },
+        { "t": "that dip is worth buying", "em": true },
+        { "t": "." }
+      ],
+      "cta": { "label": "What I’m into right now", "href": "#curiosities", "arrow": "→" }
+    },
+    {
+      "id": "designers",
+      "label": "Designers",
+      "text": [
+        { "t": "Not a designer. This site began as " },
+        { "t": "scribbles on paper", "em": true },
+        { "t": ", then wireframes, then " },
+        { "t": "a lot of rounds", "em": true },
+        { "t": " before any code." }
+      ],
+      "cta": { "label": "Things I’ve built", "href": "#work", "arrow": "→" }
+    }
+  ],
+  "heroNotes": [
+    { "id": "hero-papers", "note": "seven of them on the shelf, on the Projects page", "style": "circle", "place": "below" },
+    { "id": "hero-slow", "note": "the Vertex one went from 5 h to 14–24 min", "style": "underline", "place": "below" }
+  ],
+  "seo": {
+    "home": {
+      "title": "Atharv Singh · Bangalore",
+      "description": "Atharv Singh, a backend-first engineer in Bangalore. Days and nights from his camera roll, where he has worked and what he does there, how he works, his writing, the films he goes back to, and a day in hours."
+    },
+    "work": {
+      "title": "Atharv Singh · Work, the 60-second version",
+      "description": "Atharv Singh, Full Stack & Applied AI Engineer at Powerplay in Bangalore; before that an internship at SurgeGrowth. Results with real numbers, experience, three engineering cases drawn step by step, projects, skills, education and contact."
+    },
+    "workingWithMe": {
+      "title": "What is it like to work with Atharv?",
+      "description": "How Atharv Singh approaches unfamiliar problems, makes decisions, owns work, handles disagreement, and where he is still learning. What is on record first; his own words to come."
+    },
+    "projects": {
+      "title": "Atharv Singh · Projects",
+      "description": "What Atharv Singh has built on his own, the papers on his shelf, what he is learning about inference, how he uses his tools, and the projects that came before."
+    }
+  }
+}
