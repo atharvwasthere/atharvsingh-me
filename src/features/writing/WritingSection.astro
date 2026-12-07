@@ -1,6 +1,5 @@
 ---
 import './writing.css';
-import Photo from '@/features/photos/Photo.astro';
 import Tbc from '@/shared/Tbc.astro';
 import type { Site, Writing } from '@/content/schema';
 
@@ -16,7 +15,6 @@ const pretty = (iso: string) => {
   const [y, m, d] = iso.split('-').map(Number);
   return `${d} ${MONTHS[(m ?? 1) - 1]} ${y}`;
 };
-const [main, detail] = writing.photos;
 ---
 
 <section class="ch writing" id="writing" aria-labelledby="writing-h">
@@ -38,18 +36,6 @@ const [main, detail] = writing.photos;
       }
     </ul>
     <div class="wr-series">
-      <figure class="wr-fig">
-        <div class="wr-pi">
-          {main && <Photo id={main} where="home/writing/main" sizes="(max-width:599px) 17vw, (max-width:1023px) 15vw, 10vw" />}
-          {
-            detail && (
-              <div class="wr-d">
-                <Photo id={detail} where="home/writing/detail" sizes="(max-width:599px) 14vw, (max-width:1023px) 12vw, 8vw" />
-              </div>
-            )
-          }
-        </div>
-      </figure>
       <div class="wr-s">
         <h3>{series.name}</h3>
         <ol>

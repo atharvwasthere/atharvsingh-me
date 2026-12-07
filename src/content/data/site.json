@@ -40,7 +40,7 @@
         { "t": "slow", "em": true, "note": "hero-slow" },
         { "t": "." }
       ],
-      "cta": { "label": "What I’m up to", "href": "#days", "arrow": "↓" }
+      "cta": { "label": "What I’m up to", "href": "#week", "arrow": "↓" }
     },
     {
       "id": "recruiters",
@@ -97,7 +97,7 @@
   "seo": {
     "home": {
       "title": "Atharv Singh · Bangalore",
-      "description": "Atharv Singh, a backend-first engineer in Bangalore. Days and nights from his camera roll, where he has worked and what he does there, how he works, his writing, the films he goes back to, and a day in hours."
+      "description": "Atharv Singh, a backend-first engineer in Bangalore. Nights from his camera roll, where he has worked and what he does there, how he works, his writing, the films he goes back to, and a day in hours."
     },
     "work": {
       "title": "Atharv Singh · Work, the 60-second version",

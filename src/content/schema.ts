@@ -86,7 +86,6 @@ export const projectsSchema = z.object({
 export const writingSchema = z.object({
   posts: z.array(z.object({ title: z.string(), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), href: url })),
   series: z.object({ name: z.string(), papers: z.array(z.string()), next: z.array(z.string()), progress: orTbc(z.string()) }),
-  photos: z.array(photoId),
 });
 
 export const papersSchema = z.object({

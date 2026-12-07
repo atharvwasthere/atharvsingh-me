@@ -13,7 +13,6 @@ import quotesJson from './data/quotes.json';
 import scheduleJson from './data/schedule.json';
 import lightsJson from './data/lights.json';
 import registryJson from './photos/registry.json';
-import daysJson from './compositions/days.json';
 import nightsJson from './compositions/nights.json';
 import nightsAfterJson from './compositions/nights-after.json';
 
@@ -38,7 +37,6 @@ export const schedule = load('data/schedule.json', s.scheduleSchema, scheduleJso
 export const lights = load('data/lights.json', s.lightsSchema, lightsJson);
 export const registry = load('photos/registry.json', s.registrySchema, registryJson);
 export const compositions = {
-  days: load('compositions/days.json', s.compositionSchema, daysJson),
   nights: load('compositions/nights.json', s.compositionSchema, nightsJson),
   nightsAfter: load('compositions/nights-after.json', s.compositionSchema, nightsAfterJson),
 };

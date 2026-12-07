@@ -44,11 +44,10 @@
 .intro{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(5px);transition:opacity 140ms ease,transform 0s 140ms,visibility 0s 140ms}
 .hero:has(#for-anyone:checked) [data-for=anyone],.hero:has(#for-recruiters:checked) [data-for=recruiters],.hero:has(#for-pm:checked) [data-for=pm],.hero:has(#for-finance:checked) [data-for=finance],.hero:has(#for-designers:checked) [data-for=designers]{visibility:visible;opacity:1;transform:none;transition:opacity 260ms cubic-bezier(.2,.7,.2,1) 60ms,transform 320ms cubic-bezier(.2,.7,.2,1) 60ms,visibility 0s}
 .intro p{font:var(--h-stmt);letter-spacing:var(--h-stmt-ls);text-wrap:pretty;max-width:27ch}
-.intro em{font-style:normal;background:linear-gradient(var(--h-accent),var(--h-accent)) left 100%/0% .09em no-repeat;padding-bottom:.04em;transition:background-size 0s}
-.hero:has(#for-anyone:checked) [data-for=anyone] em,.hero:has(#for-recruiters:checked) [data-for=recruiters] em,.hero:has(#for-pm:checked) [data-for=pm] em,.hero:has(#for-finance:checked) [data-for=finance] em,.hero:has(#for-designers:checked) [data-for=designers] em{background-size:100% .09em;transition:background-size 420ms cubic-bezier(.2,.7,.2,1) 220ms}
-.intro em+em,.intro em~em{transition-delay:340ms!important}
-.cta{display:inline-flex;gap:.35em;margin-top:1cqw;font:700 clamp(1.17rem,1.3cqw,1.4rem)/1.3 'Satoshi',sans-serif;color:var(--h-ink-ui);text-decoration:none;border-bottom:3px solid var(--h-accent);padding-bottom:3px}
-.cta:hover{border-bottom-width:4px}
+.intro em{font-style:normal}
+.cta{display:inline-flex;gap:.35em;margin-top:1cqw;font:700 clamp(1.17rem,1.3cqw,1.4rem)/1.3 'Satoshi',sans-serif;color:var(--h-ink-ui);text-decoration:none}
+.cta-t{border-bottom:3px solid var(--h-accent);padding-bottom:3px}
+.cta:hover .cta-t{border-bottom-width:4px}
 .cta:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .vt{position:absolute;z-index:3;right:1.4cqw;bottom:1.4cqw;width:40px;height:40px;border-radius:50%;border:0;background:rgba(245,243,238,.88);color:#111;display:none;place-items:center;cursor:pointer}
 .vt svg{width:12px;height:12px}.hero.has-video .vt{display:grid}
@@ -85,12 +84,12 @@
  .cta{font-size:1.17rem;margin-top:16px}
  .vt{right:16px;bottom:16px}
 }
-@media (prefers-reduced-motion:reduce){.intro,.intro em,.who label span::after{transition:none!important}
+@media (prefers-reduced-motion:reduce){.intro,.who label span::after{transition:none!important}
 }
 @media (min-width:600px) and (max-width:900px){.hero-copy{left:4%;top:16%}.intro p{font-size:2rem;max-width:20ch}.sig{left:4%;width:72px}
 }
 /* phone menu: an opaque sheet above everything in the hero; the hero copy steps aside while it is open */
 @media (max-width:900px){.hero-nav.open{z-index:6;background:rgba(18,24,20,.94)}.hero-nav.open a{padding:12px 4px;font-size:18.7px}.hero.menu-open .hero-copy{opacity:0;pointer-events:none}.menu-btn{z-index:7}
 }
-@media (forced-colors:active){.intro em{text-decoration:underline;background:none}.who label:has(:checked) span{text-decoration:underline}
+@media (forced-colors:active){.who label:has(:checked) span{text-decoration:underline}
 }

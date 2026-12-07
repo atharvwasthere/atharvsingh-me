@@ -19,7 +19,7 @@
       "pageWhat": "Series B construction-tech company (backed by Accel and Surge). Procurement and cash-flow infrastructure on top of project-management software.",
       "homeBullets": [
         {
-          "text": "The Drive bulk download service.",
+          "text": "The Drive bulk download service: many files as one zip, built to fan out and scale.",
           "link": { "label": "Write-up", "href": "https://blogs.atharvsingh.me/blog/how-i-designed-a-bulk-download-system-that-could-actually-scale" }
         },
         { "text": "Backend workflows, exports and reports." },
@@ -73,7 +73,7 @@
       "pageRole": { "tbc": "Intern (title tbc)" },
       "pageWhat": "Internship. 239 branches, 1,614 commits (his retrospective).",
       "homeBullets": [
-        { "text": "Credit ledger." },
+        { "text": "A credit ledger." },
         { "text": "Vertex AI batch inference." },
         { "text": "Facebook Ad Library caching and leader election." },
         { "text": "Billing systems." },
