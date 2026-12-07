@@ -71,6 +71,15 @@ To make a photo real, upload its web sizes to the media domain and fill its regi
 
 The page then requests `<PUBLIC_MEDIA_BASE>/<key>/<hash>/w<width>.avif` and `.webp` for each width, with `sizes` computed from where the photo sits. A new `hash` gives new URLs, so a regraded photo never needs a cache purge.
 
+### Seeing the handoff photos locally
+
+```bash
+npm run media:photos   # copies the handoff's photos into .media/photos/ (git-ignored)
+npm run dev:photos     # dev server with PUBLIC_PHOTOS=local
+```
+
+With `PUBLIC_PHOTOS=local`, a photo whose registry `key` is still null shows `.media/photos/<id>.webp` instead of the placeholder; a real `key` always wins. Without the flag nothing changes. The whole switch is `src/features/photos/lib/local.ts` plus one line in `Photo.astro`; delete both once the photos are on R2. For a production-like local build: `PUBLIC_PHOTOS=local npm run build && npm run serve`.
+
 `PUBLIC_MEDIA_BASE` sets the media origin at build time, for example `PUBLIC_MEDIA_BASE=https://media.example.com npm run build`. It defaults to `/__media`, which is the local `.media/` folder. Every media URL goes through `mediaUrl()` in `src/shared/media.ts`.
 
 Photo layouts live in `src/content/compositions/`. A section is a list of spreads; each spread has a desktop and a phone layout of slots (`photoId`, `x`, `y`, `w`, `h` in % of the composition width). Replacing a placeholder composition with a real one is a data edit. Each photo id may be placed once on the whole site; a second placement fails the build.

@@ -4,12 +4,14 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "dev:photos": "PUBLIC_PHOTOS=local astro dev",
     "build": "astro build",
     "serve": "node tools/serve-dist.mjs",
     "check": "astro check && node tools/guards/no-binaries.mjs && node tools/guards/banned-strings.mjs",
     "lint": "eslint src tools",
     "lh": "node tools/lighthouse.mjs",
-    "media:local": "node tools/media/link-local.mjs"
+    "media:local": "node tools/media/link-local.mjs",
+    "media:photos": "node tools/media/link-local.mjs --photos"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.5",

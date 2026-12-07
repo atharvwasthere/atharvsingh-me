@@ -1,6 +1,6 @@
 // Copies the hero film and the movie posters from the design handoff into .media/ (git-ignored).
-// .media/ stands in for the R2 media domain during local development. No photographs are copied.
-import { cpSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
+// .media/ stands in for the R2 media domain during local development. Photos are copied only with --photos.
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = process.cwd();
@@ -23,3 +23,37 @@ const copy = (from, to, keep) => {
 
 copy('video', 'video', (name) => /^(gg-|poster-).+\.(webm|mp4|webp)$/.test(name));
 copy('posters', 'posters', (name) => name.endsWith('.webp'));
+
+// Photos only when asked (`npm run media:local -- --photos`): handoff copies for local preview behind PUBLIC_PHOTOS=local.
+if (process.argv.includes('--photos')) {
+  const handoff = join(root, 'handoff/portfolio-handoff');
+  const frames = readdirSync(join(source, 'frames'));
+  // the handoff saved this one under its quote's name, not its id
+  const named = { 'x-96561983': 'r7/img/r7/tell-me-about-the-time-when-timing-has-b.webp' };
+  const find = (id) => {
+    const bare = id.replace(/^f-/, '');
+    const firstFrame = frames.find((name) => name.startsWith(`${bare}_f1_`));
+    return [
+      named[id],
+      `assets/photos/${id}.webp`,
+      `r7/img/r7/${id}.webp`,
+      `r7/img/r7/${id}-f.webp`,
+      `r7/img/${id}.webp`,
+      `assets/frames/${bare}.webp`,
+      firstFrame && `assets/frames/${firstFrame}`,
+    ]
+      .filter(Boolean)
+      .map((rel) => join(handoff, rel))
+      .find((file) => existsSync(file));
+  };
+  const registry = JSON.parse(readFileSync(join(root, 'src/content/photos/registry.json'), 'utf8'));
+  mkdirSync(join(root, '.media/photos'), { recursive: true });
+  const missing = [];
+  for (const { id } of registry) {
+    const file = find(id);
+    if (file) cpSync(file, join(root, '.media/photos', `${id}.webp`));
+    else missing.push(id);
+  }
+  console.log(`photos: ${registry.length - missing.length} of ${registry.length}`);
+  if (missing.length) console.log(`not in the handoff, left as placeholders: ${missing.join(', ')}`);
+}

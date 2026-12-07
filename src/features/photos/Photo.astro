@@ -1,6 +1,7 @@
 ---
 import { mediaUrl } from '@/shared/media';
 import { place } from './placement';
+import { localPhoto } from './lib/local';
 
 interface Props {
   id: string;
@@ -20,6 +21,7 @@ const w = p.width ?? 1050;
 const h = p.height ?? 1400;
 // an empty image of the photo's own proportions, so every layout rule written for the real <img> applies unchanged
 const blank = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}'/%3E`;
+const local = ready ? null : localPhoto(id);
 ---
 
 {
@@ -41,6 +43,6 @@ const blank = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' view
       />
     </picture>
   ) : (
-    <img class:list={['ph-slot', cls]} src={blank} width={w} height={h} alt={p.alt} data-photo={id} loading={eager ? 'eager' : 'lazy'} decoding="async" style={style} />
+    <img class:list={[!local && 'ph-slot', cls]} src={local ?? blank} width={w} height={h} alt={p.alt} data-photo={id} loading={eager ? 'eager' : 'lazy'} decoding="async" style={style} />
   )
 }
