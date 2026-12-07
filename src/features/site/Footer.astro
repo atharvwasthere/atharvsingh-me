@@ -2,6 +2,7 @@
 import ContactLinks from './ContactLinks.astro';
 import Photo from '@/features/photos/Photo.astro';
 import { site } from '@/content';
+import { mediaUrl } from '@/shared/media';
 
 interface Props {
   home?: boolean;
@@ -45,5 +46,19 @@ const { person } = site;
         )
       }
     </div>
+  </div>
+  <div class="ft-ghats">
+    <picture>
+      <source media="(max-width:900px)" srcset={mediaUrl('site/varanasi-900.webp')} width="900" height="507" />
+      <img
+        src={mediaUrl('site/varanasi.webp')}
+        width="1672"
+        height="941"
+        loading="lazy"
+        decoding="async"
+        alt="Halftone drawing of river ghats at sunrise in navy and saffron: temple spires, steps and boats"
+      />
+    </picture>
+    <p class="ft-gt">That’s the whole archive, for now.<span>Built in Bengaluru. Still being added to.</span></p>
   </div>
 </footer>

@@ -1,4 +1,4 @@
-// Copies the hero film and the movie posters from the design handoff into .media/ (git-ignored).
+// Copies the hero film, the movie posters and the motion lab drawings from the design handoff into .media/ (git-ignored).
 // .media/ stands in for the R2 media domain during local development. Photos are copied only with --photos.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -23,6 +23,14 @@ const copy = (from, to, keep) => {
 
 copy('video', 'video', (name) => /^(gg-|poster-).+\.(webm|mp4|webp)$/.test(name));
 copy('posters', 'posters', (name) => name.endsWith('.webp'));
+
+// Motion lab drawings (footer ghats, scooter statue), saved from the lab artifact into handoff/motion-lab/.
+const lab = join(root, 'handoff/motion-lab');
+if (existsSync(lab)) {
+  mkdirSync(join(root, '.media/site'), { recursive: true });
+  for (const name of readdirSync(lab)) cpSync(join(lab, name), join(root, '.media/site', name));
+  console.log(`site: ${readdirSync(lab).length} files`);
+} else console.log('handoff/motion-lab not found: footer and scooter drawings stay missing.');
 
 // Photos only when asked (`npm run media:local -- --photos`): handoff copies for local preview behind PUBLIC_PHOTOS=local.
 if (process.argv.includes('--photos')) {
