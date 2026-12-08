@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SubBar from '@/features/site/SubBar.astro';
+import '@/styles/pages-shared.css';
+import { site } from '@/content';
+import { notFoundGraph } from '@/features/seo/jsonld';
+---
+
+<BaseLayout {...site.seo.notFound} path="/404" jsonld={notFoundGraph()} noindex bodyClass="pg pg-404" footer={false}>
+  <SubBar />
+  <main id="main" class="wrap nf">
+    <h1>Nothing at this address.</h1>
+    <p><a href="/">Home</a></p>
+    <div class="nf-hl" data-island="plug" role="img" aria-label="A plug on the floor at the end of its cord, short of the wall socket."></div>
+  </main>
+</BaseLayout>

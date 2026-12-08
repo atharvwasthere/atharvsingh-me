@@ -110,6 +110,10 @@
     "photos": {
       "title": "Atharv Singh · Photos",
       "description": "Photos: one day, two years long. Atharv Singh's photos, ordered by the time of day they were taken. Each caption is the date and time, or undated."
+    },
+    "notFound": {
+      "title": "Atharv Singh · Nothing at this address",
+      "description": "Nothing at this address. There is no page here on Atharv Singh's site; the link on this page goes back home."
     }
   }
 }

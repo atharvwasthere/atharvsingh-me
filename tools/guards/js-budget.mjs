@@ -6,8 +6,8 @@ import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 const DIR = process.argv[2] ?? 'dist';
-// /projects: 5 KB plus the Hairline drawer, which loads on mount (ARCHITECTURE.md).
-const BUDGETS = { '/': 15, '/work/': 5, '/working-with-me/': 5, '/projects/': 11, '/photos/': 15 };
+// /projects: 5 KB plus the Hairline drawer, which loads on mount (ARCHITECTURE.md). /404: the same for the plug.
+const BUDGETS = { '/': 15, '/work/': 5, '/working-with-me/': 5, '/projects/': 11, '/photos/': 15, '/404.html': 11 };
 const assets = readdirSync(join(DIR, '_astro')).filter((f) => f.endsWith('.js'));
 const gz = (s) => gzipSync(s).length;
 const ON_CLICK = [];
@@ -24,7 +24,7 @@ const withImports = (file, seen, re = ANY) => {
 
 let failed = false;
 for (const [route, kb] of Object.entries(BUDGETS)) {
-  const page = join(DIR, route, 'index.html');
+  const page = route.endsWith('.html') ? join(DIR, route) : join(DIR, route, 'index.html');
   if (!existsSync(page)) continue;
   const html = readFileSync(page, 'utf8');
   const inline = [...html.matchAll(/<script(?![^>]*\b(?:src|type="application\/(?:ld\+)?json"))[^>]*>([\s\S]*?)<\/script>/g)];

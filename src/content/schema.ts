@@ -28,7 +28,7 @@ export const siteSchema = z.object({
     text: z.array(z.object({ t: z.string(), em: z.boolean().optional(), note: z.literal('load').optional() })),
     cta: z.object({ label: z.string(), href, arrow: z.enum(['→', '↓']) }),
   })).length(5),
-  seo: z.object({ home: seoEntry, work: seoEntry, workingWithMe: seoEntry, projects: seoEntry, photos: seoEntry }),
+  seo: z.object({ home: seoEntry, work: seoEntry, workingWithMe: seoEntry, projects: seoEntry, photos: seoEntry, notFound: seoEntry }),
 });
 
 const workItem = z.object({

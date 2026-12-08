@@ -8,14 +8,16 @@ interface Props {
   path: string;
   type?: 'profile' | 'website';
   jsonld: object;
+  noindex?: boolean;
 }
-const { title, description, path, type = 'website', jsonld } = Astro.props;
+const { title, description, path, type = 'website', jsonld, noindex } = Astro.props;
 const canonical = new URL(path, Astro.site).href;
 const image = new URL(mediaUrl('video/poster-1280.webp'), Astro.site).href;
 ---
 
 <title>{title}</title>
 <meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex" />}
 <link rel="canonical" href={canonical} />
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={site.person.name} />

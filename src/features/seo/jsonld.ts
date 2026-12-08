@@ -48,6 +48,11 @@ export const workingWithMeGraph = () => ({
   '@graph': [page('/working-with-me/', site.seo.workingWithMe.title)],
 });
 
+export const notFoundGraph = () => ({
+  '@context': 'https://schema.org',
+  '@graph': [page('/404', site.seo.notFound.title)],
+});
+
 export const photosGraph = () => ({
   '@context': 'https://schema.org',
   '@graph': [page('/photos/', site.seo.photos.title)],

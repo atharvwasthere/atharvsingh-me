@@ -3,7 +3,7 @@ import Signature from './Signature.astro';
 import { site } from '@/content';
 
 interface Props {
-  current: 'work' | 'projects' | 'working-with-me';
+  current?: 'work' | 'projects' | 'working-with-me';
 }
 const { current } = Astro.props;
 const items = [

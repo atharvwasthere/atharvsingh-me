@@ -14,3 +14,7 @@
 }
 .co-n{display:flex;align-items:center;gap:.3em}
 .co-logo{height:.7em;width:auto;flex:none;color:var(--ink)}
+
+.nf{padding-block:clamp(56px,9vw,120px) 64px}
+.nf p{margin:24px 0 0;font:700 1.25rem/1.2 var(--sans)}
+.nf-hl{--hairline-plate:var(--paper);display:block;width:min(520px,100%);aspect-ratio:5/4;margin-top:clamp(32px,5vw,64px)}
