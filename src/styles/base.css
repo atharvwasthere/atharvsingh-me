@@ -50,9 +50,10 @@ summary{cursor:pointer}
 /* ---------- sub-page bar ---------- */
 .bar{border-bottom:1px solid var(--rule);background:var(--paper)}
 .bar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
-.bar-a{display:flex;align-items:center;width:48px;min-height:48px;padding:4px;color:var(--ink)}
+.bar-a{display:flex;align-items:center;width:max(58px,5.6vw);min-height:48px;padding:4px;color:var(--ink)}
 .bar-a svg{width:100%;height:auto}
-.bar-nav{display:flex;gap:26px;font:700 .9375rem/1.2 var(--sans)}
+/* same scale as the hero's overlay nav, so moving off home doesn't jump in size */
+.bar-nav{display:flex;gap:max(18px,1.7vw);font:700 max(18.7px,1.3vw)/1.2 var(--sans)}
 .bar-nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap}
 .bar-nav a:hover{text-decoration:underline}
 .bar-nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--orange)}
@@ -82,13 +83,13 @@ summary{cursor:pointer}
 @media (max-width:640px){.ft-ghats{display:flex;flex-direction:column-reverse;background:#F6D9AE}.ft-gt{position:static;max-width:none;text-align:left;padding:28px 16px 20px}.ft-ghats img{min-height:0;aspect-ratio:4/3;-webkit-mask-image:none;mask-image:none}}
 
 @media (max-width:900px){
- .bar-nav{gap:18px;font-size:.875rem}
+ .bar-a{width:58px}
+ .bar-nav{gap:18px}
  .ft-l{grid-column:1/-1}.ft-story{grid-column:1/5;margin-top:32px}
 }
 @media (max-width:640px){
  body{font-size:1rem}
  .bar-in{flex-direction:column;align-items:flex-start;gap:0;padding-top:8px;min-height:0}
- .bar-a{width:46px}
  .bar-nav{width:calc(100% + 2*var(--g));margin-inline:calc(-1*var(--g));padding-inline:var(--g);overflow-x:auto;scrollbar-width:none;gap:20px;scroll-padding-inline:16px}
  .bar-nav::-webkit-scrollbar{display:none}
  .ft{padding-top:48px}
