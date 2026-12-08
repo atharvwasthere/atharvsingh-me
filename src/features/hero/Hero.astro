@@ -1,6 +1,5 @@
 ---
 import './hero.css';
-import './marks.css';
 import Signature from '@/features/site/Signature.astro';
 import { mediaUrl } from '@/shared/media';
 import type { Site } from '@/content/schema';
@@ -73,9 +72,29 @@ const nav = [
           site.personas.map((p) => (
             <div class="intro" data-for={p.id}>
               <p>
-                {p.text.map((seg) =>
-                  seg.em ? <em>{seg.note ? <span data-note={seg.note}>{seg.t}</span> : seg.t}</em> : seg.t,
-                )}
+                {p.text.map((seg) => {
+                  if (seg.note !== 'load') return seg.em ? <em>{seg.t}</em> : seg.t;
+                  return (
+                    <span class="sl">
+                      <em>
+                        <button type="button" class="sl-b" aria-expanded="false" aria-describedby="sl-t">
+                          {seg.t}
+                        </button>
+                      </em>
+                      <span class="sl-n">
+                        <svg viewBox="0 0 46 34" aria-hidden="true">
+                          <path d="M4 2 C 6 14, 12 24, 30 28 M30 28 l-8 -5 M30 28 l-7 4" />
+                        </svg>
+                        <span class="sl-t" id="sl-t">
+                          this page took <b data-ms>…</b> ms to reach you
+                        </span>
+                        <a class="sl-how" href="/req/">
+                          how? <span aria-hidden="true">↗</span>
+                        </a>
+                      </span>
+                    </span>
+                  );
+                })}
               </p>
               <a class="cta" href={p.cta.href}>
                 <span class="cta-t">{p.cta.label}</span> <span aria-hidden="true">{p.cta.arrow}</span>

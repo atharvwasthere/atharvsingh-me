@@ -93,3 +93,37 @@
 }
 @media (forced-colors:active){.who label:has(:checked) span{text-decoration:underline}
 }
+
+/* r9 "slow": hover, focus or tap draws a pen note; leaving keeps it 700ms so the pointer can reach "how?" */
+@font-face{font-family:'Nanum Pen Script';src:url(../../assets/fonts/NanumPenScript-latin.woff2) format('woff2');font-display:swap;font-weight:400}
+:root{--pen:#2337C6;--hand:'Nanum Pen Script','Segoe Print','Bradley Hand',cursive}
+.sl{position:relative;white-space:nowrap}
+.sl-b{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;letter-spacing:inherit}
+.sl-b:focus-visible{outline:2px solid var(--pen);outline-offset:3px;border-radius:2px}
+.sl-n{position:absolute;left:55%;top:100%;z-index:9;width:max-content;color:var(--pen);font:400 clamp(1.35rem,1.05rem + .8vw,1.75rem)/1.05 var(--hand);letter-spacing:0;text-align:left;pointer-events:none}
+.sl-n svg{display:block;width:40px;height:30px;margin-left:-4px;overflow:visible}
+.sl-n path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:80;stroke-dashoffset:80;transition:stroke-dashoffset 160ms cubic-bezier(.23,1,.32,1) 700ms}
+.sl-t,.sl-how{display:block;width:max-content;opacity:0;transition:opacity 160ms cubic-bezier(.23,1,.32,1) 700ms}
+.sl-t{margin-top:-2px;padding:0 4px;border-radius:2px;background:rgba(247,242,232,.9)}
+.sl-t b{font-weight:400}
+.sl-how{visibility:hidden;pointer-events:auto;margin-top:2px;padding:6px 4px;color:var(--pen);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;transition:opacity 160ms cubic-bezier(.23,1,.32,1) 700ms,visibility 0s 860ms}
+.sl-how:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+.intro[data-for="anyone"] .cta{margin-top:clamp(64px,6vw,84px)}
+@media (hover:hover) and (pointer:fine){
+ .sl:not(.is-shut):hover path{stroke-dashoffset:0;transition:stroke-dashoffset 320ms cubic-bezier(.23,1,.32,1)}
+ .sl:not(.is-shut):hover .sl-t{opacity:1;transition:opacity 200ms cubic-bezier(.23,1,.32,1) 120ms}
+ .sl:not(.is-shut):hover .sl-how{opacity:1;visibility:visible;transition:opacity 200ms cubic-bezier(.23,1,.32,1) 200ms,visibility 0s}
+}
+.sl.is-open path,.sl:not(.is-shut):has(:focus-visible) path{stroke-dashoffset:0;transition:stroke-dashoffset 320ms cubic-bezier(.23,1,.32,1)}
+.sl.is-open .sl-t,.sl:not(.is-shut):has(:focus-visible) .sl-t{opacity:1;transition:opacity 200ms cubic-bezier(.23,1,.32,1) 120ms}
+.sl.is-open .sl-how,.sl:not(.is-shut):has(:focus-visible) .sl-how{opacity:1;visibility:visible;transition:opacity 200ms cubic-bezier(.23,1,.32,1) 200ms,visibility 0s}
+.sl.is-shut path,.sl.is-shut .sl-t,.sl.is-shut .sl-how{transition-delay:0s}
+@media (prefers-reduced-motion:reduce){
+ .sl-n path{stroke-dashoffset:0}
+ .sl-n svg{opacity:0;transition:opacity 160ms ease-out 700ms}
+ .sl.is-open svg,.sl:not(.is-shut):has(:focus-visible) svg{opacity:1;transition:opacity 200ms ease-out}
+}
+@media (prefers-reduced-motion:reduce) and (hover:hover) and (pointer:fine){.sl:not(.is-shut):hover svg{opacity:1;transition:opacity 200ms ease-out}}
+/* phones and tablets: the board's one-line note runs off screen, so it wraps under the word */
+@media (max-width:900px){.sl-n{left:0;width:9em}.sl-t{width:fit-content;white-space:normal}.intro[data-for="anyone"] .cta{margin-top:124px}}
+@media (forced-colors:active){.sl-n{color:CanvasText}.sl-t{background:Canvas}}

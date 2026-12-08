@@ -25,10 +25,9 @@ export const siteSchema = z.object({
   personas: z.array(z.object({
     id: z.enum(['anyone', 'recruiters', 'pm', 'finance', 'designers']),
     label: z.string(),
-    text: z.array(z.object({ t: z.string(), em: z.boolean().optional(), note: z.string().optional() })),
+    text: z.array(z.object({ t: z.string(), em: z.boolean().optional(), note: z.literal('load').optional() })),
     cta: z.object({ label: z.string(), href, arrow: z.enum(['→', '↓']) }),
   })).length(5),
-  heroNotes: z.array(z.object({ id: z.string(), note: z.string(), style: z.enum(['circle', 'underline']), place: z.enum(['below', 'above', 'left', 'right']) })),
   seo: z.object({ home: seoEntry, work: seoEntry, workingWithMe: seoEntry, projects: seoEntry }),
 });
 

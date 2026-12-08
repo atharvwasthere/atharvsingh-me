@@ -113,8 +113,46 @@ const film = (hero: HTMLElement) => {
   else addEventListener('load', later);
 };
 
+// "this page took N ms": first contentful paint, or the last response byte where FCP isn't reported
+const slowNote = (hero: HTMLElement) => {
+  const sl = $('.sl', hero);
+  const btn = $<HTMLButtonElement>('.sl-b', hero);
+  const ms = $('[data-ms]', hero);
+  if (!sl || !btn || !ms) return;
+  const fill = () => {
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    const total = performance.getEntriesByName('first-contentful-paint')[0]?.startTime || nav?.responseEnd;
+    if (total) ms.textContent = String(Math.round(total));
+  };
+  const set = (open: boolean) => {
+    sl.classList.toggle('is-open', open);
+    sl.classList.toggle('is-shut', !open);
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) fill();
+  };
+  fill();
+  const unshut = () => sl.classList.remove('is-shut');
+  sl.addEventListener('pointerenter', () => {
+    unshut();
+    fill();
+  });
+  sl.addEventListener('focusin', fill);
+  btn.addEventListener('click', () => set(!sl.classList.contains('is-open')));
+  sl.addEventListener('pointerleave', unshut);
+  sl.addEventListener('focusout', (e) => {
+    if (!sl.contains(e.relatedTarget as Node | null)) unshut();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sl.matches('.is-open, :hover, :focus-within')) set(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (sl.classList.contains('is-open') && !sl.contains(e.target as Node)) set(false);
+  });
+};
+
 export const mount = (hero: HTMLElement) => {
   personas(hero);
   menu(hero);
   film(hero);
+  slowNote(hero);
 };

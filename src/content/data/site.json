@@ -35,9 +35,9 @@
         { "t": "Hi, I’m Atharv. I build " },
         { "t": "backend systems", "em": true },
         { "t": " in Bangalore, read " },
-        { "t": "old CS papers", "em": true, "note": "hero-papers" },
+        { "t": "old CS papers", "em": true },
         { "t": " in cafés, and keep asking why things are " },
-        { "t": "slow", "em": true, "note": "hero-slow" },
+        { "t": "slow", "em": true, "note": "load" },
         { "t": "." }
       ],
       "cta": { "label": "What I’m up to", "href": "#week", "arrow": "↓" }
@@ -89,10 +89,6 @@
       ],
       "cta": { "label": "Things I’ve built", "href": "#work", "arrow": "→" }
     }
-  ],
-  "heroNotes": [
-    { "id": "hero-papers", "note": "seven of them on the shelf, on the Projects page", "style": "circle", "place": "below" },
-    { "id": "hero-slow", "note": "the Vertex one went from 5 h to 14–24 min", "style": "underline", "place": "below" }
   ],
   "seo": {
     "home": {
