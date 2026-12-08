@@ -1,11 +1,9 @@
-import { $, $$, reducedMotion } from '@/shared/dom';
+import { $, $$ } from '@/shared/dom';
 import type { Lights } from '@/content/schema';
 import { when } from '@/features/photos/lib/when';
 
 type Rect = { x: number; y: number; w: number; h: number };
-type Mode = 'stack' | 'apart';
 
-const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
 const clock = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 
 // The night nearest the visitor's hour (±60 min, round the clock), and the next one after it.
@@ -52,49 +50,31 @@ export const mount = async (root: HTMLElement) => {
   let W = 0;
   let H = 0;
   let dpr = 1;
-  let mode: Mode = 'stack';
-  let t = 1;
-  let from: Rect[] | null = null;
   let rects: Rect[] = [];
   let hot = -1;
   let pinned = -1;
-  let raf = 0;
 
-  const layout = (m: Mode): Rect[] => {
-    const cols = m === 'stack' ? 1 : 6;
-    const rows = m === 'stack' ? 1 : Math.ceil(lights.length / cols);
-    const pad = m === 'stack' ? 20 : 6;
-    const cw = W / cols;
-    const ch = H / rows;
-    return lights.map((p, i) => {
-      const c = m === 'stack' ? 0 : i % cols;
-      const r = m === 'stack' ? 0 : Math.floor(i / cols);
-      const bw = cw - pad * 2;
-      const bh = ch - pad * 2;
-      let w = bw;
+  // every night stacked in one frame, each fitted to the field by its own aspect ratio
+  const layout = (): Rect[] =>
+    lights.map((p) => {
+      let w = W - 40;
       let h = w / p.ar;
-      if (h > bh) {
-        h = bh;
+      if (h > H - 40) {
+        h = H - 40;
         w = h * p.ar;
       }
-      return { x: c * cw + (cw - w) / 2, y: r * ch + (ch - h) / 2, w, h };
+      return { x: (W - w) / 2, y: (H - h) / 2, w, h };
     });
-  };
 
   const draw = () => {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'lighter';
-    const k = ease(t);
-    const scale = Math.max(0.7, Math.min(W, H) / 520) * (mode === 'apart' ? 0.6 : 1);
+    const scale = Math.max(0.7, Math.min(W, H) / 520);
     lights.forEach((p, i) => {
       const a = rects[i];
       if (!a) return;
-      const b = from?.[i] ?? a;
-      const x0 = b.x + (a.x - b.x) * k;
-      const y0 = b.y + (a.y - b.y) * k;
-      const w = b.w + (a.w - b.w) * k;
-      const h = b.h + (a.h - b.h) * k;
+      const { x: x0, y: y0, w, h } = a;
       const lit = hot < 0 || hot === i;
       for (const [px, py, size, colour] of p.pts) {
         const X = x0 + px * w;
@@ -115,8 +95,8 @@ export const mount = async (root: HTMLElement) => {
     ctx.globalCompositeOperation = 'source-over';
   };
 
-  // With nothing pinned, "All nights" shows the visitor's-hour night.
-  const rest = () => (pinned >= 0 ? pinned : mode === 'stack' ? hour.near : -1);
+  // With nothing pinned, the visitor's-hour night shows.
+  const rest = () => (pinned >= 0 ? pinned : hour.near);
 
   const pin = (i: number) => {
     pinned = i;
@@ -149,29 +129,6 @@ export const mount = async (root: HTMLElement) => {
     draw();
   };
 
-  const setMode = (m: Mode) => {
-    from = rects;
-    mode = m;
-    rects = layout(m);
-    focus(rest());
-    cancelAnimationFrame(raf);
-    if (reducedMotion.matches) {
-      t = 1;
-      from = null;
-      draw();
-      return;
-    }
-    t = 0;
-    const start = performance.now();
-    const step = (now: number) => {
-      t = Math.min(1, (now - start) / 720);
-      draw();
-      if (t < 1) raf = requestAnimationFrame(step);
-      else from = null;
-    };
-    raf = requestAnimationFrame(step);
-  };
-
   const size = () => {
     const b = field.getBoundingClientRect();
     W = b.width;
@@ -179,7 +136,7 @@ export const mount = async (root: HTMLElement) => {
     dpr = Math.min(2, devicePixelRatio || 1);
     canvas.width = W * dpr;
     canvas.height = H * dpr;
-    rects = layout(mode);
+    rects = layout();
     focus(hot);
   };
 
@@ -227,12 +184,6 @@ export const mount = async (root: HTMLElement) => {
     if (best !== hot) focus(best < 0 ? rest() : best);
   });
   canvas.addEventListener('pointerleave', () => focus(rest()));
-  for (const radio of $$<HTMLInputElement>('input[name=ltm]', root)) {
-    radio.addEventListener('change', () => {
-      pin(-1);
-      setMode(radio.value as Mode);
-    });
-  }
   new ResizeObserver(size).observe(field);
   size();
   focus(rest());
