@@ -13,7 +13,7 @@ import { workingWithMeGraph } from '@/features/seo/jsonld';
 const { page } = howIWork;
 ---
 
-<BaseLayout {...site.seo.workingWithMe} path="/working-with-me/" jsonld={workingWithMeGraph()} bodyClass="pg pg-wm">
+<BaseLayout {...site.seo.workingWithMe} path="/working-with-me/" jsonld={workingWithMeGraph()} bodyClass="pg pg-wm" footer="working-with-me">
   <SubBar current="working-with-me" />
   <main id="main" class="wrap wm">
     <WmHeader kicker={page.kicker} title={page.title} lede={page.lede} photo={page.anchorPhoto} />

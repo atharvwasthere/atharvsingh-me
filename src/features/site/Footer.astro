@@ -4,51 +4,111 @@ import Photo from '@/features/photos/Photo.astro';
 import { site } from '@/content';
 import { mediaUrl } from '@/shared/media';
 
+export type FooterPage = 'home' | 'work' | 'working-with-me' | 'projects';
 interface Props {
-  home?: boolean;
+  page: FooterPage;
 }
-const { home = false } = Astro.props;
+const { page } = Astro.props;
 const { person } = site;
+
+// one picture per page, from the canvas "Footers" boards; m = the 900px phone copy
+const pics = {
+  home: {
+    img: 'varanasi',
+    w: 1672,
+    h: 941,
+    mh: 507,
+    head: 'That’s the whole archive, for now.',
+    alt: 'Halftone drawing of river ghats at sunrise in navy and saffron: temple spires, steps and boats',
+  },
+  work: {
+    img: 'forge',
+    w: 2172,
+    h: 724,
+    mh: 300,
+    head: 'That’s the 60-second version.',
+    alt: 'Engraving of a smith striking an anvil, sparks flying, in green ink on gold',
+  },
+  'working-with-me': {
+    img: 'moai',
+    w: 1920,
+    h: 1080,
+    mh: 506,
+    head: 'Still standing by everything on this page.',
+    alt: 'Halftone drawing of moai statues on a grassy slope under a navy sky',
+  },
+  projects: {
+    img: 'lal-chowk',
+    w: 2172,
+    h: 724,
+    mh: 300,
+    head: 'More builds when there are more.',
+    alt: 'The Lal Chowk clock tower lit in saffron, white and green at night, halftone',
+  },
+};
+const pic = pics[page];
+const nav = [
+  { id: 'home', label: 'Home', href: '/' },
+  { id: 'work', label: 'The 60-second version', href: '/work/' },
+  { id: 'working-with-me', label: 'Working with me', href: '/working-with-me/' },
+  { id: 'projects', label: 'Projects', href: '/projects/' },
+  { id: 'photos', label: 'Photos', href: '/photos/' },
+].filter((n) => n.id !== page);
 ---
 
-<footer class:list={['ft', { 'ft-home': home }]} id="contact">
-  <div class="wrap ft-in">
-    <div class="ft-l">
-      <h2 class="ft-k">Say hello</h2>
-      <ContactLinks class="ft-links" />
-    </div>
-    {
-      home && (
-        <figure class="ft-story">
-          <Photo id="ecffcb0f" where="home/footer" sizes="(max-width:640px) 96px, (max-width:900px) 29vw, 21vw" />
-        </figure>
-      )
-    }
-    <div class="ft-meta">
-      <p>{person.name} · {person.city} · from {person.home}</p>
-      <p class="ft-dot">
-        The dot on the i changes with who you are: round for anyone, square for <span class="e25">recruiters</span>, a
-        triangle for <span class="e50">finance folks</span>, a heart for <span class="e100">curiosities</span>.
-      </p>
-      <p class="ft-nav">
-        <a href="/work/">The 60-second version</a>
-        <a href="/working-with-me/">Working with me</a>
-        <a href="/projects/">Projects</a>
-      </p>
-    </div>
-  </div>
-  <div class="ft-ghats">
-    <picture>
-      <source media="(max-width:900px)" srcset={mediaUrl('site/varanasi-900.webp')} width="900" height="507" />
-      <img
-        src={mediaUrl('site/varanasi.webp')}
-        width="1672"
-        height="941"
-        loading="lazy"
-        decoding="async"
-        alt="Halftone drawing of river ghats at sunrise in navy and saffron: temple spires, steps and boats"
-      />
-    </picture>
-    <p class="ft-gt">That’s the whole archive, for now.<span>Built in Bengaluru. Still being added to.</span></p>
-  </div>
+<footer class={`ft ft-${page}`} id="contact">
+  {
+    page === 'home' ? (
+      <>
+        <div class="wrap ft-top">
+          <p class="ft-k">Say hello</p>
+          <ContactLinks class="ft-links" arrows />
+          <nav class="ft-nav" aria-label="Footer">
+            {nav.map((n) => (
+              <a href={n.href}>{n.label}</a>
+            ))}
+          </nav>
+          <figure class="ft-story">
+            <Photo id="ecffcb0f" where="home/footer" sizes="(max-width:900px) 96px, 220px" />
+          </figure>
+        </div>
+        <div class="ft-band">
+          <picture>
+            <source media="(max-width:900px)" srcset={mediaUrl(`site/${pic.img}-900.webp`)} width="900" height={pic.mh} />
+            <img src={mediaUrl(`site/${pic.img}.webp`)} width={pic.w} height={pic.h} loading="lazy" decoding="async" alt={pic.alt} />
+          </picture>
+          <div class="ft-say">
+            <h2 class="ft-h">{pic.head}</h2>
+            <p class="ft-meta">{person.name} · Built in Bengaluru. Still being added to.</p>
+            <p class="ft-meta ft-dot">
+              The dot on the i changes with who you are: round for anyone, square for <span class="e25">recruiters</span>, a
+              triangle for <span class="e50">finance folks</span>, a heart for <span class="e100">curiosities</span>.
+            </p>
+          </div>
+        </div>
+      </>
+    ) : (
+      <div class="ft-pic">
+        <picture>
+          <source media="(max-width:900px)" srcset={mediaUrl(`site/${pic.img}-900.webp`)} width="900" height={pic.mh} />
+          <img src={mediaUrl(`site/${pic.img}.webp`)} width={pic.w} height={pic.h} loading="lazy" decoding="async" alt={pic.alt} />
+        </picture>
+        <div class="ft-in">
+          <h2 class="ft-h">{pic.head}</h2>
+          <p class="ft-k">Say hello</p>
+          <ContactLinks class="ft-links" arrows />
+          <nav class="ft-nav" aria-label="Footer">
+            {nav.map((n) => (
+              <a href={n.href}>{n.label}</a>
+            ))}
+          </nav>
+          <p class="ft-meta">{person.name} · Built in Bengaluru. Still being added to.</p>
+          <p class="ft-meta ft-dot">
+            The dot on the i changes with who you are: round for anyone, square for <span class="e25">recruiters</span>, a
+            triangle for <span class="e50">finance folks</span>, a heart for <span class="e100">curiosities</span>.
+          </p>
+        </div>
+      </div>
+    )
+  }
 </footer>

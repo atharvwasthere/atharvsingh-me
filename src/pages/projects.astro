@@ -12,7 +12,7 @@ import { papers, projects, site } from '@/content';
 import { projectsGraph } from '@/features/seo/jsonld';
 ---
 
-<BaseLayout {...site.seo.projects} path="/projects/" jsonld={projectsGraph()} bodyClass="pg pg-proj">
+<BaseLayout {...site.seo.projects} path="/projects/" jsonld={projectsGraph()} bodyClass="pg pg-proj" footer="projects">
   <SubBar current="projects" />
   <main id="main">
     <ProjectsHeader kicker={projects.kicker} title={projects.title} lede={projects.lede} photo={projects.photo} />

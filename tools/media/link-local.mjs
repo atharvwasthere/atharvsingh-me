@@ -39,6 +39,14 @@ if (existsSync(lab)) {
   console.log(`site: ${readdirSync(lab).length} files`);
 } else console.log('handoff/motion-lab not found: footer and scooter drawings stay missing.');
 
+// Per-page footer pictures (forge, moai, Lal Chowk), saved from the canvas "Footers" boards into handoff/footers/.
+const footers = join(root, 'handoff/footers');
+if (existsSync(footers)) {
+  mkdirSync(join(root, '.media/site'), { recursive: true });
+  for (const name of readdirSync(footers)) cpSync(join(footers, name), join(root, '.media/site', name));
+  console.log(`footers: ${readdirSync(footers).length} files`);
+} else console.log('handoff/footers not found: the /work, /working-with-me and /projects footer pictures stay missing.');
+
 // Photos only when asked (`npm run media:local -- --photos`): handoff copies for local preview behind PUBLIC_PHOTOS=local.
 if (process.argv.includes('--photos')) {
   const handoff = join(root, 'handoff/portfolio-handoff');

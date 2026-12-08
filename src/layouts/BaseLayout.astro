@@ -2,7 +2,7 @@
 import '@/styles/base.css';
 import '@/features/photos/photos.css';
 import Seo from '@/features/seo/Seo.astro';
-import Footer from '@/features/site/Footer.astro';
+import Footer, { type FooterPage } from '@/features/site/Footer.astro';
 import serif from '@/assets/fonts/GeistSerif-Variable.woff2?url';
 import sans from '@/assets/fonts/Satoshi-Variable.woff2?url';
 
@@ -14,11 +14,10 @@ interface Props {
   jsonld: object;
   bodyClass: string;
   skipTo?: string;
-  home?: boolean;
-  /** /photos ends on its own clip instead of the site footer. */
-  footer?: boolean;
+  /** which page's footer picture; false where the page ends on its own (the /photos clip) */
+  footer: FooterPage | false;
 }
-const { bodyClass, skipTo = '#main', home = false, footer = true, ...seo } = Astro.props;
+const { bodyClass, skipTo = '#main', footer, ...seo } = Astro.props;
 ---
 
 <!doctype html>
@@ -35,7 +34,7 @@ const { bodyClass, skipTo = '#main', home = false, footer = true, ...seo } = Ast
   <body class={bodyClass}>
     <a class="skip" href={skipTo}>Skip to content</a>
     <slot />
-    {footer && <Footer home={home} />}
+    {footer && <Footer page={footer} />}
     <script>
       import '@/shared/islands';
     </script>

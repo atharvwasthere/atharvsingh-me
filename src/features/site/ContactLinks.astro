@@ -4,16 +4,17 @@ import { isTbc, site } from '@/content';
 
 interface Props {
   class: string;
+  arrows?: boolean;
 }
-const { class: cls } = Astro.props;
+const { class: cls, arrows = false } = Astro.props;
 const { links, blog } = site;
 const pending = [links.email, links.linkedin, links.resume];
 const labels = ['Email', 'LinkedIn', 'Resume'];
 ---
 
 <ul class={cls}>
-  <li><a href={links.github}>GitHub</a></li>
-  <li><a href={links.blog}>{blog.name}</a></li>
+  <li><a href={links.github}>GitHub{arrows && <span aria-hidden="true">↗</span>}</a></li>
+  <li><a href={links.blog}>{blog.name}{arrows && <span aria-hidden="true">↗</span>}</a></li>
   {
     pending.map((value, i) => (
       <li>{isTbc(value) ? <Tbc text={value.tbc} /> : <a href={i === 0 ? `mailto:${value}` : value}>{labels[i]}</a>}</li>

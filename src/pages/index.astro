@@ -13,7 +13,7 @@ import { homeGraph } from '@/features/seo/jsonld';
 import { curiosities, films, howIWork, lights, quotes, schedule, site, work, writing } from '@/content';
 ---
 
-<BaseLayout {...site.seo.home} path="/" type="profile" jsonld={homeGraph()} bodyClass="home" skipTo="#work" home>
+<BaseLayout {...site.seo.home} path="/" type="profile" jsonld={homeGraph()} bodyClass="home" skipTo="#work" footer="home">
   <HeroPreload slot="head" />
   <main id="main">
     <Hero site={site} />

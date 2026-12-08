@@ -18,7 +18,7 @@ import { workGraph } from '@/features/seo/jsonld';
 const { page } = work;
 ---
 
-<BaseLayout {...site.seo.work} path="/work/" jsonld={workGraph()} bodyClass="pg pg-work">
+<BaseLayout {...site.seo.work} path="/work/" jsonld={workGraph()} bodyClass="pg pg-work" footer="work">
   <SubBar current="work" />
   <main id="main" class="wrap rw">
     <RecruiterHeader kicker={page.kicker} person={site.person} links={site.links} />
