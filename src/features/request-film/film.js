@@ -212,7 +212,8 @@ const build = (V) => {
   fit(); addEventListener('resize', fit);
   const bp = $('#bp'), scrub = $('#scrub');
   tl.eventCallback('onUpdate', () => { scrub.value = Math.round(tl.progress()*1000); });
-  tl.eventCallback('onComplete', () => { bp.textContent = 'Play'; });
+  // played through: go home; a scrub to the end or reduced motion leaves tl paused, so they stay
+  tl.eventCallback('onComplete', () => { bp.textContent = 'Play'; if (!tl.paused()) $('#bx').click(); });
   bp.onclick = () => { if (tl.paused() || tl.progress() === 1) { if (tl.progress() === 1) tl.restart(); else tl.play(); bp.textContent = 'Pause'; } else { tl.pause(); bp.textContent = 'Play'; } };
   scrub.oninput = () => { tl.pause(); bp.textContent = 'Play'; tl.progress(scrub.value/1000); };
   $('#br').onclick = () => { tl.restart(); bp.textContent = 'Pause'; };
