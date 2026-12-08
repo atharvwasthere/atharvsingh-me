@@ -10,18 +10,22 @@
   {
     "id": "7d9c0f89",
     "key": null,
-    "alt": "\"I just have a lot of feelings\" film still (for the quotes section, not your photo)",
+    "alt": "A film still: a woman in a red shirt, subtitled “I just have a lot of feelings.”",
     "sections": [
       "Quotes"
-    ]
+    ],
+    "width": 1080,
+    "height": 360
   },
   {
     "id": "f7195a8b",
     "key": null,
-    "alt": "chat: \"smart to tu hai, therapist banja\" (for the quotes section; sender stays anonymous)",
+    "alt": "A chat screenshot: “that’s a good way to put it”, “smart to tu hai”, “therapist banja”",
     "sections": [
       "Quotes"
-    ]
+    ],
+    "width": 1080,
+    "height": 441
   },
   {
     "id": "0c1f7167",
@@ -88,7 +92,7 @@
   {
     "id": "c94164a8",
     "key": null,
-    "alt": "terracotta pot wall, warm light",
+    "alt": "A wall of stacked terracotta pots in warm light",
     "sections": [
       "Installation art"
     ],
@@ -125,7 +129,7 @@
   {
     "id": "4439d970",
     "key": null,
-    "alt": "tree of hanging pots, red light",
+    "alt": "A sculpture of a tree hung with clay pots under red light",
     "sections": [
       "Installation art"
     ],
@@ -533,7 +537,7 @@
   {
     "id": "ed87f77f",
     "key": null,
-    "alt": "can in an ice bucket",
+    "alt": "A can of Diet Coke in an ice bucket",
     "sections": [
       "Things"
     ],
@@ -670,7 +674,7 @@
   {
     "id": "8c402ab9",
     "key": null,
-    "alt": "\"Coffees India\" poster wall",
+    "alt": "A café wall of colourful Coffees India posters above a wooden table",
     "sections": [
       "Cafés"
     ],
@@ -966,7 +970,7 @@
   {
     "id": "9bd21bb8",
     "key": null,
-    "alt": "Mona Lisa mural at a pizza place",
+    "alt": "A Mona Lisa mural on the wall of a pizza place",
     "sections": [
       "Cafés"
     ],
@@ -978,7 +982,7 @@
   {
     "id": "c6fc6bdf",
     "key": null,
-    "alt": "shooting-range target",
+    "alt": "The same target, closer, in the range lights",
     "sections": [
       "Things"
     ],
@@ -990,7 +994,7 @@
   {
     "id": "7a1a4532",
     "key": null,
-    "alt": "shooting range target held up, Elite Shooting Club",
+    "alt": "A shooting-range paper target held up, the Elite Shooting Club logo in the corner",
     "sections": [
       "Things"
     ],
@@ -1112,16 +1116,20 @@
   {
     "id": "f-528ef19f_f1_t1.2s",
     "key": null,
-    "alt": "still from: TV show clip with subtitles (screen recording)",
+    "alt": "A still from How I Met Your Mother on a TV screen, subtitled “I don’t want Stella back, okay?”",
     "sections": [
       "Quotes"
-    ]
+    ],
+    "width": 1000,
+    "height": 563
   },
   {
     "id": "f-8df8d8e3_f1_t0.0s",
     "key": null,
-    "alt": "still from: go-karts at night",
-    "sections": []
+    "alt": "Go-karts lined up on a lit track at night, from a video",
+    "sections": [],
+    "width": 675,
+    "height": 1200
   },
   {
     "id": "f-ea43db90_f0_t0.0s_rotated",
@@ -1161,10 +1169,12 @@
   {
     "id": "x-96561983",
     "key": null,
-    "alt": "HIMYM \"timing\" panel",
+    "alt": "Four stills from How I Met Your Mother, the timing exchange in subtitles",
     "sections": [
       "Quotes"
-    ]
+    ],
+    "width": 860,
+    "height": 850
   },
   {
     "id": "x-90672408",

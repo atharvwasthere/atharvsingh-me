@@ -8,7 +8,9 @@
       "detail": {
         "id": "c6fc6bdf",
         "sizes": "(max-width:599px) 24vw, (max-width:1023px) 20vw, 9vw"
-      }
+      },
+      "when": "4 Oct 2026 · 20:10",
+      "caption": "shooting range, the target held up"
     },
     {
       "main": {
@@ -18,7 +20,9 @@
       "detail": {
         "id": "9bd21bb8",
         "sizes": "(max-width:599px) 24vw, (max-width:1023px) 20vw, 9vw"
-      }
+      },
+      "when": "31 May 2026 · 10:27 / 27 Aug 2026 · 22:05",
+      "caption": "a Coffees India poster wall; a Mona Lisa mural at a pizza place"
     },
     {
       "main": {
@@ -28,7 +32,9 @@
       "detail": {
         "id": "c94164a8",
         "sizes": "(max-width:599px) 24vw, (max-width:1023px) 20vw, 9vw"
-      }
+      },
+      "when": "1 Jul 2024 · 00:26",
+      "caption": "installation art: a tree of hanging pots, a wall of them"
     },
     {
       "main": {
@@ -36,13 +42,17 @@
       },
       "detail": {
         "id": "f-4cba4807_f1_t16.8s"
-      }
+      },
+      "when": "20 Jun 2024",
+      "caption": "go-karts at night, two clips"
     },
     {
       "main": {
         "id": "ed87f77f",
         "sizes": "(max-width:599px) 34vw, (max-width:1023px) 14vw, 8vw"
-      }
+      },
+      "when": "29 Apr 2026 · 12:50",
+      "caption": "a can in an ice bucket"
     }
   ]
 }

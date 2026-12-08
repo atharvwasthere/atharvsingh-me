@@ -48,7 +48,7 @@ const rest = films.rest.map((f, i) => tile(f, i + films.featured.length));
     {
       note && (
         <p class="hf-his">
-          <span class="sr">On {note.title}: </span>“{note.note}”
+          <span class="sr">His note on {note.title}: </span>“{note.note}”<span class="hf-his-k" aria-hidden="true">his words, on {note.title}</span>
         </p>
       )
     }

@@ -105,13 +105,15 @@ const film = z.object({
 export const filmsSchema = z.object({ lede: z.string(), credit: z.string(), featured: z.array(film), rest: z.array(film) });
 
 const clusterPhoto = z.object({ id: photoId, sizes: z.string().optional() });
-export const curiositiesSchema = z.object({ clusters: z.array(z.object({ main: clusterPhoto, detail: clusterPhoto.optional() })) });
+export const curiositiesSchema = z.object({
+  clusters: z.array(z.object({ main: clusterPhoto, detail: clusterPhoto.optional(), when: z.string(), caption: z.string() })),
+});
 
 export const quotesSchema = z.object({
   groups: z.array(z.object({ id: z.string(), label: z.string() })),
   quotes: z.array(z.object({
     id: z.string(), group: z.string(), line: z.string().min(1), source: z.string().optional(),
-    still: photoId.optional(), credit: z.string().optional(), hand: z.boolean().optional(),
+    still: photoId.optional(), credit: z.string().optional(),
   })),
 });
 

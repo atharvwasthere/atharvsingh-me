@@ -7,52 +7,40 @@ interface Props {
   quotes: Quotes;
 }
 const { quotes } = Astro.props;
+const SPINES = [74, 92, 84, 80];
 const groups = quotes.groups.map((group) => ({
   ...group,
-  quotes: quotes.quotes.filter((q) => q.group === group.id),
+  quotes: quotes.quotes.map((q, i) => ({ ...q, i })).filter((q) => q.group === group.id),
 }));
 ---
 
-<div class="shelf" aria-labelledby="shelf-h" data-island="quotes-shelf" data-on="visible">
-  <h3 id="shelf-h" class="sr">Lines and things said to him</h3>
-  <ul class="shelf-r">
+<div class="qsh" aria-labelledby="qsh-h" data-island="quotes-shelf" data-on="visible">
+  <h3 id="qsh-h" class="sr">Lines and things said to him</h3>
+  <div class="qsh-r">
     {
       groups.map((group) => (
-        <li>
-          {group.quotes.map((q, i) => (
-            <button
-              type="button"
-              class="sl"
-              aria-expanded="false"
-              aria-controls={`q-${q.id}`}
-              aria-label={`${group.label}, ${i + 1} of ${group.quotes.length}`}
-            />
+        <ul class="qsh-l" aria-label={group.label}>
+          {group.quotes.map((q) => (
+            <li class="qsh-i" style={`--h:${SPINES[q.i] ?? 80}px`}>
+              <button
+                type="button"
+                class="qsh-sp"
+                aria-label={`Quote: ${q.line.split(' — ')[0]}`}
+                aria-expanded="false"
+                aria-controls={`qsh-c${q.i}`}
+              />
+              <span class="qsh-card" id={`qsh-c${q.i}`} role="note">
+                <span class="qsh-line">“{q.line}”</span>
+                {q.source && <span class="qsh-src">{q.source}</span>}
+                {q.credit && <span class="qsh-cr">via {q.credit}</span>}
+                {q.still && <Photo id={q.still} where={`home/quotes/${q.id}`} sizes="(max-width:700px) 60vw, 330px" />}
+              </span>
+            </li>
           ))}
-          <b>{group.label}</b>
-        </li>
-      ))
-    }
-  </ul>
-  <div class="shelf-out">
-    {
-      quotes.quotes.map((q) => (
-        <figure class:list={['sq', { 'sq-hand': q.hand }]} id={`q-${q.id}`}>
-          <blockquote>
-            <p class="sq-l">{q.line}</p>
-          </blockquote>
-          {(q.source || q.credit) && (
-            <figcaption class="sq-src">
-              {q.source}
-              {q.credit && <span class="sq-cr">{q.source ? ' · ' : ''}via {q.credit}</span>}
-            </figcaption>
-          )}
-          {q.still && (
-            <div class="sq-st">
-              <Photo id={q.still} where={`home/quotes/${q.id}`} sizes="(max-width:599px) 80vw, 320px" />
-            </div>
-          )}
-        </figure>
+        </ul>
       ))
     }
   </div>
+  <div class="qsh-lb" aria-hidden="true">{groups.map((group) => <b>{group.label}</b>)}</div>
+  <p class="qsh-hint">Each spine is one line. Hover, focus or tap it.</p>
 </div>

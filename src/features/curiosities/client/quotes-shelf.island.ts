@@ -1,45 +1,23 @@
 import { $$ } from '@/shared/dom';
 
-// Hover, focus or tap a rectangle to show its quote. Arrow keys move along the shelf; Escape closes.
+// A tap pins a spine's card open; arrow keys move along the spines; Escape unpins.
 export const mount = (shelf: HTMLElement) => {
-  const buttons = $$<HTMLButtonElement>('button.sl', shelf);
-  const panels = $$('.sq', shelf);
-  let pinned: HTMLButtonElement | null = null;
-
-  const show = (button: HTMLButtonElement | null) => {
-    for (const b of buttons) b.setAttribute('aria-expanded', String(b === button));
-    const id = button?.getAttribute('aria-controls');
-    for (const panel of panels) panel.classList.toggle('is-open', panel.id === id);
+  const spines = $$<HTMLButtonElement>('.qsh-sp', shelf);
+  const pin = (spine: HTMLButtonElement | null) => {
+    for (const s of spines) {
+      s.parentElement?.classList.toggle('q-on', s === spine);
+      s.setAttribute('aria-expanded', String(s === spine));
+    }
   };
 
-  buttons.forEach((button, i) => {
-    button.tabIndex = i === 0 ? 0 : -1;
-    button.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse') show(button);
-    });
-    button.addEventListener('pointerleave', (e) => {
-      if (e.pointerType === 'mouse') show(pinned);
-    });
-    button.addEventListener('focus', () => show(button));
-    button.addEventListener('blur', () => show(pinned));
-    button.addEventListener('click', () => {
-      pinned = pinned === button ? null : button;
-      show(pinned ?? (button.matches(':focus-visible') ? button : null));
-    });
-    button.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        pinned = null;
-        show(null);
-        return;
-      }
+  spines.forEach((spine, i) => {
+    spine.addEventListener('click', () => pin(spine.getAttribute('aria-expanded') === 'true' ? null : spine));
+    spine.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') return pin(null);
       const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
       if (!step) return;
       e.preventDefault();
-      const next = buttons[(i + step + buttons.length) % buttons.length];
-      if (!next) return;
-      for (const b of buttons) b.tabIndex = b === next ? 0 : -1;
-      next.focus();
+      spines[Math.min(Math.max(i + step, 0), spines.length - 1)]?.focus();
     });
   });
-  shelf.classList.add('is-ready');
 };
