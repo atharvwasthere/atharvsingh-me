@@ -15,13 +15,8 @@ const sky = (m: number) => {
   const t = (m - a) / (b - a), p = hex(A), q = hex(B);
   return p.map((v, j) => Math.round(v + (q[j]! - v) * t));
 };
-const word = (m: number) => (m < 300 ? 'night' : m < 420 ? 'dawn' : m < 720 ? 'morning' : m < 990 ? 'afternoon' : m < 1170 ? 'evening' : 'night');
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
-const arcAt = (f: number) => {
-  const a = Math.PI * (1 - clamp(f, 0, 1));
-  return `translate(${(66 + 60 * Math.cos(a)).toFixed(1)}px,${(56 - 50 * Math.sin(a)).toFixed(1)}px)`;
-};
 const K = 9; // photos in the opening stack
 const CAP = 22; // caption height under each photo
 const PAD = 14;
@@ -43,7 +38,6 @@ export const mount = (root: HTMLElement) => {
   if (!document.documentElement.classList.contains('pd-live')) return;
   const track = $('.pd-track', root)!, stage = $('.pd-stage', root)!;
   const phL = $('.pd-ph-l', root)!, phR = $('.pd-ph-r', root)!, hint = $('.pd-hint', root)!;
-  const clock = $('.pd-clock', root)!, sun = $('.pd-sun', clock)!, moon = $('.pd-moon', clock)!, clockWord = $('span', clock)!;
   playFooterClip($('.pd-end', root)!);
 
   // a new order every visit: shuffled inside each hour, the day keeps its shape
@@ -116,7 +110,7 @@ export const mount = (root: HTMLElement) => {
     });
   };
 
-  let dark: boolean | null = null, captions = false, lastWord = '';
+  let dark: boolean | null = null, captions = false;
   const frame = () => {
     raf = 0;
     const t = -track.getBoundingClientRect().top, { W, H, intro, gap } = L, cx = W / 2, cy = H / 2;
@@ -137,13 +131,6 @@ export const mount = (root: HTMLElement) => {
     const col = sky(m), [r, g, b] = col as [number, number, number], isDark = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.5;
     stage.style.backgroundColor = `rgb(${col.join(',')})`;
     if (isDark !== dark) root.classList.toggle('pd-dark', (dark = isDark));
-    if (word(m) !== lastWord) clockWord.textContent = lastWord = word(m);
-    const sf = (m - 360) / 750, up = sf >= 0 && sf <= 1, mf = ((m - 1140 + 1440) % 1440) / 600;
-    sun.style.transform = arcAt(sf);
-    sun.style.opacity = up ? '1' : '0';
-    moon.style.transform = arcAt(mf);
-    moon.style.opacity = !up && mf <= 1 ? '1' : '0';
-    clock.style.opacity = String(burst);
     if (burst >= 1 !== captions) stage.classList.toggle('pd-on', (captions = burst >= 1));
 
     C.forEach((c, i) => {

@@ -13,7 +13,7 @@
 .pd-c{margin:0}
 .pd-c img{display:block;width:100%;height:auto;background:rgba(0,0,0,.08);box-shadow:0 1px 2px rgba(0,0,0,.18),0 14px 30px -18px rgba(0,0,0,.55)}
 .pd-c figcaption{margin-top:7px;font:400 10.5px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
-.pd-ph,.pd-clock,.pd-hint,.pd-grain{display:none}
+.pd-ph,.pd-hint,.pd-grain{display:none}
 
 /* the moving day: an inline script adds .pd-live before first paint unless the visitor asks for reduced motion */
 .pd-live .pd-top{position:fixed}
@@ -25,14 +25,6 @@
 .pd-live .pd-on .pd-c figcaption{opacity:1}
 .pd-live .pd-ph{display:block;position:absolute;top:50%;margin:0;font:400 clamp(2rem,1.2rem + 3vw,4.4rem)/1 var(--serif);letter-spacing:-.02em;white-space:nowrap;z-index:2;transform:translateY(-50%)}
 .pd-ph-l{right:50%}.pd-ph-r{left:50%}
-.pd-live .pd-clock{display:block;position:absolute;left:calc(3vw + 18px);bottom:26px;z-index:21;width:132px;opacity:0}
-.pd-clock svg{display:block;width:132px;height:62px;overflow:visible}
-.pd-arc{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:1.5 3.5;opacity:.6}
-.pd-clock line{stroke:currentColor;stroke-width:1;opacity:.8}
-.pd-clock i{position:absolute;left:0;top:0;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;opacity:0}
-.pd-sun{background:radial-gradient(circle at 40% 40%,#FFE7B0,#EE9F55 70%);box-shadow:0 0 0 3px rgba(238,159,85,.2)}
-.pd-moon{box-shadow:inset -3.5px 1px 0 0 #F3EBDD}
-.pd-clock span{display:block;margin-top:6px;font:400 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
 .pd-live .pd-hint{display:block;position:absolute;left:50%;bottom:28px;margin:0;transform:translateX(-50%);z-index:21;font:400 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
 .pd-live .pd-grain{display:block;position:absolute;inset:0;z-index:20;pointer-events:none;opacity:.32;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
