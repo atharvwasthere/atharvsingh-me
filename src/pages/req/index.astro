@@ -1,0 +1,54 @@
+---
+import '@/features/request-film/film.css';
+---
+
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+ {"id":"pre","type":"number","label":"Before network (ms)","default":42},
+ {"id":"dns","type":"number","label":"DNS (ms)","default":28},
+ {"id":"tcp","type":"number","label":"TCP (ms)","default":19},
+ {"id":"tls","type":"number","label":"TLS (ms)","default":24},
+ {"id":"wait","type":"number","label":"Waiting for first byte (ms)","default":61},
+ {"id":"dl","type":"number","label":"Download (ms)","default":6},
+ {"id":"paint","type":"number","label":"Parse and paint (ms)","default":208},
+ {"id":"bytes","type":"number","label":"HTML bytes","default":28950},
+ {"id":"edge","type":"string","label":"Edge","default":"closest edge"},
+ {"id":"bg","type":"boolean","label":"Loaded in background","default":false}
+]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>What happens when you press enter</title>
+  </head>
+  <body>
+<div id="stage" data-composition-id="request" data-start="0" data-duration="38" data-width="1920" data-height="1080">
+ <div id="grain"></div>
+ <div id="cam">
+  <div id="bar" class="abs"><svg viewBox="0 0 34 42" aria-hidden="true"><rect x="3" y="18" width="28" height="21" rx="4" fill="none" stroke="#8B8278" stroke-width="3"/><path d="M9 18v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#8B8278" stroke-width="3"/></svg><span id="url"></span><span id="car"></span><span id="key">⏎</span></div>
+  <div id="flash" class="abs"></div>
+  <div id="title" class="abs serif"><span>Your browser knows a&nbsp;</span><span><em>name.</em></span><br><span>It needs a&nbsp;</span><span><em>number.</em></span></div>
+  <div id="net"></div>
+  <svg id="lock" class="abs" viewBox="0 0 150 190" aria-hidden="true"><path id="shackle" d="M35 92 V58 a40 40 0 0 1 80 0 V92"/><rect id="lbody" x="12" y="88" width="126" height="96" rx="16"/></svg>
+  <div id="cert" class="abs"><b>atharvsingh.me ✓</b>issued by a trusted<br>certificate authority<br>key exchange: X25519</div>
+  <div id="spin" class="abs"></div>
+  <div id="win" class="abs"><div class="tb"><i></i><i></i><i></i><span>atharvsingh.me</span></div><div class="nav"><i style="width:140px"></i><i style="width:90px"></i><i style="width:120px"></i><i style="width:100px"></i></div><div class="hero"><span><i>Hi, I’m Atharv. I build</i></span><span><i><mark>backend systems</mark> in</i></span><span><i>Bangalore, and keep asking</i></span><span><i>why things are <mark>slow</mark>.</i></span></div></div>
+  <div id="pk" class="abs"></div>
+ </div>
+ <div id="tot" class="abs"><span id="totn">0</span><small>ms</small></div>
+ <div id="stack" class="abs"></div>
+ <div id="legend" class="abs"></div>
+ <div id="closer" class="abs serif">That was you, just now.</div>
+ <div id="hud"></div>
+ <div id="slow" class="abs"></div>
+</div>
+<div id="ui" role="group" aria-label="Playback"><button id="bp" type="button">Pause</button><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Seek"><button id="br" type="button">Replay</button><button id="bx" type="button" aria-label="Close">✕</button></div>
+<p id="sr" aria-live="polite"></p>
+    <script>
+      import '@/features/request-film/film.js';
+    </script>
+  </body>
+</html>

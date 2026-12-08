@@ -1,4 +1,5 @@
 import { $, $$, reducedMotion, saveData } from '@/shared/dom';
+import { loadTimings } from '@/shared/timing';
 
 const TYPES = [
   ['webm', 'video/webm'],
@@ -113,15 +114,13 @@ const film = (hero: HTMLElement) => {
   else addEventListener('load', later);
 };
 
-// "this page took N ms": first contentful paint, or the last response byte where FCP isn't reported
 const slowNote = (hero: HTMLElement) => {
   const sl = $('.sl', hero);
   const btn = $<HTMLButtonElement>('.sl-b', hero);
   const ms = $('[data-ms]', hero);
   if (!sl || !btn || !ms) return;
   const fill = () => {
-    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-    const total = performance.getEntriesByName('first-contentful-paint')[0]?.startTime || nav?.responseEnd;
+    const { total } = loadTimings();
     if (total) ms.textContent = String(Math.round(total));
   };
   const set = (open: boolean) => {
@@ -147,6 +146,39 @@ const slowNote = (hero: HTMLElement) => {
   });
   document.addEventListener('click', (e) => {
     if (sl.classList.contains('is-open') && !sl.contains(e.target as Node)) set(false);
+  });
+  requestFilm(sl, btn, () => set(false));
+};
+
+// "how?" plays the request film in a full-screen frame, fed this visit's timings
+const requestFilm = (sl: HTMLElement, btn: HTMLButtonElement, closeNote: () => void) => {
+  const how = $<HTMLAnchorElement>('.sl-how', sl);
+  if (!how) return;
+  const close = () => {
+    const box = $('.film');
+    if (!box) return;
+    box.remove();
+    document.documentElement.style.overflow = '';
+    btn.focus();
+  };
+  how.addEventListener('click', (e) => {
+    e.preventDefault();
+    closeNote();
+    const box = document.createElement('div');
+    box.className = 'film';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'What happened when you loaded this page');
+    const frame = document.createElement('iframe');
+    frame.title = 'What happened when you loaded this page';
+    frame.src = `${how.pathname}?live#${encodeURIComponent(JSON.stringify(loadTimings()))}`;
+    frame.addEventListener('load', () => frame.focus());
+    box.append(frame);
+    document.body.append(box);
+    document.documentElement.style.overflow = 'hidden';
+  });
+  addEventListener('message', (e) => {
+    if (e.origin === location.origin && (e.data as { type?: string })?.type === 'request-film:close') close();
   });
 };
 

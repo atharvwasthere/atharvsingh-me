@@ -6,6 +6,6 @@ export default defineConfig({
   site: 'https://atharvsingh.me',
   trailingSlash: 'always',
   build: { inlineStylesheets: 'always', format: 'directory' },
-  integrations: [sitemap({ filter: (page) => !page.includes('/dev/') }), localMedia()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/dev/') && !page.includes('/req/') }), localMedia()],
   vite: { build: { assetsInlineLimit: 0 } },
 });
