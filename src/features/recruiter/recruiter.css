@@ -126,7 +126,7 @@
 .cs-step[aria-pressed=true] .cs-sn{background:var(--orange);color:#fff}
 .cs-step:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .vx{margin-top:22px;display:grid;gap:14px}
-.vx-lane{position:relative;display:flex;align-items:center;gap:14px;padding:16px 16px 16px 92px;border:1.5px solid var(--rule);border-radius:4px;background:var(--bright);transition:border-color .35s}
+.vx-lane{position:relative;display:flex;align-items:center;gap:14px;padding:16px 16px 16px 92px;border:1.5px solid var(--rule);border-radius:4px;background:var(--bright);transition:border-color 200ms cubic-bezier(.23,1,.32,1)}
 .vx-k{position:absolute;left:16px;top:16px;font:700 .8125rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 /* the resting lane dims its drawings, not its text, so every label keeps 4.5:1 */
 :is(.vx[data-s="1"] .vx-a,.vx:not([data-s="1"]) .vx-b) *{color:var(--ink-3)}
@@ -142,14 +142,16 @@
 .vx-gate{flex:1;min-width:0}
 .vx-slots{display:grid;grid-template-columns:repeat(14,10px);gap:3px;margin-bottom:8px}
 .vx-slots i{height:10px;border:1.5px solid var(--accent);border-radius:1px}
-.vx[data-s="1"] .vx-slots i{animation:vx-busy 1.6s steps(2) infinite;animation-delay:calc(var(--n,0)*.1s)}
+.vx-slots i{position:relative}
+.vx-slots i::before{content:"";position:absolute;inset:0;background:var(--accent);opacity:0;transition:opacity 200ms cubic-bezier(.23,1,.32,1)}
+.vx[data-s="1"] .vx-slots i::before{opacity:1;transition-delay:calc(var(--n,0)*15ms)}
 .vx-slots i:nth-child(3n){--n:3}
 .vx-slots i:nth-child(3n+1){--n:7}
 .vx-slots i:nth-child(5n){--n:11}
 .vx-t{flex:none;font:900 clamp(1.4rem,1.1rem + 1vw,2rem)/1 var(--sans);letter-spacing:-.03em;color:var(--ink-3)}
 .vx-t-a{color:var(--accent)}
 .vx-chain{flex:1;display:flex;gap:10px;min-width:0}
-.vx-chain li{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:3px;transition:background-color .3s,opacity .3s;font-size:.875rem;line-height:1.3}
+.vx-chain li{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:3px;transition:background-color 200ms cubic-bezier(.23,1,.32,1),opacity 200ms cubic-bezier(.23,1,.32,1);font-size:.875rem;line-height:1.3}
 .vx-chain b{font:400 1.0625rem/1.15 var(--serif)}
 .vx-chain small{font-size:.8125rem;color:var(--ink-2)}
 .vx[data-s="2"] [data-on="2"],.vx[data-s="3"] [data-on="3"],.vx[data-s="4"] [data-on="4"],.vx[data-s="5"] [data-on="5"]{background:var(--paper-2);box-shadow:inset 0 -3px 0 var(--orange)}
@@ -158,14 +160,15 @@
 .vx-ic{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:0 6px;border:1.5px solid var(--ink);border-radius:50%;font:700 .8125rem/1 var(--sans);align-self:flex-start}
 .vx-one{font:400 1.4rem/1 var(--serif);border-color:var(--accent);color:var(--accent)}
 .vx-clock{width:40px;height:40px;color:var(--ink)}
-.vx[data-s="4"] .vx-hand{transform-origin:20px 20px;animation:vx-tick 2.4s steps(6) infinite}
+.vx-hand{transform-origin:20px 20px;transition:transform 250ms cubic-bezier(.23,1,.32,1)}
+.vx[data-s="4"] .vx-hand{transform:rotate(60deg)}
 .vx-ids{display:flex;gap:3px}
-.vx-ids i{font:400 .875rem/1 var(--serif);font-style:normal;border:1px solid var(--ink-3);padding:3px 5px;border-radius:2px;transition:transform .5s cubic-bezier(.65,0,.35,1)}
+.vx-ids i{font:400 .875rem/1 var(--serif);font-style:normal;border:1px solid var(--ink-3);padding:3px 5px;border-radius:2px;transition:transform 250ms cubic-bezier(.23,1,.32,1)}
 .vx[data-s="5"] .vx-ids i:nth-child(1){transform:translateX(calc(200% + 6px))}
 .vx[data-s="5"] .vx-ids i:nth-child(2),.vx[data-s="5"] .vx-ids i:nth-child(3){transform:translateX(calc(-100% - 3px))}
 .bd{margin-top:18px}
 .bd-st{display:none}
-.bd[data-v="1"] [data-st="1"],.bd[data-v="2"] [data-st="2"],.bd[data-v="3"] [data-st="3"]{display:block;animation:bd-in .35s var(--ease)}
+.bd[data-v="1"] [data-st="1"],.bd[data-v="2"] [data-st="2"],.bd[data-v="3"] [data-st="3"]{display:block;animation:bd-in 200ms cubic-bezier(.23,1,.32,1)}
 .bd-flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:20px;background:var(--bright);border:1.5px solid var(--ink);border-radius:4px}
 .bd-n{display:inline-flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 14px;border:1.5px solid var(--ink-3);border-radius:3px;font:400 1.0625rem/1.15 var(--serif);background:var(--paper)}
 .bd-n small{font:500 .8125rem/1.25 var(--sans);color:var(--ink-2);margin-top:2px}
@@ -205,9 +208,14 @@
 .al-axis span:first-child{transform:none}
 .al-axis span:last-child{transform:translateX(-100%)}
 .al-lanes{position:relative;margin-left:7rem;margin-top:6px;border-left:1.5px solid var(--ink)}
-.al-win{position:absolute;top:-4px;bottom:-30px;left:0;width:85.7%;background:linear-gradient(90deg,rgba(194,69,45,.08) 0 83.3%,rgba(194,69,45,.16) 83.3%);transition:width .7s cubic-bezier(.65,0,.35,1);border-right:2px solid var(--orange)}
-.cs-al[data-v="db"] .al-win{width:.71%;min-width:3px}
-.al-wl{position:absolute;right:6px;bottom:7px;font:700 .8125rem/1 var(--sans);color:var(--accent);white-space:nowrap;transition:right .7s}
+.al-win{position:absolute;top:-4px;bottom:-30px;left:0;width:85.7%}
+/* fill scales and edge slides, so the window narrows to .71% (5 ms of 700) on transform alone */
+.al-win::before,.al-win::after{content:"";position:absolute;inset:0;transform-origin:0 0;transition:transform 250ms cubic-bezier(.23,1,.32,1)}
+.al-win::before{background:linear-gradient(90deg,rgba(194,69,45,.08) 0 83.3%,rgba(194,69,45,.16) 83.3%)}
+.al-win::after{border-right:2px solid var(--orange)}
+.cs-al[data-v="db"] .al-win::before{transform:scaleX(.0083)}
+.cs-al[data-v="db"] .al-win::after{transform:translateX(calc(max(.83%,3px) - 100%))}
+.al-wl{position:absolute;right:6px;bottom:7px;font:700 .8125rem/1 var(--sans);color:var(--accent);white-space:nowrap;z-index:1}
 .cs-al[data-v="db"] .al-wl{right:auto;left:10px}
 .cs-al[data-v="db"] .al-wl::after{content:" ~5 ms"}
 .cs-al[data-v="app"] .al-wl::after{content:" 500–700 ms"}
@@ -260,6 +268,4 @@
 }
 .re .co-n{display:inline-flex;font-weight:700}
 .re .co-logo{height:1em}
-@keyframes vx-busy{50%{background:var(--accent)}}
-@keyframes vx-tick{to{transform:rotate(360deg)}}
 @keyframes bd-in{from{opacity:0;transform:translateY(6px)}}
