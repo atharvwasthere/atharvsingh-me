@@ -74,3 +74,15 @@
 }
 .wm-qfig{margin:14px 0 18px;width:min(100%,360px)}
 .wm-qfig img{display:block;width:100%;height:auto}
+/* The scooter: CSS scroll-driven, no JS. Without view timelines, or with reduced motion, it stands still. */
+.wm-ride{position:relative;height:220vh;view-timeline:--ride block;margin-top:clamp(48px,6vw,96px)}
+.wm-ride-pin{position:sticky;top:0;height:100vh;overflow:hidden;background:#EAF0F6;color:var(--ink)}
+.wm-ride-cap{position:absolute;left:max(5vw,16px);top:12vh;margin:0;font:400 clamp(1.6rem,1rem + 2vw,2.6rem)/1.08 var(--serif);letter-spacing:-.02em}
+.wm-ride-cap span{display:block;margin-top:8px;font:400 .95rem/1.4 var(--sans);color:var(--ink-3)}
+.wm-road{position:absolute;left:0;right:0;bottom:13vh;height:1px;background:var(--ink);opacity:.5}
+.wm-rider{position:absolute;left:0;bottom:calc(13vh - 2px);width:clamp(200px,30vw,380px)}
+.wm-rider img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 14%)}
+@supports (animation-timeline: view()){.wm-rider{animation:wm-go linear both;animation-timeline:--ride;animation-range:contain 0% contain 100%}}
+@keyframes wm-go{from{transform:translateX(-45vw)}to{transform:translateX(105vw)}}
+@supports not (animation-timeline: view()){.wm-ride{height:auto}.wm-ride-pin{position:relative;height:70vh}.wm-rider{left:30%}}
+@media (prefers-reduced-motion:reduce){.wm-ride{height:auto}.wm-ride-pin{position:relative;height:70vh}.wm-rider{animation:none;left:35%}}
