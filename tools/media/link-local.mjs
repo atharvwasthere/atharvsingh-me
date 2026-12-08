@@ -1,6 +1,8 @@
 // Copies the hero film, the movie posters and the motion lab drawings from the design handoff into .media/ (git-ignored).
 // .media/ stands in for the R2 media domain during local development. Photos are copied only with --photos.
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const root = process.cwd();
@@ -23,6 +25,11 @@ const copy = (from, to, keep) => {
 
 copy('video', 'video', (name) => /^(gg-|poster-).+\.(webm|mp4|webp)$/.test(name));
 copy('posters', 'posters', (name) => name.endsWith('.webp'));
+
+// The /photos footer clip and its poster, saved from the canvas into handoff/photos-day/.
+const day = join(root, 'handoff/photos-day');
+if (existsSync(day)) for (const name of readdirSync(day)) cpSync(join(day, name), join(root, '.media/video', name));
+else console.log('handoff/photos-day not found: the /photos beach clip stays missing.');
 
 // Motion lab drawings (footer ghats, scooter statue), saved from the lab artifact into handoff/motion-lab/.
 const lab = join(root, 'handoff/motion-lab');
@@ -54,13 +61,31 @@ if (process.argv.includes('--photos')) {
       .map((rel) => join(handoff, rel))
       .find((file) => existsSync(file));
   };
+  // Photos added after the handoff come from the photo library: its web copy, else the original made web-sized.
+  const library = process.env.PHOTO_LIBRARY ?? join(homedir(), 'Downloads/photo-library');
+  const originals = existsSync(join(library, 'originals'))
+    ? readdirSync(join(library, 'originals'), { recursive: true }).map(String)
+    : [];
+  const fromLibrary = (id, to) => {
+    const web = [`web/${id}.webp`, `web/lab2/${id}-1600.webp`].map((rel) => join(library, rel)).find(existsSync);
+    if (web) return cpSync(web, to), true;
+    const original = originals.find((rel) => rel.endsWith(`_${id}.jpg`));
+    if (!original) return false;
+    // ffmpeg applies the EXIF orientation while scaling; cwebp then encodes, since this ffmpeg has no WebP encoder
+    const png = join(tmpdir(), `${id}.png`);
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', join(library, 'originals', original), '-vf', "scale='if(gt(iw,ih),1400,-2)':'if(gt(iw,ih),-2,1400)'", png]);
+    execFileSync('cwebp', ['-quiet', '-q', '80', png, '-o', to]);
+    rmSync(png);
+    return true;
+  };
   const registry = JSON.parse(readFileSync(join(root, 'src/content/photos/registry.json'), 'utf8'));
   mkdirSync(join(root, '.media/photos'), { recursive: true });
   const missing = [];
   for (const { id } of registry) {
     const file = find(id);
-    if (file) cpSync(file, join(root, '.media/photos', `${id}.webp`));
-    else missing.push(id);
+    const to = join(root, '.media/photos', `${id}.webp`);
+    if (file) cpSync(file, to);
+    else if (!fromLibrary(id, to)) missing.push(id);
   }
   console.log(`photos: ${registry.length - missing.length} of ${registry.length}`);
   if (missing.length) console.log(`not in the handoff, left as placeholders: ${missing.join(', ')}`);

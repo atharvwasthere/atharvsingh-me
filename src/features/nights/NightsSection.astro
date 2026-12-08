@@ -3,7 +3,7 @@ import './nights.css';
 import './light-map.css';
 import Photo from '@/features/photos/Photo.astro';
 import type { Lights } from '@/content/schema';
-import { when } from './when';
+import { when } from '@/features/photos/lib/when';
 
 interface Props {
   lights: Lights;
@@ -79,5 +79,6 @@ const box = (n: typeof neon[number]) =>
         ))
       }
     </ul>
+    <p class="ni-more"><a href="/photos/"><span class="cta-t">Every night and day photo, on Photos</span> <span aria-hidden="true">→</span></a></p>
   </div>
 </section>

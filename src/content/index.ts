@@ -11,6 +11,7 @@ import curiositiesJson from './data/curiosities.json';
 import quotesJson from './data/quotes.json';
 import scheduleJson from './data/schedule.json';
 import lightsJson from './data/lights.json';
+import photosDayJson from './data/photos-day.json';
 import registryJson from './photos/registry.json';
 
 const load = <T extends z.ZodType>(name: string, schema: T, data: unknown): z.infer<T> => {
@@ -31,6 +32,7 @@ export const curiosities = load('data/curiosities.json', s.curiositiesSchema, cu
 export const quotes = load('data/quotes.json', s.quotesSchema, quotesJson);
 export const schedule = load('data/schedule.json', s.scheduleSchema, scheduleJson);
 export const lights = load('data/lights.json', s.lightsSchema, lightsJson);
+export const photosDay = load('data/photos-day.json', s.photosDaySchema, photosDayJson);
 export const registry = load('photos/registry.json', s.registrySchema, registryJson);
 
 const byId = new Map(registry.map((p) => [p.id, p]));

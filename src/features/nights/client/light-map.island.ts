@@ -1,6 +1,6 @@
 import { $, $$, reducedMotion } from '@/shared/dom';
 import type { Lights } from '@/content/schema';
-import { when } from '../when';
+import { when } from '@/features/photos/lib/when';
 
 type Rect = { x: number; y: number; w: number; h: number };
 type Mode = 'stack' | 'apart';

@@ -28,7 +28,7 @@ export const siteSchema = z.object({
     text: z.array(z.object({ t: z.string(), em: z.boolean().optional(), note: z.literal('load').optional() })),
     cta: z.object({ label: z.string(), href, arrow: z.enum(['→', '↓']) }),
   })).length(5),
-  seo: z.object({ home: seoEntry, work: seoEntry, workingWithMe: seoEntry, projects: seoEntry }),
+  seo: z.object({ home: seoEntry, work: seoEntry, workingWithMe: seoEntry, projects: seoEntry, photos: seoEntry }),
 });
 
 const workItem = z.object({
@@ -125,6 +125,16 @@ export const lightsSchema = z.array(z.object({
   pts: z.array(z.tuple([z.number(), z.number(), z.number(), z.string()])),
 }));
 
+/** /photos: "taken" is "YYYY-MM-DD HH:MM", a bare date, or null; without a time, m places the photo in the day. */
+export const photosDaySchema = z.object({
+  photos: z.array(z.object({
+    id: photoId,
+    taken: z.string().regex(/^\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?$/).nullable(),
+    m: z.number().int().min(0).max(1439).optional(),
+    alt: z.string().min(1).optional(),
+  }).refine((p) => p.taken?.length === 16 || p.m !== undefined, 'a photo without a time needs m')),
+});
+
 export const photoSchema = z.object({
   id: photoId,
   /** R2 object key prefix. null until the photo is uploaded; the site then renders a neutral placeholder. */
@@ -157,4 +167,5 @@ export type Curiosities = z.infer<typeof curiositiesSchema>;
 export type Quotes = z.infer<typeof quotesSchema>;
 export type Schedule = z.infer<typeof scheduleSchema>;
 export type Lights = z.infer<typeof lightsSchema>;
+export type PhotosDay = z.infer<typeof photosDaySchema>;
 export type Photo = z.infer<typeof photoSchema>;

@@ -15,8 +15,10 @@ interface Props {
   bodyClass: string;
   skipTo?: string;
   home?: boolean;
+  /** /photos ends on its own clip instead of the site footer. */
+  footer?: boolean;
 }
-const { bodyClass, skipTo = '#main', home = false, ...seo } = Astro.props;
+const { bodyClass, skipTo = '#main', home = false, footer = true, ...seo } = Astro.props;
 ---
 
 <!doctype html>
@@ -33,7 +35,7 @@ const { bodyClass, skipTo = '#main', home = false, ...seo } = Astro.props;
   <body class={bodyClass}>
     <a class="skip" href={skipTo}>Skip to content</a>
     <slot />
-    <Footer home={home} />
+    {footer && <Footer home={home} />}
     <script>
       import '@/shared/islands';
     </script>

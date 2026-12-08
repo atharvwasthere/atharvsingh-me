@@ -14,10 +14,12 @@ interface Props {
   style?: string;
   /** An index thumbnail (the lights list): empty alt, and not counted as a placement. */
   decorative?: boolean;
+  /** This page's own wording, where the board words the photo differently from the registry. */
+  alt?: string;
 }
-const { id, where, sizes = '100vw', class: cls, eager = false, style, decorative = false } = Astro.props;
+const { id, where, sizes = '100vw', class: cls, eager = false, style, decorative = false, alt: altOverride } = Astro.props;
 const p = decorative ? photo(id) : place(id, where);
-const alt = decorative ? '' : p.alt;
+const alt = decorative ? '' : (altOverride ?? p.alt);
 const ready = p.key && p.hash && p.widths?.length && p.width && p.height;
 const srcset = (ext: string) =>
   (p.widths ?? []).map((w) => `${mediaUrl(`${p.key}/${p.hash}/w${w}.${ext}`)} ${w}w`).join(', ');

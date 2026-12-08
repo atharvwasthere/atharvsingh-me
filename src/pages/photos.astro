@@ -1,0 +1,13 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PhotoDay from '@/features/photo-day/PhotoDay.astro';
+import { site } from '@/content';
+import { photosGraph } from '@/features/seo/jsonld';
+---
+
+<BaseLayout {...site.seo.photos} path="/photos/" jsonld={photosGraph()} bodyClass="pg pg-photos" footer={false}>
+  <script is:inline slot="head">
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('pd-live');
+  </script>
+  <PhotoDay />
+</BaseLayout>

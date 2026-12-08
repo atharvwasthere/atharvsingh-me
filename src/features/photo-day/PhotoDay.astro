@@ -1,0 +1,63 @@
+---
+import './photo-day.css';
+import Photo from '@/features/photos/Photo.astro';
+import Signature from '@/features/site/Signature.astro';
+import { when } from '@/features/photos/lib/when';
+import { photosDay, site } from '@/content';
+import type { PhotosDay } from '@/content/schema';
+import { mediaUrl } from '@/shared/media';
+
+type Entry = PhotosDay['photos'][number];
+const timed = (p: Entry) => p.taken?.length === 16;
+const minute = (p: Entry) => (timed(p) ? Number(p.taken!.slice(11, 13)) * 60 + Number(p.taken!.slice(14)) : p.m!);
+const caption = (p: Entry) => (timed(p) ? `${when(p.taken!)} · ${p.taken!.slice(11)}` : when(p.taken ?? ''));
+const nav = [
+  { label: 'Home', href: '/', home: true },
+  { label: 'Work', href: '/work/' },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Writing', href: site.links.blog },
+];
+---
+
+<div class="pd" data-island="photo-day" data-on="load">
+  <header class="pd-top">
+    <a class="pd-sig" href="/" aria-label={`${site.person.name}, home`}><Signature /></a>
+    <nav aria-label="Main">
+      {nav.map((n) => <a class:list={[n.home && 'home']} href={n.href}>{n.label}</a>)}
+    </nav>
+  </header>
+  <main id="main">
+    <h1 class="sr">Photos: one day, two years long</h1>
+    <section class="pd-track" aria-label="Photos, ordered by the time of day they were taken">
+      <div class="pd-stage">
+        <p class="pd-ph pd-ph-l" aria-hidden="true">One day,&nbsp;</p>
+        <p class="pd-ph pd-ph-r" aria-hidden="true">&nbsp;two years long.</p>
+        {
+          photosDay.photos.map((p) => (
+            <figure class="pd-c" data-m={minute(p)}>
+              <Photo id={p.id} where="photos/day/field" alt={p.alt} sizes="(max-width:700px) 60vw, 360px" />
+              <figcaption>{caption(p)}</figcaption>
+            </figure>
+          ))
+        }
+        <div class="pd-clock" aria-hidden="true">
+          <svg viewBox="0 0 132 62"><path class="pd-arc" d="M 6 56 A 60 50 0 0 1 126 56"></path><line x1="0" y1="56.5" x2="132" y2="56.5"></line></svg>
+          <i class="pd-sun"></i><i class="pd-moon"></i><span>dawn</span>
+        </div>
+        <p class="pd-hint" aria-hidden="true">scroll · dawn to midnight</p>
+        <div class="pd-grain" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="pd-end">
+    <img class="pd-poster" src={mediaUrl('video/beach-poster.webp')} width="1280" height="722" alt="" loading="lazy" decoding="async" />
+    <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture data-src={mediaUrl('video/beach.mp4')}></video>
+    <div class="pd-end-t">
+      <h2>More soon.</h2>
+      <div class="pd-end-r">
+        <p><a href="/"><span class="u">Back to the start</span> <span aria-hidden="true">↑</span></a></p>
+        <p class="pd-cr">Footage: <a href="https://x.com/challlhatttt/status/2129586408994070606"><span class="u">@challlhatttt</span> <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </div>
+  </footer>
+</div>

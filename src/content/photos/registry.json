@@ -258,7 +258,9 @@
     "alt": "A petrol pump canopy lit green and orange on an empty road",
     "sections": [
       "Nights"
-    ]
+    ],
+    "width": 897,
+    "height": 1600
   },
   {
     "id": "a7745ed9",
@@ -645,7 +647,9 @@
     "sections": [
       "Nights",
       "Food"
-    ]
+    ],
+    "width": 1200,
+    "height": 1600
   },
   {
     "id": "d7a0040c",
@@ -1091,13 +1095,17 @@
     "alt": "still from: goldfish tank",
     "sections": [
       "Nights"
-    ]
+    ],
+    "width": 675,
+    "height": 1200
   },
   {
     "id": "f-233059f9_f1_t2.2s",
     "key": null,
     "alt": "still from: green hills, tower on the ridge",
-    "sections": []
+    "sections": [],
+    "width": 1000,
+    "height": 563
   },
   {
     "id": "f-2c314504_f1_t2.5s",
@@ -1105,7 +1113,9 @@
     "alt": "still from: train window, green hills",
     "sections": [
       "Days"
-    ]
+    ],
+    "width": 675,
+    "height": 1200
   },
   {
     "id": "f-4cba4807_f2_t1.6s",
@@ -1294,5 +1304,25 @@
     "sections": [],
     "width": 562,
     "height": 1000
+  },
+  {
+    "id": "37ac5aa0",
+    "key": null,
+    "alt": "A bowl of dumplings, mushrooms and spring onions in chilli oil, cooked at home",
+    "sections": [
+      "Photos"
+    ],
+    "width": 1050,
+    "height": 1400
+  },
+  {
+    "id": "64dc4a3c",
+    "key": null,
+    "alt": "A pink flowering tree over a lit ice-cream shop at night, Bangalore",
+    "sections": [
+      "Photos"
+    ],
+    "width": 1050,
+    "height": 1400
   }
 ]

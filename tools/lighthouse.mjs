@@ -1,5 +1,5 @@
 // Local Lighthouse: builds nothing, serves dist/ through tools/serve-dist.mjs (brotli, immutable caching),
-// runs the four routes on mobile and desktop three times each and prints the median run.
+// runs the five routes on mobile and desktop three times each and prints the median run.
 // Usage: npm run lh [-- --dir dist --runs 3 --port 4510]
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -15,7 +15,7 @@ const arg = (name, fallback) => {
 const DIR = arg('dir', 'dist');
 const RUNS = Number(arg('runs', 3));
 const PORT = Number(arg('port', 4510));
-const ROUTES = ['/', '/work/', '/working-with-me/', '/projects/'];
+const ROUTES = ['/', '/work/', '/working-with-me/', '/projects/', '/photos/'];
 const CATEGORIES = ['performance', 'accessibility', 'best-practices', 'seo'];
 
 if (!existsSync(DIR)) {
