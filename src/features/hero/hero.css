@@ -89,7 +89,7 @@
 @media (min-width:600px) and (max-width:900px){.hero-copy{left:4%;top:16%}.intro p{font-size:2rem;max-width:20ch}.sig{left:4%;width:72px}
 }
 /* phone menu: an opaque sheet above everything in the hero; the hero copy steps aside while it is open */
-@media (max-width:900px){.hero-nav.open{z-index:6;background:rgba(18,24,20,.94)}.hero-nav.open a{padding:12px 4px;font-size:18.7px}.hero.menu-open .hero-copy{opacity:0;pointer-events:none}.menu-btn{z-index:7}
+@media (max-width:900px){.hero-nav.open{z-index:6;background:rgba(18,24,20,.94)}.hero-nav.open a{padding:12px 4px;font-size:18.7px}.hero-nav.open{transform-origin:top right;transition:opacity 180ms cubic-bezier(.23,1,.32,1),transform 180ms cubic-bezier(.23,1,.32,1)}@starting-style{.hero-nav.open{opacity:0;transform:scale(.96)}}.hero-copy{transition:opacity 180ms cubic-bezier(.23,1,.32,1)}.hero.menu-open .hero-copy{opacity:0;pointer-events:none}.menu-btn{z-index:7}
 }
 @media (forced-colors:active){.who label:has(:checked) span{text-decoration:underline}
 }
@@ -125,6 +125,7 @@
 }
 @media (prefers-reduced-motion:reduce) and (hover:hover) and (pointer:fine){.sl:not(.is-shut):hover svg{opacity:1;transition:opacity 200ms ease-out}}
 .film{position:fixed;inset:0;z-index:100;background:#0E0D10;animation:film-in 240ms cubic-bezier(.23,1,.32,1)}
+.film.out{pointer-events:none}
 .film iframe{display:block;width:100%;height:100%;border:0}
 @keyframes film-in{from{opacity:0}}
 /* phones and tablets: the board's one-line note runs off screen, so it wraps under the word */

@@ -120,6 +120,7 @@
 .cs-arr{width:28px;height:12px;flex:none;color:var(--ink-3)}
 .cs-steps{display:flex;flex-wrap:wrap;gap:6px}
 .cs-step{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 6px;border:1.5px solid var(--rule);border-radius:999px;font:600 .9375rem/1 var(--sans);cursor:pointer}
+.cs-step{transition:transform 160ms cubic-bezier(.23,1,.32,1)}
 .cs-sn{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--paper-2);font:400 .9375rem/1 var(--serif)}
 .cs-step[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bright)}
 .cs-step[aria-pressed=true] .cs-sn{background:var(--orange);color:#fff}

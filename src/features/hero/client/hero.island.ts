@@ -155,11 +155,15 @@ const requestFilm = (sl: HTMLElement, btn: HTMLButtonElement, closeNote: () => v
   const how = $<HTMLAnchorElement>('.sl-how', sl);
   if (!how) return;
   const close = () => {
-    const box = $('.film');
+    const box = $('.film:not(.out)');
     if (!box) return;
-    box.remove();
+    box.classList.add('out');
     document.documentElement.style.overflow = '';
     btn.focus();
+    // WAAPI so reduced motion keeps the fade (the global reduce rule only shortens CSS animations)
+    void box
+      .animate({ opacity: [1, 0] }, { duration: 200, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'forwards' })
+      .finished.finally(() => box.remove());
   };
   how.addEventListener('click', (e) => {
     e.preventDefault();
