@@ -13,8 +13,6 @@ import quotesJson from './data/quotes.json';
 import scheduleJson from './data/schedule.json';
 import lightsJson from './data/lights.json';
 import registryJson from './photos/registry.json';
-import nightsJson from './compositions/nights.json';
-import nightsAfterJson from './compositions/nights-after.json';
 
 const load = <T extends z.ZodType>(name: string, schema: T, data: unknown): z.infer<T> => {
   const result = schema.safeParse(data);
@@ -36,10 +34,6 @@ export const quotes = load('data/quotes.json', s.quotesSchema, quotesJson);
 export const schedule = load('data/schedule.json', s.scheduleSchema, scheduleJson);
 export const lights = load('data/lights.json', s.lightsSchema, lightsJson);
 export const registry = load('photos/registry.json', s.registrySchema, registryJson);
-export const compositions = {
-  nights: load('compositions/nights.json', s.compositionSchema, nightsJson),
-  nightsAfter: load('compositions/nights-after.json', s.compositionSchema, nightsAfterJson),
-};
 
 const byId = new Map(registry.map((p) => [p.id, p]));
 if (byId.size !== registry.length) throw new Error('photos/registry.json has duplicate photo ids');

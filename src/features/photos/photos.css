@@ -1,22 +1,5 @@
 /* Neutral stand-in for a photograph that has not been placed or uploaded yet. */
 .ph-slot{background:var(--paper-2);outline:1px solid var(--rule);outline-offset:-1px}
-.nights .ph-slot,.ft .ph-slot,.cmp.dark .ph-slot{background:#ffffff14;outline-color:#ffffff24}
+.nights .ph-slot,.ft .ph-slot{background:#ffffff14;outline-color:#ffffff24}
 .writing .ph-slot{background:#ffffff1f;outline-color:#ffffff33}
 
-/* Compositions: a spread is one box whose slots are positioned in % of its own width (cqw), so it scales as a piece. */
-.cmp{--cg:64px}
-.cmp-sp{position:relative;container-type:inline-size;width:min(100% - 2*var(--cg),1760px);margin-inline:auto;margin-top:var(--sg,72px)}
-.cmp-sp.bleed{width:100%}
-.cmp-box{position:relative;width:100%;height:calc(var(--dh)*1cqw)}
-.cmp-slot{position:absolute;margin:0;overflow:hidden;left:calc(var(--dx)*1cqw);top:calc(var(--dy)*1cqw);width:calc(var(--dw)*1cqw);height:calc(var(--dht)*1cqw);z-index:var(--dz,1)}
-.cmp-slot img{display:block;width:100%;height:100%;object-fit:cover}
-.cmp-slot.lift{box-shadow:0 18px 40px -18px #0008}
-.cmp-slot.d-none{display:none}
-@media (max-width:599px){
- .cmp{--cg:16px}
- .cmp-sp{margin-top:var(--sgp,40px)}
- .cmp-box{height:calc(var(--ph)*1cqw)}
- .cmp-slot{left:calc(var(--px)*1cqw);top:calc(var(--py)*1cqw);width:calc(var(--pw)*1cqw);height:calc(var(--pht)*1cqw);z-index:var(--pz,1)}
- .cmp-slot.d-none{display:block}
- .cmp-slot.p-none{display:none}
-}

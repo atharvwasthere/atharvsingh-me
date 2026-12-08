@@ -10,7 +10,7 @@ import WritingSection from '@/features/writing/WritingSection.astro';
 import CuriositiesSection from '@/features/curiosities/CuriositiesSection.astro';
 import DayTimeline from '@/features/week/DayTimeline.astro';
 import { homeGraph } from '@/features/seo/jsonld';
-import { compositions, curiosities, films, howIWork, lights, quotes, schedule, site, work, writing } from '@/content';
+import { curiosities, films, howIWork, lights, quotes, schedule, site, work, writing } from '@/content';
 ---
 
 <BaseLayout {...site.seo.home} path="/" type="profile" jsonld={homeGraph()} bodyClass="home" skipTo="#work" home>
@@ -19,7 +19,7 @@ import { compositions, curiosities, films, howIWork, lights, quotes, schedule, s
     <Hero site={site} />
     <WorkSection work={work} />
     <HowIWorkTeaser home={howIWork.home} />
-    <NightsSection lights={lights} before={compositions.nights} after={compositions.nightsAfter} />
+    <NightsSection lights={lights} />
     <WritingSection writing={writing} blog={site.blog} blogUrl={site.links.blog} />
     <CuriositiesSection interests={site.interests} curiosities={curiosities} films={films} quotes={quotes} />
     <DayTimeline schedule={schedule} />

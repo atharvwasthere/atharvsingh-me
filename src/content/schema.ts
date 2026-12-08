@@ -148,16 +148,6 @@ export const photoSchema = z.object({
 });
 export const registrySchema = z.array(photoSchema);
 
-const slot = z.object({
-  photoId, x: z.number(), y: z.number(), w: z.number().positive(), h: z.number().positive(),
-  objectPosition: z.string().optional(), z: z.number().optional(), lift: z.boolean().optional(),
-});
-const layout = z.object({ h: z.number().positive(), slots: z.array(slot).min(1) });
-export const compositionSchema = z.object({
-  id: z.string(), placeholder: z.boolean().optional(), dark: z.boolean().optional(),
-  spreads: z.array(z.object({ bleed: z.boolean().optional(), gap: z.string().optional(), desktop: layout, phone: layout })),
-});
-
 export type Site = z.infer<typeof siteSchema>;
 export type Work = z.infer<typeof workSchema>;
 export type HowIWork = z.infer<typeof howIWorkSchema>;
@@ -172,6 +162,3 @@ export type Quotes = z.infer<typeof quotesSchema>;
 export type Schedule = z.infer<typeof scheduleSchema>;
 export type Lights = z.infer<typeof lightsSchema>;
 export type Photo = z.infer<typeof photoSchema>;
-export type Composition = z.infer<typeof compositionSchema>;
-export type Spread = Composition['spreads'][number];
-export type Slot = Spread['desktop']['slots'][number];

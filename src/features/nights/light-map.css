@@ -1,6 +1,3 @@
-/* The photo a light came from is a neutral frame until the photographs are placed. */
-.lt-ph{position:absolute;opacity:0;transition:opacity .28s;background:#ffffff12;box-shadow:inset 0 0 0 1px #ffffff40;pointer-events:none}
-.lt-ph.on{opacity:1}
-.lt-tile{display:block;width:100%;height:100%;background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff1f;transition:background-color .2s}
-.lt-th button:hover .lt-tile,.lt-th button.on .lt-tile,.lt-th button:focus-visible .lt-tile{background:#ffffff33}
-.nights .cmp{margin-top:clamp(64px,7vw,120px)}
+/* The night a light came from, behind its lights. */
+.lt-ph{position:absolute;object-fit:cover;opacity:0;transition:opacity .2s cubic-bezier(.23,1,.32,1);pointer-events:none}
+.lt-ph.on{opacity:.55}

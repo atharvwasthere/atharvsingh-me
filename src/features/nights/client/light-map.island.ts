@@ -1,21 +1,53 @@
 import { $, $$, reducedMotion } from '@/shared/dom';
 import type { Lights } from '@/content/schema';
+import { when } from '../when';
 
 type Rect = { x: number; y: number; w: number; h: number };
 type Mode = 'stack' | 'apart';
 
 const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const clock = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+
+// The night nearest the visitor's hour (±60 min, round the clock), and the next one after it.
+const visitorsHour = (lights: Lights, now: number) => {
+  let near = -1;
+  let nearBy = Infinity;
+  let next = -1;
+  let nextIn = Infinity;
+  lights.forEach((p, i) => {
+    const t = p.date.match(/ (\d\d):(\d\d)/);
+    if (!t) return;
+    const m = Number(t[1]) * 60 + Number(t[2]);
+    const d = Math.min(Math.abs(m - now), 1440 - Math.abs(m - now));
+    if (d < nearBy) [near, nearBy] = [i, d];
+    const ahead = (m - now + 1440) % 1440;
+    if (ahead > 0 && ahead < nextIn) [next, nextIn] = [i, ahead];
+  });
+  return { near: nearBy <= 60 ? near : -1, next };
+};
 
 // The canvas is decorative; the thumbnail buttons are the accessible path.
 export const mount = async (root: HTMLElement) => {
   const field = $('#lt-field', root);
   const canvas = $<HTMLCanvasElement>('#lt-cv', root);
-  const frame = $('#lt-ph', root);
+  const frame = $<HTMLImageElement>('#lt-ph', root);
   const cap = $('#lt-cap', root);
+  const now = $('#lt-now', root);
   const ctx = canvas?.getContext('2d');
-  if (!field || !canvas || !frame || !cap || !ctx) return;
+  if (!field || !canvas || !frame || !cap || !now || !ctx) return;
   const lights: Lights = (await import('@/content/data/lights.json')).default as Lights;
   const buttons = $$<HTMLButtonElement>('#lt-th button', root);
+
+  const d = new Date();
+  const minutes = d.getHours() * 60 + d.getMinutes();
+  const hour = visitorsHour(lights, minutes);
+  const match = lights[hour.near];
+  const next = lights[hour.next];
+  now.textContent =
+    `It’s ${clock(minutes)} for you. ` +
+    (match
+      ? `This one is from ${when(match.date)} · ${match.date.slice(11, 16)}.`
+      : `Nothing at this hour. The next light is at ${next ? next.date.slice(11, 16) : 'dusk'}.`);
 
   let W = 0;
   let H = 0;
@@ -83,12 +115,19 @@ export const mount = async (root: HTMLElement) => {
     ctx.globalCompositeOperation = 'source-over';
   };
 
-  const focus = (i: number) => {
-    hot = i;
+  // With nothing pinned, "All nights" shows the visitor's-hour night.
+  const rest = () => (pinned >= 0 ? pinned : mode === 'stack' ? hour.near : -1);
+
+  const pin = (i: number) => {
+    pinned = i;
     buttons.forEach((b, j) => {
       b.classList.toggle('on', j === i);
       b.setAttribute('aria-pressed', String(j === i));
     });
+  };
+
+  const focus = (i: number) => {
+    hot = i;
     const p = lights[i];
     const r = rects[i];
     if (!p || !r) {
@@ -97,9 +136,16 @@ export const mount = async (root: HTMLElement) => {
       draw();
       return;
     }
+    const thumb = buttons[i]?.querySelector('img');
+    if (thumb && frame.dataset.i !== String(i)) {
+      frame.dataset.i = String(i);
+      frame.sizes = `${Math.ceil(r.w)}px`;
+      frame.srcset = thumb.srcset;
+      frame.src = thumb.src;
+    }
     frame.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`;
     frame.classList.add('on');
-    cap.textContent = `${p.note} · ${p.pts.length} lights`;
+    cap.textContent = `${when(p.date)} · ${p.pts.length} lights`;
     draw();
   };
 
@@ -107,7 +153,7 @@ export const mount = async (root: HTMLElement) => {
     from = rects;
     mode = m;
     rects = layout(m);
-    focus(-1);
+    focus(rest());
     cancelAnimationFrame(raf);
     if (reducedMotion.matches) {
       t = 1;
@@ -134,7 +180,7 @@ export const mount = async (root: HTMLElement) => {
     canvas.width = W * dpr;
     canvas.height = H * dpr;
     rects = layout(mode);
-    draw();
+    focus(hot);
   };
 
   const list = $('#lt-th', root);
@@ -143,19 +189,19 @@ export const mount = async (root: HTMLElement) => {
     if (b && e.pointerType === 'mouse') focus(Number(b.dataset.i));
   });
   list?.addEventListener('pointerleave', (e) => {
-    if (e.pointerType === 'mouse') focus(pinned);
+    if (e.pointerType === 'mouse') focus(rest());
   });
   list?.addEventListener('click', (e) => {
     const b = (e.target as Element).closest<HTMLButtonElement>('button');
     if (!b) return;
     const k = Number(b.dataset.i);
-    pinned = pinned === k ? -1 : k;
-    focus(pinned);
+    pin(pinned === k ? -1 : k);
+    focus(rest());
   });
   list?.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && pinned >= 0) {
-      pinned = -1;
-      focus(-1);
+      pin(-1);
+      focus(rest());
     }
   });
   canvas.addEventListener('pointermove', (e) => {
@@ -178,15 +224,16 @@ export const mount = async (root: HTMLElement) => {
         }
       }
     });
-    if (best !== hot) focus(best < 0 ? pinned : best);
+    if (best !== hot) focus(best < 0 ? rest() : best);
   });
-  canvas.addEventListener('pointerleave', () => focus(pinned));
+  canvas.addEventListener('pointerleave', () => focus(rest()));
   for (const radio of $$<HTMLInputElement>('input[name=ltm]', root)) {
     radio.addEventListener('change', () => {
-      pinned = -1;
+      pin(-1);
       setMode(radio.value as Mode);
     });
   }
   new ResizeObserver(size).observe(field);
   size();
+  focus(rest());
 };

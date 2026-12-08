@@ -205,7 +205,7 @@
   {
     "id": "207f8754",
     "key": null,
-    "alt": "lantern street at night",
+    "alt": "A street hung with glowing paper lanterns over balconies",
     "sections": [
       "Nights"
     ],
@@ -227,9 +227,19 @@
     "colour": "#201c19"
   },
   {
+    "id": "511e0a34",
+    "key": null,
+    "alt": "Lanterns floating along a dark arcade",
+    "sections": [
+      "Nights"
+    ],
+    "width": 787,
+    "height": 1400
+  },
+  {
     "id": "400cb4f4",
     "key": null,
-    "alt": "lantern street, balconies",
+    "alt": "Lanterns and street lamps between balconies hung with flowers",
     "sections": [
       "Nights"
     ],
@@ -241,7 +251,7 @@
   {
     "id": "c26172af",
     "key": null,
-    "alt": "petrol pump canopy at night",
+    "alt": "A petrol pump canopy lit green and orange on an empty road",
     "sections": [
       "Nights"
     ]
@@ -272,7 +282,7 @@
   {
     "id": "88bc0b8f",
     "key": null,
-    "alt": "motorbike POV through a lit tunnel (already on current site)",
+    "alt": "A motorbike’s view through a lit tunnel",
     "sections": [
       "Nights"
     ],
@@ -370,7 +380,7 @@
   {
     "id": "3635a5b6",
     "key": null,
-    "alt": "\"love, ooru\" neon sign",
+    "alt": "A yellow neon sign reading love, ooru on a dark blue wall",
     "sections": [
       "Nights"
     ],
@@ -797,7 +807,7 @@
   {
     "id": "94e24228",
     "key": null,
-    "alt": "bowling / pool / neon graffiti",
+    "alt": "A bowling lane under pink neon, coloured balls in the return",
     "sections": [
       "Nights"
     ],
@@ -821,7 +831,7 @@
   {
     "id": "4a4168b8",
     "key": null,
-    "alt": "bowling / pool / neon graffiti",
+    "alt": "Neon graffiti over a games floor",
     "sections": [
       "Nights"
     ],
@@ -845,7 +855,7 @@
   {
     "id": "e725d7d6",
     "key": null,
-    "alt": "bar with \"Flavour poured\" sign",
+    "alt": "A dark bar with a small lit “Flavour poured” sign",
     "sections": [
       "Nights"
     ],

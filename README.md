@@ -41,7 +41,6 @@ All copy and data are JSON in `src/content/`, validated by `src/content/schema.t
 | `data/schedule.json` | Drag through a day |
 | `data/lights.json` | The Nights light map |
 | `photos/registry.json` | Every photo: id, alt text, size, media key |
-| `compositions/*.json` | Photo layouts for Days and Nights |
 
 A value that is not confirmed yet is written as `{ "tbc": "what is missing" }`. It renders as a visible placeholder (or is hidden, where the page says so) and never as a link.
 
@@ -82,7 +81,7 @@ With `PUBLIC_PHOTOS=local`, a photo whose registry `key` is still null shows `.m
 
 `PUBLIC_MEDIA_BASE` sets the media origin at build time, for example `PUBLIC_MEDIA_BASE=https://media.example.com npm run build`. It defaults to `/__media`, which is the local `.media/` folder. Every media URL goes through `mediaUrl()` in `src/shared/media.ts`.
 
-Photo layouts live in `src/content/compositions/`. A section is a list of spreads; each spread has a desktop and a phone layout of slots (`photoId`, `x`, `y`, `w`, `h` in % of the composition width). Replacing a placeholder composition with a real one is a data edit. Each photo id may be placed once on the whole site; a second placement fails the build.
+Each photo id may be placed once per page (the first segment of `where`); a second placement on the same page fails the build. Index thumbnails (`<Photo decorative>`) have an empty alt and do not count as placements.
 
 ## Deployment
 

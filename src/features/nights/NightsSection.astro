@@ -1,17 +1,28 @@
 ---
 import './nights.css';
 import './light-map.css';
-import Composition from '@/features/photos/Composition.astro';
 import Photo from '@/features/photos/Photo.astro';
-import type { Composition as CompositionData, Lights } from '@/content/schema';
+import type { Lights } from '@/content/schema';
+import { when } from './when';
 
 interface Props {
   lights: Lights;
-  before: CompositionData;
-  after: CompositionData;
 }
-const { lights, before, after } = Astro.props;
+const { lights } = Astro.props;
 const points = lights.reduce((sum, photo) => sum + photo.pts.length, 0);
+
+const frieze = ['207f8754', '88bc0b8f', '511e0a34', '400cb4f4', 'c26172af'];
+// Boxes in % of the collage (1320×893 desktop, 358×625 phone), as on the canvas: x, y, w, h.
+type Box = [number, number, number, number];
+const neon: { id: string; d: Box; m: Box; z: number; pos: string }[] = [
+  { id: '3635a5b6', d: [0, 0, 39.3939, 77.6036], m: [0, 0, 61.4525, 46.88], z: 1, pos: '50% 45%' },
+  { id: '94e24228', d: [42.4242, 0, 27.2727, 53.7514], m: [64.2458, 0, 35.7542, 27.36], z: 1, pos: '50% 50%' },
+  { id: '4a4168b8', d: [72.7273, 0, 27.2727, 53.7514], m: [64.2458, 28.8, 35.7542, 27.36], z: 1, pos: '50% 50%' },
+  { id: 'ddbf37fb', d: [53.0303, 47.0325, 22.7273, 41.9933], m: [0, 51.2, 44.6927, 32], z: 2, pos: '50% 30%' },
+  { id: 'e725d7d6', d: [78.7879, 58.2307, 21.2121, 41.7693], m: [48.6034, 60.8, 51.3966, 39.2], z: 1, pos: '50% 50%' },
+];
+const box = (n: typeof neon[number]) =>
+  `--x:${n.d[0]}%;--y:${n.d[1]}%;--w:${n.d[2]}%;--h:${n.d[3]}%;--mx:${n.m[0]}%;--my:${n.m[1]}%;--mw:${n.m[2]}%;--mh:${n.m[3]}%;z-index:${n.z}`;
 ---
 
 <section class="ch nights" id="nights" aria-labelledby="nights-h">
@@ -22,24 +33,28 @@ const points = lights.reduce((sum, photo) => sum + photo.pts.length, 0);
       </figure>
       <div class="ni-t"><h2 id="nights-h">Night, mapped in light.</h2></div>
     </div>
-  </div>
-  <Composition composition={before} where="home/nights" />
-  <div class="wrap">
+    <ol class="nbF" aria-label="Five nights">
+      {
+        frieze.map((id) => (
+          <li>
+            <Photo id={id} where="home/nights/frieze" sizes="(max-width:640px) 34vw, 20vw" style="object-position:50% 40%" />
+          </li>
+        ))
+      }
+    </ol>
     <div class="lt" id="lights" data-island="light-map" data-on="visible">
       <div class="lt-txt">
-        <h3>Every light, from {lights.length} night photos</h3>
-        <p class="lt-say">
-          Each dot is a light from one of {lights.length} night photos. Pick one to open the night it came from.
-        </p>
+        <h3>{lights.length} nights, only the lights kept.</h3>
+        <p class="lt-now" id="lt-now" aria-live="polite"></p>
         <fieldset class="seg seg-n">
           <legend class="sr">Arrangement</legend>
-          <label><input type="radio" name="ltm" value="stack" checked /><span>All at once</span></label>
-          <label><input type="radio" name="ltm" value="apart" /><span>One per photo</span></label>
+          <label><input type="radio" name="ltm" value="stack" checked /><span>All nights</span></label>
+          <label><input type="radio" name="ltm" value="apart" /><span>One night each</span></label>
         </fieldset>
-        <p class="lt-count" id="lt-count">{points} points from {lights.length} photos.</p>
+        <p class="lt-count" id="lt-count">{points} lights · {lights.length} nights</p>
       </div>
       <div class="lt-field" id="lt-field" aria-hidden="true">
-        <div class="lt-ph" id="lt-ph"></div>
+        <img class="lt-ph" id="lt-ph" alt="" decoding="async" />
         <canvas id="lt-cv"></canvas>
         <p class="lt-cap" id="lt-cap"></p>
       </div>
@@ -47,14 +62,22 @@ const points = lights.reduce((sum, photo) => sum + photo.pts.length, 0);
         {
           lights.map((photo, i) => (
             <li>
-              <button type="button" data-i={i} aria-pressed="false" aria-label={`${photo.note}, ${photo.pts.length} lights`}>
-                <span class="lt-tile" />
+              <button type="button" data-i={i} aria-pressed="false" aria-label={`${when(photo.date)}, ${photo.note}`}>
+                <Photo id={photo.id} where="home/nights/lights" sizes="64px" decorative />
               </button>
             </li>
           ))
         }
       </ul>
     </div>
+    <ul class="nbN" aria-label="Neon">
+      {
+        neon.map((n) => (
+          <li style={box(n)}>
+            <Photo id={n.id} where="home/nights/neon" sizes={`(max-width:640px) ${Math.ceil(n.m[2])}vw, ${Math.ceil(n.d[2])}vw`} style={`object-position:${n.pos}`} />
+          </li>
+        ))
+      }
+    </ul>
   </div>
-  <Composition composition={after} where="home/nights-after" />
 </section>
