@@ -113,8 +113,8 @@ const nav = [
 </section>
 <script is:inline>
   (function () {
-    var q = new URLSearchParams(location.search).get('for'),
-      r = q && document.getElementById('for-' + q);
+    const q = new URLSearchParams(location.search).get('for');
+    const r = q && document.getElementById('for-' + q);
     if (r) r.checked = true;
   })();
 </script>

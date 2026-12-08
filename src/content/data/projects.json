@@ -56,7 +56,7 @@
     ] },
     { "name": "AI / ML", "paras": [
       "Vertex AI Batch Prediction and Gemini for 50K+ ad videos; Sarvam Saaras v3 and Sarvam-30B for vernacular screening at a buildathon; InferScope for LLM observability.",
-      "Learning inference itself from no ML background (the path above)."
+      "Learning inference itself from no ML background."
     ] },
     { "name": "TypeScript / React", "paras": [
       "He started React-first. The billing page lost a three-step useEffect waterfall.",
