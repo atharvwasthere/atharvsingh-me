@@ -269,3 +269,4 @@
 .re .co-n{display:inline-flex;font-weight:700}
 .re .co-logo{height:1em}
 @keyframes bd-in{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){@keyframes bd-in{from{opacity:0}}}

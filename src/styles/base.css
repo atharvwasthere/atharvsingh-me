@@ -134,5 +134,6 @@ summary{cursor:pointer}
  .bar-nav::-webkit-scrollbar{display:none}
  .seg span{padding:0 13px;font-size:.875rem}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;scroll-behavior:auto!important}}
+/* reduced motion: nothing moves (transforms jump), but opacity and colour still fade */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-property:opacity,color,background-color,border-color,fill,stroke,visibility!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 @media (forced-colors:active){.seg input:checked+span{outline:2px solid CanvasText}}

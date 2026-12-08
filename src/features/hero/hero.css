@@ -84,8 +84,6 @@
  .cta{font-size:1.17rem;margin-top:16px}
  .vt{right:16px;bottom:16px}
 }
-@media (prefers-reduced-motion:reduce){.intro,.who label span::after{transition:none!important}
-}
 @media (min-width:600px) and (max-width:900px){.hero-copy{left:4%;top:16%}.intro p{font-size:2rem;max-width:20ch}.sig{left:4%;width:72px}
 }
 /* phone menu: an opaque sheet above everything in the hero; the hero copy steps aside while it is open */
