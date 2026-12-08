@@ -8,7 +8,7 @@ import Tools from '@/features/projects/Tools.astro';
 import Earlier from '@/features/projects/Earlier.astro';
 import '@/styles/pages-shared.css';
 import '@/features/projects/projects.css';
-import { learning, papers, projects, site } from '@/content';
+import { papers, projects, site } from '@/content';
 import { projectsGraph } from '@/features/seo/jsonld';
 ---
 
@@ -17,7 +17,7 @@ import { projectsGraph } from '@/features/seo/jsonld';
   <main id="main">
     <ProjectsHeader kicker={projects.kicker} title={projects.title} lede={projects.lede} photo={projects.photo} />
     <MainBuilds builds={projects.builds} more={projects.buildsMore} />
-    <Learning shelfLede={projects.shelfLede} papers={papers} learning={learning} />
+    <Learning shelfLede={projects.shelfLede} papers={papers} />
     <Tools tools={projects.tools} />
     <Earlier earlier={projects.earlier} />
   </main>

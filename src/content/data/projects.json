@@ -33,22 +33,6 @@
         { "text": "V1 live; V2 adds claim-level verification against SEBI/MCA/Economic Times" }
       ],
       "link": { "label": "veritas.atharvsingh.me", "href": "https://veritas.atharvsingh.me" }
-    },
-    {
-      "key": "sarvam", "name": "Vernacular technical screening (Sarvam Epoch Buildathon, Jul 2026)",
-      "what": "Competence scoring that never touches language fluency.",
-      "facts": [
-        { "text": "Sarvam Saaras v3 STT (translate) + Sarvam-30B intent extraction" },
-        { "text": "16-feature verdict rubric with not_addressed as a first-class state" },
-        { "text": "Built with teammate ", "link": { "label": "Vibhanshu", "href": "https://github.com/vibhusharma101" } }
-      ],
-      "link": { "tbc": "link tbc" }
-    },
-    {
-      "key": "relay", "name": "Relay (parked prototype)",
-      "what": "Agent-to-agent hiring protocol. Unfinished, treated as a prototype.",
-      "facts": [],
-      "link": { "tbc": "link tbc" }
     }
   ],
   "buildsMore": "Production work at Powerplay and SurgeGrowth is on",

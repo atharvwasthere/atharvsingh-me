@@ -92,11 +92,6 @@ export const papersSchema = z.object({
   papers: z.array(z.object({ title: z.string(), venue: z.string(), url, status: z.enum(['done', 'now', 'next']) })),
 });
 
-export const learningSchema = z.object({
-  approach: z.string(), background: z.string(),
-  path: z.array(z.object({ step: z.string(), status: z.enum(['done', 'now', 'next']).nullable() })),
-});
-
 const film = z.object({
   slug: z.string(), title: z.string(), meta: z.string(), tbc: z.boolean().optional(), note: z.string().optional(),
   tone: z.enum(['paper', 'rust', 'bay', 'ochre']).optional(),
@@ -156,7 +151,6 @@ export type HowIWork = z.infer<typeof howIWorkSchema>;
 export type Projects = z.infer<typeof projectsSchema>;
 export type Writing = z.infer<typeof writingSchema>;
 export type Papers = z.infer<typeof papersSchema>;
-export type Learning = z.infer<typeof learningSchema>;
 export type Films = z.infer<typeof filmsSchema>;
 export type Film = Films['featured'][number];
 export type Curiosities = z.infer<typeof curiositiesSchema>;

@@ -1,14 +1,12 @@
 ---
 import PaperShelf from './PaperShelf.astro';
-import InferencePath from './InferencePath.astro';
-import type { Learning, Papers } from '@/content/schema';
+import type { Papers } from '@/content/schema';
 
 interface Props {
   shelfLede: string;
   papers: Papers;
-  learning: Learning;
 }
-const { shelfLede, papers, learning } = Astro.props;
+const { shelfLede, papers } = Astro.props;
 ---
 
 <section class="lp-band" aria-labelledby="lp-h">
@@ -16,7 +14,6 @@ const { shelfLede, papers, learning } = Astro.props;
     <h2 id="lp-h" class="pj-h2">Learning</h2>
     <div class="lp7-in">
       <PaperShelf lede={shelfLede} papers={papers.papers} note={papers.note} />
-      <InferencePath learning={learning} />
     </div>
   </div>
 </section>

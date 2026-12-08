@@ -35,7 +35,7 @@ All copy and data are JSON in `src/content/`, validated by `src/content/schema.t
 | `data/site.json` | Name, role, links, hero personas and the two hero notes, page titles and descriptions |
 | `data/work.json` | Employers, the homepage bullets, the /work results, skills, education |
 | `data/how-i-work.json` | The three homepage questions and the /working-with-me questions |
-| `data/projects.json`, `data/papers.json`, `data/learning.json` | /projects |
+| `data/projects.json`, `data/papers.json` | /projects |
 | `data/writing.json` | Blog posts and the paper series |
 | `data/films.json`, `data/curiosities.json`, `data/quotes.json` | Personal Curiosities |
 | `data/schedule.json` | Drag through a day |

@@ -125,10 +125,12 @@
 .cs-step[aria-pressed=true] .cs-sn{background:var(--orange);color:#fff}
 .cs-step:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .vx{margin-top:22px;display:grid;gap:14px}
-.vx-lane{position:relative;display:flex;align-items:center;gap:14px;padding:16px 16px 16px 92px;border:1.5px solid var(--rule);border-radius:4px;background:var(--bright);transition:opacity .35s,border-color .35s}
+.vx-lane{position:relative;display:flex;align-items:center;gap:14px;padding:16px 16px 16px 92px;border:1.5px solid var(--rule);border-radius:4px;background:var(--bright);transition:border-color .35s}
 .vx-k{position:absolute;left:16px;top:16px;font:700 .8125rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-.vx[data-s="1"] .vx-a{opacity:.38}
-.vx:not([data-s="1"]) .vx-b{opacity:.38}
+/* the resting lane dims its drawings, not its text, so every label keeps 4.5:1 */
+:is(.vx[data-s="1"] .vx-a,.vx:not([data-s="1"]) .vx-b) *{color:var(--ink-3)}
+:is(.vx[data-s="1"] .vx-a,.vx:not([data-s="1"]) .vx-b) :is(.vx-rows,.vx-fun,.vx-slots,.vx-clock,.cs-arr){opacity:.38}
+:is(.vx-rows,.vx-fun,.vx-slots,.vx-clock,.cs-arr){transition:opacity .25s cubic-bezier(.23,1,.32,1)}
 .vx[data-s="1"] .vx-b,.vx:not([data-s="1"]) .vx-a{border-color:var(--ink)}
 .vx-rows{flex:none;width:96px;height:84px;background:radial-gradient(circle,var(--ink-2) 1.1px,transparent 1.4px) 0 0/6px 6px;border-radius:2px}
 .vx-rows-a{width:64px}
