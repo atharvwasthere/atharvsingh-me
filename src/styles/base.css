@@ -1,6 +1,7 @@
 @font-face{font-family:'Satoshi';src:url(../assets/fonts/Satoshi-Variable.woff2) format('woff2');font-weight:300 900;font-display:optional}
 @font-face{font-family:'Satoshi';src:url(../assets/fonts/Satoshi-VariableItalic.woff2) format('woff2');font-weight:300 900;font-style:italic;font-display:optional}
 @font-face{font-family:'Geist Serif';src:url(../assets/fonts/GeistSerif-Variable.woff2) format('woff2');font-display:optional}
+@font-face{font-family:'Nanum Pen Script';src:url(../assets/fonts/NanumPenScript-latin.woff2) format('woff2');font-display:swap;font-weight:400}
 /* Refined (Round C). Shared by every route: tokens, reset, sub-page bar, footer, placeholders, controls.
    Colours sampled from his photographs (from V1): walnut ink, bridge orange, paper, plantation sage, rust, night. */
 :root{color-scheme:light;
@@ -11,7 +12,7 @@
  --night:#050506;--n-ink:#EEE7DC;--n-2:#B3A89B;--amber:#E9A94A;
  --g:clamp(16px,4vw,64px);--gap:clamp(12px,2vw,28px);
  --serif:'Geist Serif',Georgia,serif;--sans:'Satoshi',system-ui,sans-serif;--cab:'Cabinet Grotesk','Satoshi',system-ui,sans-serif;--seg:'Segment','Geist Serif',monospace;--zod:'Zodiak','Geist Serif',Georgia,serif;
- --ease:cubic-bezier(.2,.7,.2,1)}
+ --ease:cubic-bezier(.2,.7,.2,1);--hand:'Nanum Pen Script','Segoe Print','Bradley Hand',cursive}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 var(--sans);font-kerning:normal;font-synthesis:none;overflow-x:clip}
@@ -60,7 +61,7 @@ summary{cursor:pointer}
 
 /* ---------- footer: walnut ---------- */
 /* footer: one system on every route, one picture per page (canvas "Footers" boards) */
-.ft{--ft-ink:#F1EADF;position:relative;background:var(--ink);color:var(--ft-ink)}
+.ft{--ft-ink:#F1EADF;--ft-pen:#F2A65A;position:relative;overflow-x:clip;background:var(--ink);color:var(--ft-ink)}
 .ft :focus-visible{outline-color:currentColor}
 .ft .tbc{color:inherit;font-size:.9375rem;opacity:.85}
 .ft-k{margin:0 0 14px;font:700 .8125rem/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;opacity:.8}
@@ -74,7 +75,20 @@ summary{cursor:pointer}
 .ft-nav a{display:inline-flex;align-items:center;min-height:44px}
 .ft-h{margin:0;font:400 clamp(2rem,1.2rem + 1.8vw,2.9rem)/1.04 var(--serif);letter-spacing:-.025em;text-wrap:balance}
 .ft-meta{margin:14px 0 0;font:500 .875rem/1.5 var(--sans)}
-.ft-dot{max-width:70ch;font-weight:400}
+/* footer pen notes: Bengaluru answers with the time there, "Still being added to." with the build date */
+.mi{position:relative}
+.mi-b{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;text-decoration:underline dotted 1px;text-underline-offset:3px}
+.mi-b:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
+.pn{position:absolute;left:50%;top:calc(100% + 10px);z-index:4;white-space:nowrap;pointer-events:none;font:400 26px/1 var(--hand);color:var(--ft-pen);opacity:0;transform:translate(-50%,6px) rotate(-3deg);transition:opacity .15s cubic-bezier(.23,1,.32,1),transform .15s cubic-bezier(.23,1,.32,1)}
+.pn:empty{display:none}
+.pn::after{content:"";position:absolute;left:50%;bottom:100%;width:1.5px;height:10px;background:currentColor;transform:rotate(-18deg);transform-origin:bottom}
+.mi-b:focus-visible+.pn,.mi.on .pn{opacity:1;transform:translate(-50%,0) rotate(-3deg);transition-duration:.2s}
+.ft-links a span{transition:transform .2s cubic-bezier(.23,1,.32,1),opacity .2s cubic-bezier(.23,1,.32,1)}
+.ft-links a:focus-visible span{transform:translate(.12em,-.62em);opacity:1}
+@media (hover:hover) and (pointer:fine){
+ .mi:hover .pn{opacity:1;transform:translate(-50%,0) rotate(-3deg);transition-duration:.2s}
+ .ft-links a:hover span{transform:translate(.12em,-.62em);opacity:1}
+}
 .ft picture img{display:block;width:100%;height:100%;object-fit:cover}
 /* A, home: short brown strip, the hot-chocolate story tucked half onto the ghats */
 .ft-top{position:relative;padding-block:clamp(48px,4.4vw,64px) 40px}
@@ -82,17 +96,17 @@ summary{cursor:pointer}
 .ft-story img,.ft-story .ph-slot{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;box-shadow:0 30px 60px -24px rgba(0,0,0,.65)}
 .ft-band{position:relative;height:clamp(320px,37.5vw,600px);overflow:hidden}
 .ft-band img{object-position:30% 78%;-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
-.ft-say{position:absolute;right:max(4vw,16px);top:30%;max-width:min(40%,460px);text-align:right;color:#1d2a4a}
+.ft-say{--ft-pen:#1d2a4a;position:absolute;right:max(4vw,16px);top:30%;max-width:min(40%,460px);text-align:right;color:#1d2a4a}
 .ft-say .ft-h{max-width:9em;margin-left:auto}
 /* C1, D, E: the text sits on the picture */
 .ft-pic{position:relative;display:flex;min-height:var(--ft-h);background:var(--ft-bg)}
 .ft-pic picture img{position:absolute;inset:0;object-position:var(--ft-pos)}
 .ft-in{position:relative;width:min(var(--ft-w),95% - var(--ft-x));margin-left:var(--ft-x);padding-block:var(--ft-y) 48px}
 .ft-in .ft-h{margin-bottom:26px}
-.ft-work{--ft-bg:#E7A73D;--ft-ink:#1E3A22;--ft-h:36.1vw;--ft-pos:0 50%;--ft-x:52.8%;--ft-w:640px;--ft-y:64px}
+.ft-work{--ft-bg:#E7A73D;--ft-ink:#1E3A22;--ft-pen:#1E3A22;--ft-h:36.1vw;--ft-pos:0 50%;--ft-x:52.8%;--ft-w:640px;--ft-y:64px}
 /* green on gold loses contrast once faded */
 .ft-work :is(.ft-k,.tbc){opacity:1}
-.ft-working-with-me{--ft-bg:#1F3F54;--ft-ink:#E9C47E;--ft-h:56.25vw;--ft-pos:0 100%;--ft-x:38.9%;--ft-w:640px;--ft-y:96px}
+.ft-working-with-me{--ft-bg:#1F3F54;--ft-ink:#E9C47E;--ft-pen:#F7E7C2;--ft-h:56.25vw;--ft-pos:0 100%;--ft-x:38.9%;--ft-w:640px;--ft-y:96px}
 .ft-projects{--ft-bg:#2E0D01;--ft-ink:#F4E6D6;--ft-h:38.9vw;--ft-pos:80% 60%;--ft-x:6.1%;--ft-w:640px;--ft-y:72px}
 @media (max-width:900px){
  .ft-top{padding-block:40px 24px}
@@ -100,7 +114,7 @@ summary{cursor:pointer}
  .ft-story{right:var(--g);top:36px;bottom:auto;width:96px;transform:rotate(4deg)}
  .ft-band{height:auto;display:flex;flex-direction:column-reverse}
  .ft-band picture img{height:340px;object-position:18% 100%;-webkit-mask-image:linear-gradient(transparent,#000 20%);mask-image:linear-gradient(transparent,#000 20%)}
- .ft-say{position:static;max-width:none;text-align:left;color:inherit;padding:28px var(--g) 8px}
+ .ft-say{--ft-pen:#F2A65A;position:static;max-width:none;text-align:left;color:inherit;padding:28px var(--g) 8px}
  .ft-say .ft-h{margin-left:0}
  .ft-pic{flex-direction:column;min-height:0}
  .ft-pic picture{order:1}

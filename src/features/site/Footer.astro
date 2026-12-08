@@ -47,6 +47,7 @@ const pics = {
   },
 };
 const pic = pics[page];
+const built = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date());
 const nav = [
   { id: 'home', label: 'Home', href: '/' },
   { id: 'work', label: 'The 60-second version', href: '/work/' },
@@ -79,11 +80,7 @@ const nav = [
           </picture>
           <div class="ft-say">
             <h2 class="ft-h">{pic.head}</h2>
-            <p class="ft-meta">{person.name} · Built in Bengaluru. Still being added to.</p>
-            <p class="ft-meta ft-dot">
-              The dot on the i changes with who you are: round for anyone, square for <span class="e25">recruiters</span>, a
-              triangle for <span class="e50">finance folks</span>, a heart for <span class="e100">curiosities</span>.
-            </p>
+            <p class="ft-meta" data-island="footer-notes">{person.name} · Built in <span class="mi"><button type="button" class="mi-b">Bengaluru</button><span class="pn" data-blr></span></span>. <span class="mi"><button type="button" class="mi-b">Still being added to.</button><span class="pn">last added {built}</span></span></p>
           </div>
         </div>
       </>
@@ -102,11 +99,7 @@ const nav = [
               <a href={n.href}>{n.label}</a>
             ))}
           </nav>
-          <p class="ft-meta">{person.name} · Built in Bengaluru. Still being added to.</p>
-          <p class="ft-meta ft-dot">
-            The dot on the i changes with who you are: round for anyone, square for <span class="e25">recruiters</span>, a
-            triangle for <span class="e50">finance folks</span>, a heart for <span class="e100">curiosities</span>.
-          </p>
+          <p class="ft-meta" data-island="footer-notes">{person.name} · Built in <span class="mi"><button type="button" class="mi-b">Bengaluru</button><span class="pn" data-blr></span></span>. <span class="mi"><button type="button" class="mi-b">Still being added to.</button><span class="pn">last added {built}</span></span></p>
         </div>
       </div>
     )

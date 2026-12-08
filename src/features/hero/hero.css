@@ -95,8 +95,7 @@
 }
 
 /* r9 "slow": hover, focus or tap draws a pen note; leaving keeps it 700ms so the pointer can reach "how?" */
-@font-face{font-family:'Nanum Pen Script';src:url(../../assets/fonts/NanumPenScript-latin.woff2) format('woff2');font-display:swap;font-weight:400}
-:root{--pen:#2337C6;--hand:'Nanum Pen Script','Segoe Print','Bradley Hand',cursive}
+:root{--pen:#2337C6}
 .sl{position:relative;white-space:nowrap}
 .sl-b{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;letter-spacing:inherit}
 .sl-b:focus-visible{outline:2px solid var(--pen);outline-offset:3px;border-radius:2px}
