@@ -90,18 +90,17 @@ summary{cursor:pointer}
  .ft-links a:hover span{transform:translate(.12em,-.62em);opacity:1}
 }
 .ft picture img{display:block;width:100%;height:100%;object-fit:cover}
-/* A, home: short brown strip, the hot-chocolate story tucked half onto the ghats */
+/* A, home: a short brown strip, then the ghats fading up into it */
 .ft-top{position:relative;padding-block:clamp(48px,4.4vw,64px) 40px}
-.ft-story{position:absolute;z-index:3;right:33.3%;bottom:-170px;width:220px;margin:0;transform:rotate(3deg)}
-.ft-story img,.ft-story .ph-slot{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;box-shadow:0 30px 60px -24px rgba(0,0,0,.65)}
 .ft-band{position:relative;height:clamp(320px,37.5vw,600px);overflow:hidden}
 .ft-band img{object-position:30% 78%;-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
 .ft-say{--ft-pen:#1d2a4a;position:absolute;right:max(4vw,16px);top:30%;max-width:min(40%,460px);text-align:right;color:#1d2a4a}
 .ft-say .ft-h{max-width:9em;margin-left:auto}
 /* C1, D, E: the text sits on the picture */
-.ft-pic{position:relative;display:flex;min-height:var(--ft-h);background:var(--ft-bg)}
-.ft-pic picture img{position:absolute;inset:0;object-position:var(--ft-pos)}
-.ft-in{position:relative;width:min(var(--ft-w),95% - var(--ft-x));margin-left:var(--ft-x);padding-block:var(--ft-y) 48px}
+.ft:not(.ft-home){background:transparent}
+.ft-pic{--ft-fade:clamp(96px,10vw,150px);position:relative;display:flex;min-height:calc(var(--ft-h) + var(--ft-fade))}
+.ft-pic picture img{position:absolute;inset:0;object-position:var(--ft-pos);-webkit-mask-image:linear-gradient(transparent,#000 var(--ft-fade));mask-image:linear-gradient(transparent,#000 var(--ft-fade))}
+.ft-in{position:relative;width:min(var(--ft-w),95% - var(--ft-x));margin-left:var(--ft-x);padding-block:calc(var(--ft-y) + var(--ft-fade)) 48px}
 .ft-in .ft-h{margin-bottom:26px}
 .ft-work{--ft-bg:#E7A73D;--ft-ink:#1E3A22;--ft-pen:#1E3A22;--ft-h:36.1vw;--ft-pos:0 50%;--ft-x:52.8%;--ft-w:640px;--ft-y:64px}
 /* green on gold loses contrast once faded */
@@ -110,16 +109,15 @@ summary{cursor:pointer}
 .ft-projects{--ft-bg:#2E0D01;--ft-ink:#F4E6D6;--ft-h:38.9vw;--ft-pos:80% 60%;--ft-x:6.1%;--ft-w:640px;--ft-y:72px}
 @media (max-width:900px){
  .ft-top{padding-block:40px 24px}
- .ft-top .ft-k,.ft-top .ft-links{padding-right:110px}
- .ft-story{right:var(--g);top:36px;bottom:auto;width:96px;transform:rotate(4deg)}
  .ft-band{height:auto;display:flex;flex-direction:column-reverse}
  .ft-band picture img{height:340px;object-position:18% 100%;-webkit-mask-image:linear-gradient(transparent,#000 20%);mask-image:linear-gradient(transparent,#000 20%)}
  .ft-say{--ft-pen:#F2A65A;position:static;max-width:none;text-align:left;color:inherit;padding:28px var(--g) 8px}
  .ft-say .ft-h{margin-left:0}
- .ft-pic{flex-direction:column;min-height:0}
+ .ft-pic{flex-direction:column;min-height:0;background:linear-gradient(transparent,var(--ft-bg) var(--ft-fade))}
+ .ft-pic picture img{-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}
  .ft-pic picture{order:1}
  .ft-pic picture img{position:static;height:300px}
- .ft-in{width:auto;margin:0;padding:40px var(--g) 28px}
+ .ft-in{width:auto;margin:0;padding:calc(var(--ft-fade) + 8px) var(--g) 28px}
  .ft-links a{font-size:2.5rem}
 }
 
