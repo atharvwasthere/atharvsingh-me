@@ -14,6 +14,7 @@ const { person } = site;
 const pics = {
   home: {
     img: 'varanasi',
+    side: 'r',
     w: 1672,
     h: 941,
     mh: 507,
@@ -22,6 +23,7 @@ const pics = {
   },
   work: {
     img: 'forge',
+    side: 'r',
     w: 2172,
     h: 724,
     mh: 300,
@@ -30,6 +32,7 @@ const pics = {
   },
   'working-with-me': {
     img: 'moai',
+    side: 'r',
     w: 1920,
     h: 1080,
     mh: 506,
@@ -38,6 +41,7 @@ const pics = {
   },
   projects: {
     img: 'lal-chowk',
+    side: 'l',
     w: 2172,
     h: 724,
     mh: 300,
@@ -56,48 +60,24 @@ const nav = [
 ].filter((n) => n.id !== page);
 ---
 
-<footer class={`ft ft-${page}`} id="contact">
-  {
-    page === 'home' ? (
-      <>
-        <div class="wrap ft-top">
-          <p class="ft-k">Say hello</p>
-          <ContactLinks class="ft-links" arrows />
-          <nav class="ft-nav" aria-label="Footer">
-            {nav.map((n) => (
-              <a href={n.href}>{n.label}</a>
-            ))}
-          </nav>
-        </div>
-        <div class="ft-band">
-          <picture>
-            <source media="(max-width:900px)" srcset={mediaUrl(`site/${pic.img}-900.webp`)} width="900" height={pic.mh} />
-            <img src={mediaUrl(`site/${pic.img}.webp`)} width={pic.w} height={pic.h} loading="lazy" decoding="async" alt={pic.alt} />
-          </picture>
-          <div class="ft-say">
-            <h2 class="ft-h">{pic.head}</h2>
-            <p class="ft-meta" data-island="footer-notes">{person.name} · Built in <span class="mi"><button type="button" class="mi-b">Bengaluru</button><span class="pn" data-blr></span></span>. <span class="mi"><button type="button" class="mi-b">Still being added to.</button><span class="pn">last added {built}</span></span></p>
-          </div>
-        </div>
-      </>
-    ) : (
-      <div class="ft-pic">
-        <picture>
-          <source media="(max-width:900px)" srcset={mediaUrl(`site/${pic.img}-900.webp`)} width="900" height={pic.mh} />
-          <img src={mediaUrl(`site/${pic.img}.webp`)} width={pic.w} height={pic.h} loading="lazy" decoding="async" alt={pic.alt} />
-        </picture>
-        <div class="ft-in">
-          <h2 class="ft-h">{pic.head}</h2>
-          <p class="ft-k">Say hello</p>
-          <ContactLinks class="ft-links" arrows />
-          <nav class="ft-nav" aria-label="Footer">
-            {nav.map((n) => (
-              <a href={n.href}>{n.label}</a>
-            ))}
-          </nav>
-          <p class="ft-meta" data-island="footer-notes">{person.name} · Built in <span class="mi"><button type="button" class="mi-b">Bengaluru</button><span class="pn" data-blr></span></span>. <span class="mi"><button type="button" class="mi-b">Still being added to.</button><span class="pn">last added {built}</span></span></p>
-        </div>
-      </div>
-    )
-  }
+<footer class={`ft ft-${page} ft-${pic.side}`} id="contact">
+  <div class="wrap ft-top">
+    <p class="ft-k">Say hello</p>
+    <ContactLinks class="ft-links" arrows />
+    <nav class="ft-nav" aria-label="Footer">
+      {nav.map((n) => (
+        <a href={n.href}>{n.label}</a>
+      ))}
+    </nav>
+  </div>
+  <div class="ft-band">
+    <picture>
+      <source media="(max-width:900px)" srcset={mediaUrl(`site/${pic.img}-900.webp`)} width="900" height={pic.mh} />
+      <img src={mediaUrl(`site/${pic.img}.webp`)} width={pic.w} height={pic.h} loading="lazy" decoding="async" alt={pic.alt} />
+    </picture>
+    <div class="ft-say">
+      <h2 class="ft-h">{pic.head}</h2>
+      <p class="ft-meta" data-island="footer-notes">{person.name} · Built in <span class="mi"><button type="button" class="mi-b">Bengaluru</button><span class="pn" data-blr></span></span>. <span class="mi"><button type="button" class="mi-b">Still being added to.</button><span class="pn">last added {built}</span></span></p>
+    </div>
+  </div>
 </footer>
