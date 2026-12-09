@@ -1,5 +1,4 @@
 ---
-import Signature from './Signature.astro';
 import { site } from '@/content';
 
 interface Props {
@@ -16,7 +15,6 @@ const items = [
 
 <header class="bar">
   <div class="wrap bar-in">
-    <a class="bar-a" href="/" aria-label={`${site.person.name}, home`}><Signature /></a>
     <nav class="bar-nav" aria-label="Main">
       {items.map((i) => <a href={i.href} aria-current={i.id === current ? 'page' : undefined}>{i.label}</a>)}
       <a href={site.links.blog}>Writing ↗</a>
