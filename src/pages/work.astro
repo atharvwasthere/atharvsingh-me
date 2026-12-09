@@ -9,7 +9,6 @@ import Cases from '@/features/recruiter/Cases.astro';
 import RecruiterProjects from '@/features/recruiter/RecruiterProjects.astro';
 import Skills from '@/features/recruiter/Skills.astro';
 import Education from '@/features/recruiter/Education.astro';
-import Contact from '@/features/recruiter/Contact.astro';
 import '@/styles/pages-shared.css';
 import '@/features/recruiter/recruiter.css';
 import { projects, site, work } from '@/content';
@@ -29,6 +28,5 @@ const { page } = work;
     <RecruiterProjects builds={projects.builds} />
     <Skills skills={page.skills} note={page.skillsNote} />
     <Education education={page.education} />
-    <Contact />
   </main>
 </BaseLayout>
