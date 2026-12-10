@@ -13,6 +13,8 @@
     "budget": "node tools/guards/js-budget.mjs",
     "media:local": "node tools/media/link-local.mjs",
     "media:photos": "node tools/media/link-local.mjs --photos",
+    "media:ingest": "node tools/media/ingest.mjs",
+    "media:upload": "node tools/media/ingest.mjs --upload",
     "deploy": "PUBLIC_MEDIA_BASE=https://cdn.atharvsingh.me astro build && npx -y wrangler@4 deploy"
   },
   "dependencies": {

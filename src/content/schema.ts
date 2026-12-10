@@ -144,6 +144,8 @@ export const photoSchema = z.object({
   width: z.number().optional(), height: z.number().optional(),
   alt: z.string().min(1),
   graded: z.boolean().optional(),
+  /** Overrides the ingest tool's automatic look: crisp-cool grade or the untouched as-shot. */
+  look: z.enum(['crisp-cool', 'as-shot']).optional(),
   shot: z.enum(['wide', 'medium', 'close', 'detail']).optional(),
   facing: z.enum(['left', 'right', 'camera', 'away', 'none']).optional(),
   focal: z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) }).optional(),
