@@ -147,27 +147,44 @@ const slowNote = (hero: HTMLElement) => {
   document.addEventListener('click', (e) => {
     if (sl.classList.contains('is-open') && !sl.contains(e.target as Node)) set(false);
   });
-  requestFilm(sl, btn, () => set(false));
+  requestFilm(sl, btn, ms, set);
 };
 
-// "how?" plays the request film in a full-screen frame, fed this visit's timings
-const requestFilm = (sl: HTMLElement, btn: HTMLButtonElement, closeNote: () => void) => {
+// "how?" plays the request film in a full-screen frame, fed this visit's timings; at its end the total flies home
+const requestFilm = (sl: HTMLElement, btn: HTMLButtonElement, ms: HTMLElement, set: (open: boolean) => void) => {
   const how = $<HTMLAnchorElement>('.sl-how', sl);
-  if (!how) return;
-  const close = () => {
+  const text = $('.sl-t', sl);
+  if (!how || !text) return;
+  // where the number sits, in viewport px; null when the note can't be seen
+  const where = () => {
+    const r = ms.getBoundingClientRect();
+    const t = text.getBoundingClientRect();
+    return r.width && r.bottom > 0 && r.top < innerHeight
+      ? { ms: [r.x, r.y, r.width, r.height], t: [t.x, t.width], fs: getComputedStyle(ms).fontSize }
+      : null;
+  };
+  const done = (box: Element) => {
+    box.remove();
+    document.documentElement.style.overflow = '';
+  };
+  const close = (open?: boolean) => {
     const box = $('.film:not(.out)');
     if (!box) return;
     box.classList.add('out');
-    document.documentElement.style.overflow = '';
-    btn.focus();
-    // WAAPI so reduced motion keeps the fade (the global reduce rule only shortens CSS animations)
+    if (open) set(true);
+    else btn.focus();
+    // WAAPI so reduced motion keeps the fade (the global reduce rule only shortens CSS animations); "how?" takes
+    // focus after it, once its visibility transition has started
     void box
       .animate({ opacity: [1, 0] }, { duration: 200, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'forwards' })
-      .finished.finally(() => box.remove());
+      .finished.finally(() => {
+        done(box);
+        if (open) how.focus();
+      });
   };
   how.addEventListener('click', (e) => {
     e.preventDefault();
-    closeNote();
+    set(false);
     const box = document.createElement('div');
     box.className = 'film';
     box.setAttribute('role', 'dialog');
@@ -175,14 +192,31 @@ const requestFilm = (sl: HTMLElement, btn: HTMLButtonElement, closeNote: () => v
     box.setAttribute('aria-label', 'What happened when you loaded this page');
     const frame = document.createElement('iframe');
     frame.title = 'What happened when you loaded this page';
-    frame.src = `${how.pathname}?live#${encodeURIComponent(JSON.stringify(loadTimings()))}`;
+    frame.allow = 'autoplay; fullscreen';
+    frame.src = `${how.pathname}?live#${encodeURIComponent(JSON.stringify({ ...loadTimings(), at: where() }))}`;
     frame.addEventListener('load', () => frame.focus());
     box.append(frame);
     document.body.append(box);
     document.documentElement.style.overflow = 'hidden';
   });
   addEventListener('message', (e) => {
-    if (e.origin === location.origin && (e.data as { type?: string })?.type === 'request-film:close') close();
+    const d = e.data as { type?: string; open?: boolean };
+    const box = $('.film:not(.out)');
+    if (e.origin !== location.origin || !box) return;
+    if (d.type === 'request-film:close') close(d.open);
+    else if (d.type === 'request-film:where') {
+      const at = where();
+      // the frame's own dark is about to open onto the page, so the box behind it goes clear
+      box.classList.toggle('land', !!at);
+      e.source?.postMessage({ type: 'request-film:here', at }, { targetOrigin: location.origin });
+    } else if (d.type === 'request-film:land') {
+      set(true);
+      sl.classList.add('is-writing');
+    } else if (d.type === 'request-film:done') {
+      done(box);
+      sl.classList.remove('is-writing');
+      how.focus();
+    }
   });
 };
 

@@ -118,13 +118,19 @@
 @media (prefers-reduced-motion:reduce){
  .sl-n path{stroke-dashoffset:0}
  .sl-n svg{opacity:0;transition:opacity 160ms ease-out 700ms}
- .sl.is-open svg,.sl:not(.is-shut):has(:focus-visible) svg{opacity:1;transition:opacity 200ms ease-out}
-}
+ .sl.is-open svg,.sl:not(.is-shut):has(:focus-visible) svg{opacity:1;transition:opacity 200ms ease-out}}
 @media (prefers-reduced-motion:reduce) and (hover:hover) and (pointer:fine){.sl:not(.is-shut):hover svg{opacity:1;transition:opacity 200ms ease-out}}
 .film{position:fixed;inset:0;z-index:100;background:#0E0D10;animation:film-in 240ms cubic-bezier(.23,1,.32,1)}
-.film.out{pointer-events:none}
+.film.out,.film.land{pointer-events:none}
+.film.land{background:none}
+/* the film's number has landed: the arrow draws, the note writes in under it left to right, then "how?" */
+.sl.is-writing .sl-t{animation:sl-write 900ms cubic-bezier(.65,0,.35,1) 320ms both}
+.sl.is-writing .sl-how{transition-delay:1220ms}
+@keyframes sl-write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes sl-fade{from{opacity:0}}
 .film iframe{display:block;width:100%;height:100%;border:0}
 @keyframes film-in{from{opacity:0}}
 /* phones and tablets: the board's one-line note runs off screen, so it wraps under the word */
-@media (max-width:900px){.sl-n{left:0;width:9em}.sl-t{width:fit-content;white-space:normal}.intro[data-for="anyone"] .cta{margin-top:124px}}
+@media (max-width:900px){.sl-n{left:0;width:9em}.sl-t{width:fit-content;white-space:normal}.intro[data-for="anyone"] .cta{margin-top:124px}
+ .sl.is-writing .sl-t{animation:sl-fade 300ms cubic-bezier(.23,1,.32,1) 320ms both}.sl.is-writing .sl-how{transition-delay:620ms}}
 @media (forced-colors:active){.sl-n{color:CanvasText}.sl-t{background:Canvas}}
