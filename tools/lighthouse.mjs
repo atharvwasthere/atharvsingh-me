@@ -15,7 +15,9 @@ const arg = (name, fallback) => {
 const DIR = arg('dir', 'dist');
 const RUNS = Number(arg('runs', 3));
 const PORT = Number(arg('port', 4510));
-const ROUTES = ['/', '/work/', '/working-with-me/', '/projects/', '/photos/'];
+const ROUTES = ['/', '/work/', '/working-with-me/', '/projects/', '/photos/', '/req/'];
+// /req/ is noindex on purpose (the film only makes sense opened from home), so its one crawlability audit is skipped
+const SKIP = { '/req/': ['is-crawlable'] };
 const CATEGORIES = ['performance', 'accessibility', 'best-practices', 'seo'];
 
 if (!existsSync(DIR)) {
@@ -36,7 +38,7 @@ try {
       for (let i = 0; i < RUNS; i++) {
         const result = await lighthouse(
           `http://127.0.0.1:${PORT}${route}`,
-          { port: chrome.port, output: 'json', logLevel: 'error', onlyCategories: CATEGORIES },
+          { port: chrome.port, output: 'json', logLevel: 'error', onlyCategories: CATEGORIES, skipAudits: SKIP[route] },
           form === 'desktop' ? desktopConfig : undefined,
         );
         if (result) runs.push(result.lhr);

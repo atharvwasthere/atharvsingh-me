@@ -7,7 +7,8 @@ import { gzipSync } from 'node:zlib';
 
 const DIR = process.argv[2] ?? 'dist';
 // /projects: 5 KB plus the Hairline drawer, which loads on mount (ARCHITECTURE.md). /404: the same for the plug.
-const BUDGETS = { '/': 15, '/work/': 5, '/working-with-me/': 5, '/projects/': 11, '/photos/': 15, '/404.html': 11 };
+// /req/: the request film's island, its bundled timeline and the loader.
+const BUDGETS = { '/': 15, '/work/': 5, '/working-with-me/': 5, '/projects/': 11, '/photos/': 15, '/404.html': 11, '/req/': 10 };
 const assets = readdirSync(join(DIR, '_astro')).filter((f) => f.endsWith('.js'));
 const gz = (s) => gzipSync(s).length;
 const ON_CLICK = [];
