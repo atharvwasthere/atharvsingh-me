@@ -13,9 +13,9 @@ type Row = { el: HTMLElement; lab: HTMLElement; val: HTMLElement; key: string | 
 
 const KEYS = ['pre', 'dns', 'tcp', 'tls', 'wait', 'dl', 'paint'] as const;
 const ZERO: Record<string, string> = { dns: 'cached', tcp: 'already open', tls: 'already open' };
-// Fastly POPs by airport code; anything else just says "first byte"
+// Cloudflare data centres by the airport code ending cf-ray; anything else just says "first byte"
 const POPS = Object.fromEntries(
-  'MAA:chennai,BOM:mumbai,DEL:delhi,CCU:kolkata,HYD:hyderabad,BLR:bengaluru,SIN:singapore,HKG:hong kong,NRT:tokyo,HND:tokyo,ITM:osaka,ICN:seoul,SYD:sydney,MEL:melbourne,AKL:auckland,DXB:dubai,FJR:fujairah,FRA:frankfurt,LHR:london,LCY:london,AMS:amsterdam,CDG:paris,MAD:madrid,MXP:milan,ARN:stockholm,CPH:copenhagen,DUB:dublin,IAD:washington,EWR:newark,JFK:new york,LGA:new york,BOS:boston,ORD:chicago,DFW:dallas,ATL:atlanta,MIA:miami,LAX:los angeles,SJC:san jose,SEA:seattle,YYZ:toronto,YVR:vancouver,GRU:são paulo,JNB:johannesburg'
+  'MAA:chennai,BOM:mumbai,DEL:delhi,CCU:kolkata,HYD:hyderabad,BLR:bengaluru,AMD:ahmedabad,COK:kochi,NAG:nagpur,BBI:bhubaneswar,PAT:patna,IXC:chandigarh,SIN:singapore,HKG:hong kong,NRT:tokyo,HND:tokyo,ITM:osaka,ICN:seoul,SYD:sydney,MEL:melbourne,AKL:auckland,DXB:dubai,FJR:fujairah,FRA:frankfurt,LHR:london,LCY:london,AMS:amsterdam,CDG:paris,MAD:madrid,MXP:milan,ARN:stockholm,CPH:copenhagen,DUB:dublin,IAD:washington,EWR:newark,JFK:new york,LGA:new york,BOS:boston,ORD:chicago,DFW:dallas,ATL:atlanta,MIA:miami,LAX:los angeles,SJC:san jose,SEA:seattle,YYZ:toronto,YVR:vancouver,GRU:são paulo,JNB:johannesburg'
     .split(',')
     .map((p) => p.split(':')),
 ) as Record<string, string>;
@@ -132,8 +132,8 @@ const run = (root: HTMLElement, P: Input) => {
 
   void fetch('/', { method: 'HEAD', cache: 'no-store' })
     .then((r) => {
-      const city = POPS[/-([A-Z]{3})\s*$/.exec(r.headers.get('x-served-by') ?? '')?.[1] ?? ''];
-      if (city) pop = `fastly, ${city}`;
+      const city = POPS[/-([A-Z]{3})$/.exec(r.headers.get('cf-ray') ?? '')?.[1] ?? ''];
+      if (city) pop = `cloudflare, ${city}`;
     })
     .catch(() => undefined);
   void document.fonts.load('28px "Nanum Pen Script"');
