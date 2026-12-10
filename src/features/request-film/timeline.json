@@ -1,0 +1,850 @@
+{
+ "opener": {
+  "line1": {
+   "t": 0.45,
+   "cps": 26,
+   "text": "this page took {total} ms to reach you."
+  },
+  "line2": {
+   "t": 2.25,
+   "cps": 34,
+   "text": "ever wondered what happened in those {total} milliseconds?"
+  },
+  "out": 4.25
+ },
+ "stageIn": 4.5,
+ "address": {
+  "t": 6.65,
+  "msPerChar": 70,
+  "text": "atharvsingh.me",
+  "enter": 7.75
+ },
+ "beats": [
+  {
+   "plateIn": 4.72,
+   "label": "1965 · We Learn About the Telephone",
+   "phrases": [
+    {
+     "in": 4.76,
+     "out": 6.28,
+     "words": [
+      {
+       "w": "How",
+       "t": 4.82
+      },
+      {
+       "w": "does",
+       "t": 4.94
+      },
+      {
+       "w": "it",
+       "t": 5.22
+      },
+      {
+       "w": "work?",
+       "t": 5.36
+      }
+     ]
+    },
+    {
+     "in": 6.28,
+     "out": 8.1,
+     "words": [
+      {
+       "w": "How'd",
+       "t": 6.34
+      },
+      {
+       "w": "your",
+       "t": 6.46
+      },
+      {
+       "w": "mother's",
+       "t": 6.56
+      },
+      {
+       "w": "voice",
+       "t": 6.9
+      },
+      {
+       "w": "get",
+       "t": 7.06
+      },
+      {
+       "w": "in",
+       "t": 7.3
+      },
+      {
+       "w": "the",
+       "t": 7.42
+      },
+      {
+       "w": "phone?",
+       "t": 7.54
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "plateIn": 7.8,
+   "label": "late 1950s · The Town and the Telephone",
+   "phrases": [
+    {
+     "in": 8.12,
+     "out": 8.56,
+     "words": [
+      {
+       "w": "Meantime,",
+       "t": 8.18
+      }
+     ]
+    },
+    {
+     "in": 8.56,
+     "out": 10.36,
+     "words": [
+      {
+       "w": "people",
+       "t": 8.62
+      },
+      {
+       "w": "can",
+       "t": 8.8
+      },
+      {
+       "w": "find",
+       "t": 9
+      },
+      {
+       "w": "you",
+       "t": 9.26
+      },
+      {
+       "w": "through",
+       "t": 9.44
+      },
+      {
+       "w": "information.",
+       "t": 9.62
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "plateIn": 10.28,
+   "label": "1950s · Speeding Speech",
+   "phrases": [
+    {
+     "in": 10.32,
+     "out": 12.6,
+     "words": [
+      {
+       "w": "…connects",
+       "t": 10.38
+      },
+      {
+       "w": "through",
+       "t": 10.84
+      },
+      {
+       "w": "to",
+       "t": 11.04
+      },
+      {
+       "w": "the",
+       "t": 11.22
+      },
+      {
+       "w": "number",
+       "t": 11.34
+      },
+      {
+       "w": "you",
+       "t": 11.52
+      },
+      {
+       "w": "called,",
+       "t": 11.78
+      }
+     ]
+    },
+    {
+     "in": 12.6,
+     "out": 13.7,
+     "words": [
+      {
+       "w": "rings",
+       "t": 12.66
+      },
+      {
+       "w": "it,",
+       "t": 13.04
+      }
+     ]
+    },
+    {
+     "in": 13.7,
+     "out": 15.38,
+     "words": [
+      {
+       "w": "and",
+       "t": 13.76
+      },
+      {
+       "w": "your",
+       "t": 14.02
+      },
+      {
+       "w": "party",
+       "t": 14.22
+      },
+      {
+       "w": "answers.",
+       "t": 14.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "plateIn": 15.3,
+   "label": "Telephone Courtesy · Wilding",
+   "phrases": [
+    {
+     "in": 15.34,
+     "out": 17.21,
+     "words": [
+      {
+       "w": "I",
+       "t": 15.4
+      },
+      {
+       "w": "have",
+       "t": 15.6
+      },
+      {
+       "w": "to",
+       "t": 15.84
+      },
+      {
+       "w": "know",
+       "t": 16.04
+      },
+      {
+       "w": "who's",
+       "t": 16.34
+      },
+      {
+       "w": "calling.",
+       "t": 16.58
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "plateIn": 17.43,
+   "label": "1972 · Computer Networks: The Heralds of Resource Sharing",
+   "phrases": [
+    {
+     "in": 17.59,
+     "out": 18.05,
+     "words": [
+      {
+       "w": "…hit",
+       "t": 17.65
+      },
+      {
+       "w": "a",
+       "t": 17.81
+      },
+      {
+       "w": "key",
+       "t": 17.93
+      }
+     ]
+    },
+    {
+     "in": 18.05,
+     "out": 20.71,
+     "words": [
+      {
+       "w": "and",
+       "t": 18.11
+      },
+      {
+       "w": "see",
+       "t": 18.25
+      },
+      {
+       "w": "a",
+       "t": 18.43
+      },
+      {
+       "w": "response",
+       "t": 18.55
+      },
+      {
+       "w": "virtually",
+       "t": 19.03
+      },
+      {
+       "w": "instantly,",
+       "t": 19.99
+      }
+     ]
+    },
+    {
+     "in": 20.71,
+     "out": 22.11,
+     "words": [
+      {
+       "w": "almost",
+       "t": 20.77
+      },
+      {
+       "w": "as",
+       "t": 20.95
+      },
+      {
+       "w": "if",
+       "t": 21.15
+      },
+      {
+       "w": "that",
+       "t": 21.33
+      },
+      {
+       "w": "computer,",
+       "t": 21.51
+      }
+     ]
+    },
+    {
+     "in": 22.11,
+     "out": 23.45,
+     "words": [
+      {
+       "w": "wherever",
+       "t": 22.17
+      },
+      {
+       "w": "it",
+       "t": 22.41
+      },
+      {
+       "w": "were,",
+       "t": 22.67
+      }
+     ]
+    },
+    {
+     "in": 23.45,
+     "out": 25.23,
+     "words": [
+      {
+       "w": "looked",
+       "t": 23.51
+      },
+      {
+       "w": "like",
+       "t": 23.69
+      },
+      {
+       "w": "it",
+       "t": 23.97
+      },
+      {
+       "w": "was",
+       "t": 24.11
+      },
+      {
+       "w": "in",
+       "t": 24.23
+      },
+      {
+       "w": "the",
+       "t": 24.35
+      },
+      {
+       "w": "same",
+       "t": 24.49
+      },
+      {
+       "w": "room.",
+       "t": 24.65
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "plateIn": 25.15,
+   "label": "1972 · Computer Networks: The Heralds of Resource Sharing",
+   "phrases": [
+    {
+     "in": 25.19,
+     "out": 28.01,
+     "words": [
+      {
+       "w": "…break",
+       "t": 25.25
+      },
+      {
+       "w": "it",
+       "t": 25.39
+      },
+      {
+       "w": "down",
+       "t": 25.55
+      },
+      {
+       "w": "into",
+       "t": 25.81
+      },
+      {
+       "w": "thousand-bit",
+       "t": 26.05
+      },
+      {
+       "w": "packets.",
+       "t": 26.69
+      }
+     ]
+    },
+    {
+     "in": 28.01,
+     "out": 30.53,
+     "words": [
+      {
+       "w": "The",
+       "t": 28.07
+      },
+      {
+       "w": "packets",
+       "t": 28.27
+      },
+      {
+       "w": "would",
+       "t": 28.61
+      },
+      {
+       "w": "then",
+       "t": 28.81
+      },
+      {
+       "w": "be",
+       "t": 28.97
+      },
+      {
+       "w": "transmitted",
+       "t": 29.15
+      },
+      {
+       "w": "from",
+       "t": 29.65
+      },
+      {
+       "w": "IMP",
+       "t": 30.03
+      },
+      {
+       "w": "to",
+       "t": 30.13
+      },
+      {
+       "w": "IMP",
+       "t": 30.35
+      }
+     ]
+    },
+    {
+     "in": 30.53,
+     "out": 33.5,
+     "words": [
+      {
+       "w": "along",
+       "t": 30.59
+      },
+      {
+       "w": "a",
+       "t": 31.23
+      },
+      {
+       "w": "route",
+       "t": 31.41
+      },
+      {
+       "w": "selected",
+       "t": 31.57
+      },
+      {
+       "w": "by",
+       "t": 32.03
+      },
+      {
+       "w": "the",
+       "t": 32.27
+      },
+      {
+       "w": "IMPs",
+       "t": 32.43
+      },
+      {
+       "w": "themselves.",
+       "t": 32.65
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "plateIn": 33.42,
+   "label": "1972 · Computer Networks: The Heralds of Resource Sharing",
+   "phrases": [
+    {
+     "in": 33.46,
+     "out": 35.06,
+     "words": [
+      {
+       "w": "At",
+       "t": 33.52
+      },
+      {
+       "w": "the",
+       "t": 33.66
+      },
+      {
+       "w": "destination",
+       "t": 33.82
+      },
+      {
+       "w": "IMP,",
+       "t": 34.24
+      }
+     ]
+    },
+    {
+     "in": 35.06,
+     "out": 37.52,
+     "words": [
+      {
+       "w": "the",
+       "t": 35.12
+      },
+      {
+       "w": "packets",
+       "t": 35.3
+      },
+      {
+       "w": "would",
+       "t": 35.58
+      },
+      {
+       "w": "be",
+       "t": 35.8
+      },
+      {
+       "w": "reassembled",
+       "t": 35.94
+      },
+      {
+       "w": "in",
+       "t": 36.46
+      },
+      {
+       "w": "the",
+       "t": 36.84
+      },
+      {
+       "w": "proper",
+       "t": 36.94
+      },
+      {
+       "w": "order",
+       "t": 37.2
+      }
+     ]
+    },
+    {
+     "in": 37.52,
+     "out": 39.34,
+     "words": [
+      {
+       "w": "and",
+       "t": 37.58
+      },
+      {
+       "w": "delivered",
+       "t": 38
+      },
+      {
+       "w": "to",
+       "t": 38.24
+      },
+      {
+       "w": "the",
+       "t": 38.48
+      },
+      {
+       "w": "computer.",
+       "t": 38.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "plateIn": 39.26,
+   "label": "2025 · Internet Archive Hero Award",
+   "phrases": [
+    {
+     "in": 39.3,
+     "out": 42.12,
+     "words": [
+      {
+       "w": "Tim",
+       "t": 39.36
+      },
+      {
+       "w": "Berners-Lee",
+       "t": 39.52
+      },
+      {
+       "w": "built",
+       "t": 40.14
+      },
+      {
+       "w": "the",
+       "t": 40.42
+      },
+      {
+       "w": "first",
+       "t": 40.66
+      },
+      {
+       "w": "website,",
+       "t": 40.92
+      }
+     ]
+    },
+    {
+     "in": 42.12,
+     "out": 43.52,
+     "words": [
+      {
+       "w": "the",
+       "t": 42.18
+      },
+      {
+       "w": "first",
+       "t": 42.24
+      },
+      {
+       "w": "browser,",
+       "t": 42.46
+      }
+     ]
+    },
+    {
+     "in": 43.52,
+     "out": 46.22,
+     "words": [
+      {
+       "w": "and",
+       "t": 43.58
+      },
+      {
+       "w": "the",
+       "t": 43.8
+      },
+      {
+       "w": "foundation",
+       "t": 44.24
+      },
+      {
+       "w": "for",
+       "t": 44.74
+      },
+      {
+       "w": "the",
+       "t": 45.18
+      },
+      {
+       "w": "open",
+       "t": 45.34
+      },
+      {
+       "w": "web.",
+       "t": 45.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "plateIn": 46.44,
+   "label": "1972 · Computer Networks: The Heralds of Resource Sharing",
+   "phrases": [
+    {
+     "in": 46.48,
+     "out": 48.6,
+     "words": [
+      {
+       "w": "The",
+       "t": 46.54
+      },
+      {
+       "w": "whole",
+       "t": 46.6
+      },
+      {
+       "w": "transmission",
+       "t": 46.8
+      },
+      {
+       "w": "cycle",
+       "t": 47.28
+      },
+      {
+       "w": "typically",
+       "t": 47.82
+      },
+      {
+       "w": "takes",
+       "t": 48.3
+      }
+     ]
+    },
+    {
+     "in": 48.6,
+     "out": 50.67,
+     "words": [
+      {
+       "w": "no",
+       "t": 48.66
+      },
+      {
+       "w": "more",
+       "t": 48.88
+      },
+      {
+       "w": "than",
+       "t": 49.1
+      },
+      {
+       "w": "a",
+       "t": 49.3
+      },
+      {
+       "w": "few",
+       "t": 49.4
+      },
+      {
+       "w": "tenths",
+       "t": 49.56
+      },
+      {
+       "w": "of",
+       "t": 49.94
+      },
+      {
+       "w": "a",
+       "t": 49.96
+      },
+      {
+       "w": "second.",
+       "t": 50.08
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "log": [
+  {
+   "key": "dns",
+   "label": "looking up the address",
+   "t": 8.15,
+   "valueAt": 9.62
+  },
+  {
+   "key": "tcp",
+   "label": "opening a connection",
+   "t": 10.41,
+   "valueAt": 14.6
+  },
+  {
+   "key": "tls",
+   "label": "securing it",
+   "t": 15.4,
+   "valueAt": 16.58
+  },
+  {
+   "key": null,
+   "label": "asking for the page",
+   "t": 24.44,
+   "valueAt": null
+  },
+  {
+   "key": "wait",
+   "label": "first byte · {pop}",
+   "t": 31.11,
+   "valueAt": 32.65
+  },
+  {
+   "key": "dl",
+   "label": "{kb} KB arrived",
+   "t": 35.74,
+   "valueAt": 38.6
+  },
+  {
+   "key": "paint",
+   "label": "painting",
+   "t": 42.26,
+   "valueAt": 45.6
+  },
+  {
+   "key": "total",
+   "label": "total",
+   "t": 49.05,
+   "valueAt": 50.08,
+   "countUp": 0.45
+  }
+ ],
+ "card": {
+  "t": 51.02,
+  "typeAt": 51.17,
+  "cps": 22,
+  "text": "this one took {total} milliseconds.",
+  "stageOutAt": 50.52
+ },
+ "landing": {
+  "t": 53.625,
+  "flight": {
+   "dur": 1.15,
+   "ease": [
+    0.45,
+    0,
+    0.2,
+    1
+   ],
+   "arcLift": 170,
+   "fontSwapAt": [
+    0.42,
+    0.64
+   ]
+  },
+  "iris": {
+   "start": 0.3,
+   "dur": 1.3,
+   "softEdgePx": 90
+  },
+  "noteWrite": {
+   "start": 1.25,
+   "dur": 0.9
+  }
+ }
+}

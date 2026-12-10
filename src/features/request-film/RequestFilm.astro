@@ -1,0 +1,38 @@
+---
+import './film.css';
+import tl from './timeline.json';
+import { mediaUrl } from '@/shared/media';
+
+const phrases = tl.beats.flatMap((b) => b.phrases);
+---
+
+<main id="film" data-island="film" data-on="load">
+  <h1 class="vh">What happened when you loaded this page</h1>
+  <div id="open"><p class="l1"></p><p class="l2"></p></div>
+  <div id="stage">
+    <div id="then" class="mono"><span>then</span><span id="lab"></span></div>
+    <div id="now" class="mono">now</div>
+    <div id="plate">
+      <video playsinline preload="auto" poster={mediaUrl('req/film-poster.jpg')} aria-label="Archive film with narration; see the transcript">
+        <source src={mediaUrl('req/film-plates.webm')} type="video/webm" />
+        <source src={mediaUrl('req/film-plates.mp4')} type="video/mp4" />
+      </video>
+    </div>
+    <div id="cap">{phrases.map((p) => <p hidden>{p.words.map((w) => <span>{w.w} </span>)}</p>)}</div>
+    <div id="rule"></div>
+    <div id="addr" class="mono"><span id="url"></span><span class="k" aria-hidden="true">⏎<i>⏎</i></span></div>
+    <div id="log" class="mono"></div>
+  </div>
+  <div id="card"><p></p><a class="mono" href="/" hidden>back home</a></div>
+  <div id="ctl" class="mono">
+    <details id="tx">
+      <summary>transcript</summary>
+      <ol>{tl.beats.map((b) => <li>{b.phrases.map((p) => p.words.map((w) => w.w).join(' ')).join(' ')}</li>)}</ol>
+    </details>
+    <button id="snd" type="button" hidden>sound on</button>
+    <button id="pp" type="button">pause</button>
+    <button id="skip" type="button">skip</button>
+  </div>
+  <button id="play" class="mono" type="button" hidden>play film</button>
+</main>
+<div id="fly" aria-hidden="true" hidden><span class="fs"></span><span class="fh"></span></div>
