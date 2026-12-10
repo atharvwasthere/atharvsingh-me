@@ -47,6 +47,15 @@ if (existsSync(footers)) {
   console.log(`footers: ${readdirSync(footers).length} files`);
 } else console.log('handoff/footers not found: the /work, /working-with-me and /projects footer pictures stay missing.');
 
+// The /req/ film's plates (picture + mixed sound) and poster, saved in handoff/req-film/. Its _old/ folder is skipped.
+const reqFilm = join(root, 'handoff/req-film');
+if (existsSync(reqFilm)) {
+  mkdirSync(join(root, '.media/req'), { recursive: true });
+  const files = readdirSync(reqFilm, { withFileTypes: true }).filter((f) => f.isFile());
+  for (const { name } of files) cpSync(join(reqFilm, name), join(root, '.media/req', name));
+  console.log(`req: ${files.length} files`);
+} else console.log('handoff/req-film not found: the /req/ film stays missing.');
+
 // Photos only when asked (`npm run media:local -- --photos`): handoff copies for local preview behind PUBLIC_PHOTOS=local.
 if (process.argv.includes('--photos')) {
   const handoff = join(root, 'handoff/portfolio-handoff');
