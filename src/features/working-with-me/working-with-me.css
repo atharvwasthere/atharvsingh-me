@@ -82,7 +82,8 @@
 .wm-road{position:absolute;left:0;right:0;bottom:13vh;height:1px;background:var(--ink);opacity:.5}
 .wm-rider{position:absolute;left:0;bottom:calc(13vh - 2px);width:clamp(200px,30vw,380px)}
 .wm-rider img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 14%)}
-@supports (animation-timeline: view()){.wm-rider{animation:wm-go linear both;animation-timeline:--ride;animation-range:contain 0% contain 100%}}
+/* longhands only: the minifier folds a timeline into the animation shorthand, which browsers reject */
+@supports (animation-timeline: view()){.wm-rider{animation-name:wm-go;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--ride;animation-range:contain 0% contain 100%}}
 @keyframes wm-go{from{transform:translateX(-45vw)}to{transform:translateX(105vw)}}
 @supports not (animation-timeline: view()){.wm-ride{height:auto}.wm-ride-pin{position:relative;height:70vh}.wm-rider{left:30%}}
 @media (prefers-reduced-motion:reduce){.wm-ride{height:auto}.wm-ride-pin{position:relative;height:70vh}.wm-rider{animation:none;left:35%}}
