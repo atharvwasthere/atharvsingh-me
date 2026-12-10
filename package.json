@@ -12,7 +12,8 @@
     "lh": "node tools/guards/js-budget.mjs && node tools/lighthouse.mjs",
     "budget": "node tools/guards/js-budget.mjs",
     "media:local": "node tools/media/link-local.mjs",
-    "media:photos": "node tools/media/link-local.mjs --photos"
+    "media:photos": "node tools/media/link-local.mjs --photos",
+    "deploy": "PUBLIC_MEDIA_BASE=https://cdn.atharvsingh.me astro build && npx -y wrangler@4 deploy"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.5",

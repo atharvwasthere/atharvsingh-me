@@ -1,0 +1,6 @@
+{
+  "name": "atharvsingh-me",
+  "compatibility_date": "2026-12-11",
+  // static assets only: no Worker script, so no request runs code
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+}

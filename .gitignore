@@ -10,3 +10,4 @@ playwright-report/
 *.log
 dist-home/
 dist-local/
+.wrangler/
