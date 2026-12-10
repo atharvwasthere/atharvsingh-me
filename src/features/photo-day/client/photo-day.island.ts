@@ -117,10 +117,26 @@ export const mount = (root: HTMLElement) => {
     const a = clamp(t / intro, 0, 1), pop = clamp(a / 0.38, 0, 1), burst = ease(clamp((a - 0.38) / 0.62, 0, 1));
     const s = Math.max(0, t - intro), field = t >= intro;
 
-    // the phrases part to make room for the stack, then fade
-    const spread = (40 + Math.min(Math.ceil(pop * K), K) * 14) * (1 + burst * 0.6);
-    phL.style.transform = `translate(${-spread}px,-50%)`;
-    phR.style.transform = `translate(${spread}px,-50%)`;
+    // the opening stack: thumbnails of one height cascading down-right, centred on the cards already in,
+    // and the phrase parts by exactly the stack's size (side by side on wide screens, above and below on phones)
+    const phone = W < 700, th = Math.min(170, Math.max(96, H * (phone ? 0.12 : 0.15))), dx = phone ? 10 : 14, dy = phone ? 8 : 10;
+    const n = Math.min(pop * K, K, C.length), mid = (Math.max(1, Math.ceil(n)) - 1) / 2;
+    let ex = 0, ey = 0;
+    for (let i = 0; i < n; i++) {
+      ex = Math.max(ex, Math.abs((i - mid) * dx) + (C[i]!.w * th) / C[i]!.h / 2);
+      ey = Math.max(ey, Math.abs((i - mid) * dy) + th / 2);
+    }
+    const gutter = Math.max(16, th * 0.18), grow = 1 + burst * 0.6;
+    if (phone) {
+      const v = (ey + gutter) * grow;
+      phL.style.cssText = phR.style.cssText = 'left:50%;right:auto';
+      phL.style.transform = `translate(-50%,calc(-100% - ${v}px))`;
+      phR.style.transform = `translate(-50%,${v}px)`;
+    } else {
+      const spread = (ex + gutter) * grow;
+      phL.style.transform = `translate(${-spread}px,-50%)`;
+      phR.style.transform = `translate(${spread}px,-50%)`;
+    }
     phL.style.opacity = phR.style.opacity = String(1 - burst);
     hint.style.opacity = String(clamp(1 - pop * 2, 0, 1));
 
@@ -137,13 +153,13 @@ export const mount = (root: HTMLElement) => {
       const fx = c.x, fy = centre(c, s) - c.h / 2;
       let x = fx, y = fy, rot = c.rot * 0.15, op = 1, sc = 1;
       if (!field || burst < 1) {
-        const stack = i < K, sx = cx - c.w / 2 + (i - K / 2) * 9, sy = cy - c.h / 2 + (i - K / 2) * 7, fy0 = centre(c, 0) - c.h / 2;
-        const appear = stack ? clamp(pop * K - i, 0, 1) : burst;
+        const stack = i < K, sx = cx - c.w / 2 + (i - mid) * dx, sy = cy - c.h / 2 + (i - mid) * dy, fy0 = centre(c, 0) - c.h / 2;
+        const appear = stack ? clamp(pop * K - i, 0, 1) : burst, small = th / c.h;
         x = sx + (fx - sx) * burst;
         y = sy + (fy0 - sy) * burst;
-        rot = (i - K / 2) * 4 * (1 - burst) + c.rot * 0.15 * burst;
+        rot = c.rot * 0.15 * burst;
         op = stack ? appear : burst;
-        sc = stack ? 0.6 + 0.4 * appear : 1;
+        sc = stack ? small * (0.9 + 0.1 * appear) * (1 - burst) + burst : 1;
       }
       const show = y < H + 40 && y + c.h > -80 && op > 0.01;
       // cards a screen away still move, so lazy images start loading before they arrive
