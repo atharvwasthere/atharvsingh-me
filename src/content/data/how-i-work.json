@@ -99,7 +99,7 @@
       },
       {
         "kind": "image", "id": "wright", "span": "w2", "rights": "check", "note": "it flew first, then they agreed", "caption": "the wright glider",
-        "image": { "key": "site/wall/wright", "widths": [480, 756], "width": 756, "height": 332, "alt": "A biplane glider held up on a sand dune" }
+        "image": { "key": "site/wall/wright", "widths": [480, 800, 1200, 1600, 2396], "width": 2396, "height": 1052, "alt": "A biplane glider held up on a sand dune" }
       },
       {
         "kind": "belief", "n": "02", "title": "I build the dumb version first.", "fig": "format",
@@ -121,7 +121,7 @@
       },
       {
         "kind": "image", "id": "andromeda", "rights": "check", "quote": { "text": "Do not go gentle into that good night.", "cite": "Dylan Thomas" },
-        "image": { "key": "site/wall/andromeda", "widths": [500], "width": 500, "height": 606, "alt": "The Andromeda galaxy" }
+        "image": { "key": "site/wall/andromeda", "widths": [480, 800, 1000], "width": 1000, "height": 1212, "alt": "The Andromeda galaxy" }
       },
       {
         "kind": "belief", "n": "04", "title": "I'll disagree once, clearly. Then I build the other design well.", "fig": "branches",
@@ -137,7 +137,7 @@
       },
       {
         "kind": "image", "id": "bombe", "rights": "check", "note": "patience, as a machine", "caption": "the bombe",
-        "image": { "key": "site/wall/bombe", "widths": [460], "width": 460, "height": 510, "alt": "The front of a Bombe codebreaking machine, rows of drums" }
+        "image": { "key": "site/wall/bombe", "widths": [480, 757], "width": 757, "height": 840, "alt": "The front of a Bombe codebreaking machine, rows of drums" }
       },
       {
         "kind": "belief", "n": "06", "title": "\"I'll make it work, I'm insane.\"", "fig": "vault", "dark": true,
@@ -151,13 +151,13 @@
       },
       {
         "kind": "image", "id": "starship", "rights": "check", "word": "accelerate",
-        "image": { "key": "site/wall/starship", "widths": [452], "width": 452, "height": 544, "alt": "A rocket lifting off its tower" }
+        "image": { "key": "site/wall/starship", "widths": [480, 800, 1200], "width": 1200, "height": 1444, "alt": "A Super Heavy booster coming down beside its launch tower, about to be caught by the tower's arms" }
       },
       {
         "kind": "people", "span": "w2", "title": "who I'm trying to live up to",
         "names": ["Richard Feynman", "Alan Turing", "Aaron Swartz", "the Wright brothers", "Steve Jobs", "Elon Musk", "the people who carried a rocket on a bicycle at Thumba"]
       }
     ],
-    "credits": "opening photo: NASA, Artemis II (art002e008486), public domain, crew member edited out · Sojourner: NASA/JPL, Mars Pathfinder, 1997, public domain (PIA01120)"
+    "credits": "opening photo: NASA, Artemis II (art002e008486), public domain, crew member edited out · Sojourner: NASA/JPL, Mars Pathfinder, 1997, public domain (PIA01120) · Wright glider, 1902: NASA (GPN-2002-000125), public domain · the bombe: wartime photograph, public domain · Andromeda: David Dayag, CC BY-SA 4.0 · Super Heavy booster return, Starship flight 5, 13 Oct 2024: Steve Jurvetson, CC BY 2.0"
   }
 }
