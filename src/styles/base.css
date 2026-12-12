@@ -69,6 +69,7 @@ summary{cursor:pointer}
 /* placeholders get their own row under the big links, as on the boards */
 .ft-links::before{content:"";order:1;flex-basis:100%}
 .ft-links li:nth-child(n+3){order:2;margin-right:-20px}
+.ft-links li:nth-child(n+3) a{font:500 1.0625rem/1.3 var(--sans);letter-spacing:0;align-items:center;min-height:44px;margin-right:8px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .ft-nav{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px;font:500 .875rem/1.3 var(--sans)}
 .ft-nav a{display:inline-flex;align-items:center;min-height:44px}
 .ft-h{margin:0;font:400 clamp(2rem,1.2rem + 1.8vw,2.9rem)/1.04 var(--serif);letter-spacing:-.025em;text-wrap:balance}

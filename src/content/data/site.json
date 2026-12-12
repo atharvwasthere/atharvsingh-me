@@ -13,9 +13,9 @@
     "site": "https://atharvsingh.me",
     "blog": "https://blogs.atharvsingh.me",
     "github": "https://github.com/atharvwasthere",
-    "email": { "tbc": "Email: address tbc" },
-    "linkedin": { "tbc": "LinkedIn: link tbc" },
-    "resume": { "tbc": "Resume: PDF tbc" }
+    "email": "singhatharv1919@gmail.com",
+    "linkedin": "https://linkedin.com/in/atharvwasthere",
+    "resume": "/atharv-singh-resume.pdf"
   },
   "blog": { "name": "Not a Blogger", "tagline": "I break systems so you don't have to." },
   "knowsAbout": ["Go", "Python", "AWS", "GCP", "Backend systems"],
