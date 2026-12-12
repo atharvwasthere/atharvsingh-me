@@ -30,8 +30,8 @@
           "key": "bulk-download",
           "featured": true,
           "title": "Bulk download service (owner)",
-          "metric": "283 MB peak for a 2.86 GB zip · 346 s → 152 s",
-          "detail": "Inherited a weak first pass. Streamed S3 objects through archiver into an S3 multipart upload so nothing touches disk (peak memory 283 MB for a 2.86 GB request). Hit the 900 s Lambda limit, so fanned out over SQS: a 50-file / 7.4 GB job went from ~346 s serial to 152 s across 3 workers. Replaced a check-then-act completion trigger with two atomic DynamoDB counters plus a conditional per-chunk write in one TransactWriteItems, so SQS redelivery can't double-count.",
+          "metric": "283 MB peak for a 2.86 GB zip · ~463 s → 152 s",
+          "detail": "Inherited a weak first pass. Streamed S3 objects through archiver into an S3 multipart upload so nothing touches disk (peak memory 283 MB for a 2.86 GB request). Hit the 900 s Lambda limit, so fanned out over SQS: a 50-file / 13.8 GB download went from ~463 s to 152 s. Replaced a check-then-act completion trigger with two atomic DynamoDB counters plus a conditional per-chunk write in one TransactWriteItems, so SQS redelivery can't double-count.",
           "post": "https://blogs.atharvsingh.me/blog/how-i-designed-a-bulk-download-system-that-could-actually-scale"
         },
         {
@@ -116,13 +116,13 @@
     "kicker": "For recruiters · the 60-second version",
     "numbers": [
       { "value": "5 h → 14–24 min", "label": "Vertex AI batch pipeline, SurgeGrowth" },
-      { "value": "~346 s → 152 s", "label": "Bulk download fan-out, Powerplay" },
+      { "value": "~463 s → 152 s", "label": "Bulk download fan-out, Powerplay" },
       { "value": "~7 → 2 days", "label": "Requirement-ticket turnaround, Powerplay" }
     ],
     "resultsNote": "Real numbers only. Ranges stay ranges.",
     "results": [
       { "what": "Vertex AI batch pipeline", "where": "SurgeGrowth", "before": "5 h", "after": "14–24 min", "context": "~50% cost; one batch job instead of 13K" },
-      { "what": "Bulk download, fan-out", "where": "Powerplay", "before": "~346 s", "after": "152 s", "context": "50 files / 7.4 GB across 3 workers" },
+      { "what": "Bulk download, fan-out", "where": "Powerplay", "before": "~463 s", "after": "152 s", "context": "50 files / 13.8 GB" },
       { "what": "Bulk download, memory", "where": "Powerplay", "after": "283 MB peak", "context": "for a 2.86 GB zip, nothing on disk" },
       { "what": "Leader election race window", "where": "SurgeGrowth", "before": "500–700 ms", "after": "~5 ms", "context": "DB-first, unique partial index + ON CONFLICT" },
       { "what": "Ad Library caching", "where": "SurgeGrowth", "after": "40% cache hits", "context": "~75% cost" },

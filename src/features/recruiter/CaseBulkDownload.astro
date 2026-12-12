@@ -1,6 +1,6 @@
 <article class="cs cs-bd" id="case-bulk-download" aria-labelledby="cs-bd-h">
  <header class="cs-h"><p class="cs-at">Powerplay · Bulk download service, owner</p><h3 id="cs-bd-h">From a disk to a stream to a fan-out</h3>
-  <p class="cs-num"><s>~346 s</s> <span aria-hidden="true">→</span> <b>152 s</b> <span class="cs-x">50 files, 7.4 GB, 3 workers</span></p></header>
+  <p class="cs-num"><s>~463 s</s> <span aria-hidden="true">→</span> <b>152 s</b> <span class="cs-x">50 files, 13.8 GB</span></p></header>
  <p class="cs-ctx">He inherited a weak first pass. It changed in three stages; each stage below keeps its numbers where they happened.</p>
  <form class="cs-ctl" autocomplete="off"><fieldset class="seg"><legend class="sr">Stage</legend><label><input type="radio" name="bdv" value="1"><span>1 · One Lambda, /tmp</span></label><label><input type="radio" name="bdv" value="2"><span>2 · Streamed</span></label><label><input type="radio" name="bdv" value="3" checked><span>3 · Fanned out</span></label></fieldset></form>
  <div class="bd" data-v="3">
@@ -10,7 +10,7 @@
    <div class="bd-mem" role="img" aria-label="Peak memory 283 MB for a 2.86 GB request"><span class="bd-mb" style="--w:9.9%"></span><span class="bd-ml"><b>283 MB</b> peak memory</span><span class="bd-mr">for a <b>2.86 GB</b> request, nothing on disk</span></div>
    <p class="bd-say">Objects stream through archiver straight into a multipart upload. Then big jobs hit the 900 s Lambda timeout.</p></div>
   <div class="bd-st" data-st="3"><div class="bd-flow"><span class="bd-n">request</span><svg class="cs-arr" viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24m-5-4 5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="bd-n">SQS<small>one message per chunk</small></span><svg class="cs-arr" viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24m-5-4 5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="bd-ws"><span class="bd-n bd-fn">worker</span><span class="bd-n bd-fn">worker</span><span class="bd-n bd-fn">worker</span></span><svg class="cs-arr" viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24m-5-4 5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="bd-n">DynamoDB<small>job row + chunk rows</small></span></div>
-   <div class="bd-time" role="img" aria-label="A 50-file, 7.4 GB job: about 346 seconds serial, 152 seconds across 3 workers"><p><span>serial</span><i style="--w:100%"></i><b>~346 s</b></p><p><span>3 workers</span><i class="a" style="--w:43.9%"></i><b>152 s</b></p></div>
+   <div class="bd-time" role="img" aria-label="A 50-file, 13.8 GB download: about 463 seconds before, 152 seconds fanned out over SQS"><p><span>before</span><i style="--w:100%"></i><b>~463 s</b></p><p><span>fan-out</span><i class="a" style="--w:32.8%"></i><b>152 s</b></p></div>
    <div class="ctr" id="ctr">
     <p class="ctr-k">Who finishes the job? Try it with 3 chunks.</p>
     <div class="ctr-row"><div class="ctr-box"><span>terminal</span><b id="ctr-t">0</b><small>/ 3</small></div><div class="ctr-box"><span>succeeded</span><b id="ctr-s">0</b></div>
