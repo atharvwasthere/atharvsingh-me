@@ -146,6 +146,7 @@ export const quotesSchema = z.object({
 const dayString = z.string().regex(/^[a-z]{24}$/);
 export const scheduleSchema = z.object({
   confirmed: z.boolean(),
+  source: z.string().optional(),
   categories: z.array(z.object({ code: z.string().length(1), key: z.string(), name: z.string(), doing: z.string() })),
   days: z.record(z.string(), dayString),
   dayTypes: z.record(z.enum(['weekday', 'saturday', 'sunday']), z.object({ day: z.string(), label: z.string() })),
