@@ -1,0 +1,42 @@
+---
+import './cafes.css';
+import Photo from '@/features/photos/Photo.astro';
+
+const centre = '0d08ef4a';
+// filled clockwise from the top-left corner of the 5x5 grid
+const ring = [
+  'ec531891', '38263a59', 'd734f56b', 'c0181b1e', '3cb59b6f', '4c56bf27', 'cbe1716a', '2bfb1c0e',
+  '489217b6', '9829dab5', 'e6f9b269', '33b1a48d', 'fad65418', '4815b6b0', '8f8a231e', 'd656e30d',
+];
+const cells: [number, number][] = [
+  ...[0, 1, 2, 3, 4].map((c): [number, number] => [0, c]),
+  ...[1, 2, 3].map((r): [number, number] => [r, 4]),
+  ...[4, 3, 2, 1, 0].map((c): [number, number] => [4, c]),
+  ...[3, 2, 1].map((r): [number, number] => [r, 0]),
+];
+// each tile flies in along the line from the grid's centre through its own cell
+const tile = (i: number) => {
+  const [r, c] = cells[i] ?? [0, 0];
+  const len = Math.hypot(c - 2, r - 2);
+  const v = (d: number) => `${((d / len) * 75).toFixed(2)}vmax`;
+  return `--r:${r + 1};--c:${c + 1};--i:${i};--dx:${v(c - 2)};--dy:${v(r - 2)};--rot:${i % 2 ? 7 : -7}deg`;
+};
+---
+
+<section class="ch cf" id="cafes" aria-labelledby="cafes-h">
+  <h2 id="cafes-h" class="cf-t wrap">Cafe-hopping</h2>
+  <div class="cf-run">
+    <div class="cf-stage">
+      <ul class="cf-grid">
+        <li class="cf-c"><Photo id={centre} where="home/cafes/centre" sizes="100vw" /></li>
+        {
+          ring.map((id, i) => (
+            <li class="cf-r" style={tile(i)}>
+              <Photo id={id} where="home/cafes/ring" sizes="(orientation:portrait) 19vw, 18vw" />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

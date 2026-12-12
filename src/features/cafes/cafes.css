@@ -1,0 +1,24 @@
+.cf{--pad:clamp(16px,4vmin,48px);--cg:clamp(6px,.8vw,12px);--cw:min(calc((100vw - 2 * var(--pad) - 4 * var(--cg)) / 5),calc((100svh - 2 * var(--pad) - 4 * var(--cg)) / 5 * 4 / 3));--chh:calc(var(--cw) * 3 / 4);padding-top:clamp(56px,7vw,112px)}
+.cf-t{font:400 clamp(2.4rem,5vw,4.4rem)/.95 var(--serif);letter-spacing:-.03em}
+.cf-stage{display:grid;place-content:center;padding:var(--pad) 0}
+.cf-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,var(--cw));grid-template-rows:repeat(5,var(--chh));gap:var(--cg)}
+.cf-grid li{border-radius:3px;overflow:hidden;background:var(--paper-2);box-shadow:0 1px 2px rgb(29 27 24 / 8%),0 8px 24px -12px rgb(29 27 24 / 35%)}
+.cf-grid img{display:block;width:100%;height:100%;object-fit:cover}
+.cf-c{grid-area:2 / 2 / 5 / 5;z-index:1}
+.cf-r{grid-area:var(--r) / var(--c)}
+@media (max-aspect-ratio:1/1){
+ .cf{--cw:min(calc((100vw - 2 * var(--pad) - 4 * var(--cg)) / 5),calc((100svh - 2 * var(--pad) - 4 * var(--cg)) / 5 * 3 / 4));--chh:calc(var(--cw) * 4 / 3)}
+}
+/* where scroll-driven animations exist, the frame assembles as you scroll; elsewhere it is the finished grid */
+/* longhands only: the minifier folds a timeline into the animation shorthand, which browsers reject */
+@supports ((animation-timeline:view()) and (animation-range:0% 100%)){
+ @media (prefers-reduced-motion:no-preference){
+  .cf-run{height:520vh;view-timeline:--cf block}
+  .cf-stage{position:sticky;top:0;height:100svh;overflow:hidden;padding:0}
+  /* the centre starts covering the screen: the ratio of two lengths via tan(atan2()) */
+  .cf-c{--k:max(tan(atan2(100vw,calc(3 * var(--cw) + 2 * var(--cg)))),tan(atan2(100svh,calc(3 * var(--chh) + 2 * var(--cg)))));animation-name:cf-shrink;animation-fill-mode:both;animation-timing-function:cubic-bezier(.65,0,.35,1);animation-timeline:--cf;animation-range:contain 0% contain 12%}
+  .cf-r{animation-name:cf-in;animation-fill-mode:both;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-timeline:--cf;animation-range:contain calc(12% + var(--i) * 4.73%) contain calc(23% + var(--i) * 4.73%)}
+ }
+}
+@keyframes cf-shrink{from{transform:scale(var(--k));border-radius:0}}
+@keyframes cf-in{from{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.7)}40%{opacity:1}to{opacity:1;transform:none}}
