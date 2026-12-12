@@ -1,7 +1,7 @@
 // Copies the hero film, the movie posters and the motion lab drawings from the design handoff into .media/ (git-ignored).
 // .media/ stands in for the R2 media domain during local development. Photos are copied only with --photos.
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -55,6 +55,43 @@ if (existsSync(reqFilm)) {
   for (const { name } of files) cpSync(join(reqFilm, name), join(root, '.media/req', name));
   console.log(`req: ${files.length} files`);
 } else console.log('handoff/req-film not found: the /req/ film stays missing.');
+
+// The /working-with-me wall's pictures, saved in handoff/wall/a/, at the widths their srcsets name.
+// fafo.webp is registry photo d1577e56, so it goes through the photo pipeline instead.
+const wall = join(root, 'handoff/wall/a');
+if (existsSync(wall)) {
+  const out = join(root, '.media/site/wall');
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(out, { recursive: true });
+  const widthOf = (file) =>
+    Number(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width', '-of', 'csv=p=0', file], { encoding: 'utf8' }).trim());
+  // ffmpeg crops and scales; cwebp encodes, keeping the stamp's alpha. The hero (the page's LCP) and the stamp (an engraving
+  // WebP keeps near 250 KB) also get AVIF at q45, which side by side at 1:1 is hard to tell from the already soft sources.
+  const encode = (src, filter, to, avif) => {
+    const png = join(tmpdir(), 'wall-encode.png');
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', src, '-vf', filter, png]);
+    execFileSync('cwebp', ['-quiet', '-q', '80', '-metadata', 'none', png, '-o', `${to}.webp`]);
+    if (avif) execFileSync('avifenc', ['-q', '45', '-s', '6', '-y', '420', '-j', '2', '--ignore-exif', '--ignore-xmp', '--ignore-icc', png, `${to}.avif`], { stdio: 'ignore' });
+    rmSync(png);
+  };
+  const names = readdirSync(wall).filter((name) => name.endsWith('.webp') && name !== 'fafo.webp');
+  for (const name of names) {
+    const src = join(wall, name);
+    const base = name.replace(/\.webp$/, '');
+    const width = widthOf(src);
+    // smaller widths only where they save real bytes; at the source width, the handoff file when re-encoding would grow it
+    const avif = base === 'earth' || base === 'stamp';
+    // the stamp shows at most 330 px wide, so 600 covers it at 1.75x
+    const widths = base === 'stamp' ? [480, 600] : [480, 800, 1280];
+    for (const w of widths.filter((w) => w <= width * 0.85)) encode(src, `scale=${w}:-2:flags=lanczos`, join(out, `${base}-${w}`), avif);
+    const full = join(out, `${base}-${width}`);
+    encode(src, 'null', full, avif);
+    if (statSync(`${full}.webp`).size > statSync(src).size) cpSync(src, `${full}.webp`);
+  }
+  // phones see only the window's right side of the hero, so they get a 4:5 crop of it (earth-m) instead of the whole frame
+  for (const w of [480, 750, 900]) encode(join(wall, 'earth.webp'), `crop=900:1125:792:0,scale=${w}:-2:flags=lanczos`, join(out, `earth-m-${w}`), true);
+  console.log(`wall: ${names.length} pictures`);
+} else console.log('handoff/wall not found: the /working-with-me wall pictures stay missing.');
 
 // Photos only when asked (`npm run media:local -- --photos`): handoff copies for local preview behind PUBLIC_PHOTOS=local.
 if (process.argv.includes('--photos')) {

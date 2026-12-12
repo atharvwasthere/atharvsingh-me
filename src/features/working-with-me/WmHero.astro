@@ -1,0 +1,23 @@
+---
+import type { HowIWork } from '@/content/schema';
+import { wallSrc, wallSrcset } from './lib/wall';
+
+interface Props {
+  hero: HowIWork['wall']['hero'];
+}
+const { hero } = Astro.props;
+const { image, phone } = hero;
+---
+
+<section class="wh" aria-labelledby="wh-h">
+  <picture>
+    {phone.avif && <source media="(max-width:640px)" type="image/avif" srcset={wallSrcset(phone, 'avif')} sizes="100vw" width={phone.width} height={phone.height} />}
+    <source media="(max-width:640px)" srcset={wallSrcset(phone)} sizes="100vw" width={phone.width} height={phone.height} />
+    {image.avif && <source type="image/avif" srcset={wallSrcset(image, 'avif')} sizes="max(100vw, 178vh)" />}
+    <img class="wh-img" src={wallSrc(image)} srcset={wallSrcset(image)} sizes="max(100vw, 178vh)" width={image.width} height={image.height} alt={image.alt} fetchpriority="high" decoding="async" />
+  </picture>
+  <div class="wh-t">
+    <p class="wh-k">{hero.kicker}</p>
+    <h1 id="wh-h">{hero.title} <span>{hero.titleRest}</span></h1>
+  </div>
+</section>

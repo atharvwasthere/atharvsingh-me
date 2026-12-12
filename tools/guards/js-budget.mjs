@@ -12,12 +12,15 @@ const BUDGETS = { '/': 15, '/work/': 5, '/working-with-me/': 5, '/projects/': 11
 const assets = readdirSync(join(DIR, '_astro')).filter((f) => f.endsWith('.js'));
 const gz = (s) => gzipSync(s).length;
 const ON_CLICK = [];
+// Chunks an island fetches only once the visitor scrolls near what they draw: left out of first load, held to their own budget.
+const ON_SCROLL = { 'wall-figures': 17 };
+const later = (file) => Object.keys(ON_SCROLL).some((name) => file.startsWith(`${name}.`));
 
 // The entry's dynamic imports are the island loader (one per island type), so the entry follows static imports only.
 const STATIC = /(?:import|from)\s*["']\.\/([^"']+\.js)["']/g;
 const ANY = /(?:import|from)\s*\(?\s*["'`]\.\/([^"'`]+\.js)["'`]/g;
 const withImports = (file, seen, re = ANY) => {
-  if (seen.has(file) || ON_CLICK.some((c) => c.test(file))) return;
+  if (seen.has(file) || later(file) || ON_CLICK.some((c) => c.test(file))) return;
   seen.add(file);
   const code = readFileSync(join(DIR, '_astro', file), 'utf8');
   for (const [, dep] of code.matchAll(re)) withImports(dep, seen, re);
@@ -41,5 +44,13 @@ for (const [route, kb] of Object.entries(BUDGETS)) {
   const over = bytes > kb * 1024;
   failed ||= over;
   console.log(`${over ? 'OVER' : 'ok  '} ${route.padEnd(18)} ${(bytes / 1024).toFixed(2)} KB of ${kb} KB  (${files.size} files)`);
+}
+for (const [name, kb] of Object.entries(ON_SCROLL)) {
+  const file = assets.find((f) => f.startsWith(`${name}.`));
+  if (!file) continue;
+  const bytes = gz(readFileSync(join(DIR, '_astro', file)));
+  const over = bytes > kb * 1024;
+  failed ||= over;
+  console.log(`${over ? 'OVER' : 'ok  '} ${`${name} (on scroll)`.padEnd(18)} ${(bytes / 1024).toFixed(2)} KB of ${kb} KB`);
 }
 process.exit(failed ? 1 : 0);

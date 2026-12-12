@@ -1,0 +1,98 @@
+/* /working-with-me: the Earth hero and the "what I live by" wall (handoff/wall). */
+@font-face{font-family:'Damselfly';src:url(../../assets/fonts/Damselfly-Regular.woff2) format('woff2');font-display:optional}
+@font-face{font-family:'Geist Mono';src:url(../../assets/fonts/GeistMono-subset.woff2) format('woff2');font-display:optional}
+.wh,.wl,.wl-credits{--wl-night:#120E0B;--mono:'Geist Mono',ui-monospace,monospace;--pen-note:'Damselfly','Segoe Print','Bradley Hand',cursive;--wl-pen:#2337C6}
+
+/* the hero: Earth through the Orion window, the title in the black on its left */
+/* the room fills the screen under the sub-page bar: 73 px tall, 53 px at 640 px and below */
+.wh{position:relative;height:calc(100svh - 73px);min-height:560px;overflow:hidden;background:var(--wl-night);color:var(--n-ink)}
+.wh-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;transform-origin:72% 55%}
+.wh::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgb(18 14 11 / 0) 62%,var(--wl-night) 100%)}
+.wh-t{position:absolute;z-index:2;left:clamp(20px,6vw,96px);right:clamp(20px,6vw,96px);bottom:clamp(40px,10vh,120px)}
+.wh-k{margin:0 0 18px;font:400 12px/1.3 var(--mono);letter-spacing:.06em;color:var(--n-2)}
+.wh h1{font:400 clamp(2.4rem,1rem + 4vw,5.4rem)/.95 var(--serif);letter-spacing:-.03em;max-width:10ch;color:var(--n-ink)}
+.wh h1 span{color:var(--n-2)}
+@media (prefers-reduced-motion:no-preference){.wh-img{animation:wh-drift 40s cubic-bezier(.23,1,.32,1) infinite alternate}}
+@keyframes wh-drift{to{transform:scale(1.06) translateX(-1%)}}
+
+/* the wall: edge to edge, no gutters, a 1 px black outline per tile, like a pinned board */
+.wl{content-visibility:auto;contain-intrinsic-size:auto 3500px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);grid-auto-flow:dense;background:#000;border-top:1px solid #000}
+.wl-t{position:relative;overflow:hidden;min-height:300px;margin:0;outline:1px solid #000}
+.wl-t.w2{grid-column:span 2}.wl-t.w3{grid-column:span 3}.wl-t.h2{grid-row:span 2}
+.wl-n,.wl dt,.wl figcaption,.wl cite,.wl-ppl h2,.wl-credits{font-family:var(--mono);letter-spacing:.06em;text-transform:lowercase}
+.wl-n{font-size:11px;line-height:1.3;color:var(--ink-3)}
+/* a note renders, and so fetches its pen font, only once it nears the screen; positioned, so skipping it moves nothing */
+.wl-note{content-visibility:auto;contain-intrinsic-size:auto 300px 34px;position:absolute;z-index:3;font:400 30px/1 var(--pen-note);color:#C9D3FF;transform:rotate(-5deg);text-shadow:0 1px 10px rgb(0 0 0 / 50%)}
+
+/* pictures */
+.wl-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.15) contrast(1.02)}
+.wl-img figcaption{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;font-size:12px;line-height:1.35;color:#fff;text-shadow:0 1px 8px rgb(0 0 0 / 60%)}
+.wl-wright .wl-note{right:22px;top:18px;color:var(--wl-pen);text-shadow:none}
+.wl-sojourner img{object-position:42% 40%}
+.wl-sojourner .wl-note{left:20px;top:20px;color:var(--ink);text-shadow:none}
+.wl-thumba .wl-note{left:18px;top:20px;color:var(--wl-pen);text-shadow:0 0 12px rgb(255 255 255 / 80%)}
+.wl-bombe .wl-note{right:16px;top:18px}
+.wl-andromeda img{filter:brightness(.55)}
+.wl-andromeda blockquote{position:absolute;inset:auto 22px 22px;z-index:2;margin:0;font:400 clamp(1.4rem,1rem + 1vw,2rem)/1.15 var(--serif);letter-spacing:-.01em;color:#fff}
+.wl-andromeda cite{display:block;margin-top:10px;font-size:11px;line-height:1;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:rgb(255 255 255 / 75%)}
+.wl-starship{background:#0B0A0E}
+.wl-starship img{filter:brightness(.8) saturate(.9)}
+.wl-v{position:absolute;left:22px;top:22px;bottom:22px;z-index:2;display:flex;flex-direction:column;justify-content:space-between;font:400 22px/1 var(--serif);color:#fff}
+
+/* 00: the wallpaper */
+.wl-fafo{display:grid;grid-template-columns:1.1fr .9fr;background:#0B0908;color:var(--n-ink)}
+.wl-say{padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.wl-fafo .wl-n{color:var(--n-2)}
+.wl-fafo h2{font:400 clamp(2.4rem,1.2rem + 3.4vw,5rem)/.95 var(--serif);letter-spacing:-.03em}
+.wl-fafo p:last-child{color:var(--n-2);font-size:15px;line-height:1.55;max-width:36ch}
+.wl-ph{position:relative;min-height:420px;margin:0}
+.wl-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+
+/* the stamp */
+.wl-stamp{display:grid;place-items:center;padding:28px;background:#E9E4DA}
+.wl-stamp picture{display:contents}
+.wl-stamp img{width:min(100%,330px);height:auto;filter:drop-shadow(0 14px 18px rgb(0 0 0 / 22%))}
+.wl-stamp .wl-note{left:18px;bottom:22px;color:var(--wl-pen);text-shadow:none}
+
+/* belief cards, each with a Hairline figure on the card's own plate */
+.wl-b{display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;background:var(--paper);color:var(--ink);
+ --hairline-plate:#F4EFE6;--hairline-hi:#2A1B11;--hairline-edge:#5B4636;--hairline-mid:#9C8A78;--hairline-lo:#DCD0BC;--hairline-stroke:1}
+.wl-b.wl-dk{background:#1B1612;color:var(--n-ink);
+ --hairline-plate:#1B1612;--hairline-hi:#F4EFE6;--hairline-edge:#B3A89B;--hairline-mid:#6E6258;--hairline-lo:#2E2721}
+.wl .wl-dk :is(.wl-n,dt,dd){color:var(--n-2)}
+.wl-b h2,.wl-gita h2{font:400 clamp(1.45rem,1rem + .9vw,1.9rem)/1.08 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+.wl-fig{width:100%;max-width:320px;aspect-ratio:5/4;align-self:center;margin:2px 0}
+.wl-nofig{visibility:hidden}
+.wl dl{display:grid;gap:8px;margin:auto 0 0;font-size:14px;line-height:1.45}
+.wl dt{margin-bottom:3px;font-size:10.5px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.wl dd{margin:0;color:var(--ink-2)}
+
+/* 05: the Gita and gradient descent */
+.wl-gita{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;padding:26px;background:var(--bright);color:var(--ink);
+ --hairline-plate:#FBF8F1;--hairline-hi:#2A1B11;--hairline-edge:#5B4636;--hairline-mid:#9C8A78;--hairline-lo:#E3D9C8;--hairline-stroke:1}
+.wl-sk{font:400 22px/1.5 'Noto Serif Devanagari','Kohinoor Devanagari',var(--serif);color:#8A4B12}
+.wl-en{margin-top:8px;font:400 15px/1.5 var(--serif);color:var(--ink-2)}
+.wl-gita pre{margin:14px 0 0;font:400 13px/1.7 var(--mono);white-space:pre-wrap;color:var(--ink)}
+.wl-gita .wl-fig{max-width:300px;margin:10px auto 0}
+.wl-gita dl{margin-top:12px}
+
+/* who I'm trying to live up to */
+.wl-ppl{padding:26px;background:var(--paper);color:var(--ink)}
+.wl-ppl h2{margin-bottom:16px;font-size:12px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.wl-ppl ul{margin:0;padding:0;list-style:none;font:400 clamp(1.4rem,1rem + .8vw,1.8rem)/1.35 var(--serif);letter-spacing:-.01em}
+.wl-ppl li{padding:4px 0;border-bottom:1px solid var(--rule)}
+
+.wl-credits{margin:0;padding:40px clamp(20px,6vw,96px) 60px;background:var(--wl-night);color:var(--n-2);font-size:13px;line-height:1.5;text-transform:none}
+
+@media (max-width:1100px){.wl{grid-template-columns:repeat(2,minmax(0,1fr))}.wl-t.w3{grid-column:span 2}}
+@media (max-width:900px){.wl-fafo{grid-template-columns:1fr}}
+@media (max-width:640px){
+ .wh{height:calc(100svh - 53px);background:#000}
+ .wh-img{height:64%;object-position:50% 50%}
+ .wh::after{background:linear-gradient(180deg,rgb(0 0 0 / 0) 40%,#000 64%,var(--wl-night) 100%)}
+ .wh h1{font-size:clamp(2.6rem,1.2rem + 5.4vw,7rem);max-width:13ch}
+ .wl{grid-template-columns:minmax(0,1fr)}
+ .wl-t.w2,.wl-t.w3{grid-column:auto}.wl-t.h2{grid-row:auto}
+ .wl-img{min-height:340px}
+ .wl-gita{grid-template-columns:1fr}
+}

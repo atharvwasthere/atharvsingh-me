@@ -55,10 +55,41 @@ export const workSchema = z.object({
   }),
 });
 
+/** A /working-with-me wall picture on the media origin: `<key>-<width>.webp` (and `.avif` when avif) for every listed width. */
+const wallImage = z.object({
+  key: z.string().regex(/^site\/wall\/[a-z0-9-]+$/), widths: z.array(z.number().int().positive()).min(1), avif: z.literal(true).optional(),
+  width: z.number().int().positive(), height: z.number().int().positive(), alt: z.string().min(1),
+});
+const span = z.enum(['w2', 'w3', 'h2']).optional();
+const reason = { because: z.string(), so: z.string() };
+const hairlineFig = z.enum(['query', 'format', 'slow', 'branches', 'plot', 'vault', 'padlock']);
+const wallTile = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('fafo'), span, n: z.string(), title: z.string(), text: z.string(), photo: photoId }),
+  z.object({ kind: z.literal('stamp'), span, note: z.string(), image: wallImage }),
+  z.object({ kind: z.literal('belief'), span, n: z.string(), title: z.string(), fig: hairlineFig, dark: z.boolean().optional(), ...reason }),
+  z.object({
+    kind: z.literal('image'), id: z.string().regex(/^[a-z0-9-]+$/), span, image: wallImage,
+    /** "check": a crop of Atharv's moodboard whose rights are not cleared yet. */
+    rights: z.enum(['check', 'public domain']),
+    note: z.string().optional(), caption: z.string().optional(),
+    quote: z.object({ text: z.string(), cite: z.string() }).optional(), word: z.string().optional(),
+  }),
+  z.object({
+    kind: z.literal('convergence'), span, sanskrit: z.string(), english: z.string(), code: z.string(),
+    n: z.string(), title: z.string(), fig: hairlineFig, ...reason,
+  }),
+  z.object({ kind: z.literal('people'), span, title: z.string(), names: z.array(z.string()).min(1) }),
+]);
+
 export const howIWorkSchema = z.object({
   home: z.object({ questions: z.array(z.string()).length(3), cta: link }),
+  wall: z.object({
+    hero: z.object({ kicker: z.string(), title: z.string(), titleRest: z.string(), image: wallImage, phone: wallImage.omit({ alt: true }) }),
+    tiles: z.array(wallTile).min(1),
+    credits: z.string(),
+  }),
   page: z.object({
-    kicker: z.string(), title: z.string(), lede: z.string(), anchorPhoto: photoId,
+    title: z.string(), lede: z.string(), anchorPhoto: photoId,
     groups: z.array(z.object({
       label: z.string(),
       questions: z.array(z.object({

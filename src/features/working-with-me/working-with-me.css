@@ -1,11 +1,7 @@
 .wm{padding-bottom:clamp(64px,7vw,104px)}
-.wm-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding-top:clamp(32px,4.5vw,72px);align-items:end}
-.wm-id{grid-column:1/9}
-.wm-top h1{margin-top:14px;font-size:clamp(2.6rem,6vw,5.8rem);line-height:.94;letter-spacing:-.04em;max-width:15ch}
+.wm-qh{padding-top:clamp(48px,6vw,96px)}
+.wm-qh h2{font:400 clamp(2.2rem,1.4rem + 3vw,4.2rem)/.95 var(--serif);letter-spacing:-.04em;max-width:15ch}
 .wm-lede{margin-top:20px;font:400 1.1875rem/1.45 var(--serif);max-width:46ch}
-.wm-fig{grid-column:10/13}
-.wm-fig img{width:100%;aspect-ratio:3/4;object-fit:cover}
-.wm-fig figcaption{margin-top:8px;font-size:.8125rem;line-height:1.45;color:var(--ink-2)}
 .wm-idx{margin-top:clamp(36px,4vw,56px);border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
 .wm-idx ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap)}
 .wm-idx a{display:flex;align-items:center;gap:10px;min-height:48px;text-decoration:none;font-weight:600;font-size:.9375rem}
@@ -22,20 +18,10 @@
  .wm-idx ol{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
- .wm-top{grid-template-columns:minmax(0,1fr) 30%;column-gap:14px;align-items:start}
- .wm-id{grid-column:1}
- .wm-fig{grid-column:2;grid-row:1;margin-top:34px}
- .wm-fig{grid-row:1}
- .wm-fig figcaption{grid-column:1/-1}
- .wm-top h1{font-size:clamp(2.1rem,9.4vw,2.6rem)}
  .wm-lede{grid-column:1/-1;font-size:1.0625rem}
  .wm-idx ol{grid-template-columns:1fr 1fr;column-gap:12px}
  .wm-idx a{min-height:44px;font-size:.875rem}
  .wm-q{padding:20px 0 22px}
-}
-@media (max-width:640px){
- .wm-top{grid-template-rows:auto auto}
- .wm-fig{grid-row:1/2}
 }
 .wm-idx ol{grid-template-columns:repeat(5,minmax(0,1fr))}
 .wm-idx li{padding:12px 0 10px}
@@ -61,17 +47,6 @@
 }
 .wm-gk,.mg-off .wm-gk{font:700 .8125rem/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);transform:none}
 .wm-gl,.mg-off .wm-gl{font:400 clamp(1.4rem,1.1rem + 1vw,2rem)/1.1 var(--serif);color:var(--ink);transform:none}
-.wm-figs{display:flex;align-items:flex-end;gap:14px}
-.wm-figs .wm-fig{flex:0 1 auto}
-.wm-fig2{width:clamp(110px,13vw,190px);flex:none}
-.wm-fig2 img{width:100%;height:auto}
-.wm-fig2 figcaption,.wm-figs figcaption{margin-top:6px;font-size:.8125rem;color:var(--ink-3)}
-.wm-figs{grid-column:8/13;justify-content:flex-end}
-.wm-figs .wm-fig{width:62%}
-@media (max-width:640px){
- .wm-figs{grid-column:1/-1;grid-row:1;justify-content:flex-start;margin-bottom:16px}
- .wm-figs .wm-fig{width:46%}
-}
 .wm-qfig{margin:14px 0 18px;width:min(100%,360px)}
 .wm-qfig img{display:block;width:100%;height:auto}
 /* The scooter: CSS scroll-driven, no JS. Without view timelines, or with reduced motion, it stands still. */
