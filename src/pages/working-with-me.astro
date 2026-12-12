@@ -3,15 +3,13 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import SubBar from '@/features/site/SubBar.astro';
 import WmHero from '@/features/working-with-me/WmHero.astro';
 import WmWall from '@/features/working-with-me/WmWall.astro';
-import WmIndex from '@/features/working-with-me/WmIndex.astro';
-import WmQuestions from '@/features/working-with-me/WmQuestions.astro';
 import '@/styles/pages-shared.css';
 import '@/features/working-with-me/working-with-me.css';
 import '@/features/working-with-me/wall.css';
 import { howIWork, site } from '@/content';
 import { workingWithMeGraph } from '@/features/seo/jsonld';
 
-const { page, wall } = howIWork;
+const { wall } = howIWork;
 ---
 
 <BaseLayout {...site.seo.workingWithMe} path="/working-with-me/" jsonld={workingWithMeGraph()} bodyClass="pg pg-wm" footer="working-with-me">
@@ -19,13 +17,5 @@ const { page, wall } = howIWork;
   <main id="main" class="wm">
     <WmHero hero={wall.hero} />
     <WmWall wall={wall} />
-    <div class="wrap">
-      <header class="wm-qh">
-        <h2>{page.title}</h2>
-        <p class="wm-lede">{page.lede}</p>
-      </header>
-      <WmIndex groups={page.groups} />
-      <WmQuestions groups={page.groups} />
-    </div>
   </main>
 </BaseLayout>
