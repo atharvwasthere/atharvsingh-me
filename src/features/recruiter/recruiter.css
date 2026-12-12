@@ -270,3 +270,19 @@
 .re .co-logo{height:1em}
 @keyframes bd-in{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){@keyframes bd-in{from{opacity:0}}}
+.gh{margin-top:clamp(28px,3vw,44px);--ft-pen:var(--accent)}
+.gh-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.gh h2{font:400 clamp(1.1rem,1rem + .4vw,1.35rem)/1.2 var(--serif)}
+.gh-head a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.gh-box{position:relative}
+/* rtl opens the scroller at its end, the latest weeks, with no script */
+.gh-scroll{overflow-x:auto;padding-bottom:4px}
+@media (max-width:959px){.gh-scroll{direction:rtl}}
+.gh-grid{display:block;max-width:none;height:auto;direction:ltr;font:400 10px var(--sans);fill:var(--ink-3)}
+.gh-0{fill:#ECE4D6}.gh-1{fill:#EBC3B3}.gh-2{fill:#DD9177}.gh-3{fill:#C9603F}.gh-4{fill:#8E2E1B}
+.gh-f{fill:none;stroke:#ECE4D6}
+.gh-note{margin-top:6px;font-size:.8125rem;color:var(--ink-3)}
+.gh-pn{left:0;top:0;padding:3px 8px 4px;border-radius:3px;background:var(--bright);box-shadow:0 0 0 1px var(--rule);line-height:1.05;text-align:center}
+.gh-pn.on{opacity:1;transform:translate(-50%,10px) rotate(-3deg);transition-duration:.2s}
+.gh-dot{display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:currentColor;vertical-align:middle}
+@media (hover:hover) and (pointer:fine){.gh-grid rect[data-n]{cursor:pointer}}

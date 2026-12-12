@@ -152,6 +152,12 @@ export const scheduleSchema = z.object({
   dayTypes: z.record(z.enum(['weekday', 'saturday', 'sunday']), z.object({ day: z.string(), label: z.string() })),
 });
 
+/** The GitHub contribution calendar for one year, as the GraphQL API returned it: [date, count] per day. */
+export const githubCalendarSchema = z.object({
+  login: z.string(), year: z.number().int(), fetchedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), total: z.number().int().nonnegative(),
+  days: z.array(z.tuple([z.string().regex(/^\d{4}-\d{2}-\d{2}$/), z.number().int().nonnegative()])).min(365),
+});
+
 export const lightsSchema = z.array(z.object({
   id: photoId, date: z.string(), group: z.string(), note: z.string(), ar: z.number(),
   pts: z.array(z.tuple([z.number(), z.number(), z.number(), z.string()])),
@@ -200,6 +206,7 @@ export type Film = Films['featured'][number];
 export type Curiosities = z.infer<typeof curiositiesSchema>;
 export type Quotes = z.infer<typeof quotesSchema>;
 export type Schedule = z.infer<typeof scheduleSchema>;
+export type GithubCalendar = z.infer<typeof githubCalendarSchema>;
 export type Lights = z.infer<typeof lightsSchema>;
 export type PhotosDay = z.infer<typeof photosDaySchema>;
 export type Photo = z.infer<typeof photoSchema>;

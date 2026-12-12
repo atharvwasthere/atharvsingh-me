@@ -1,0 +1,75 @@
+---
+import type { GithubCalendar } from '@/content/schema';
+
+interface Props {
+  calendar: GithubCalendar;
+}
+const { calendar } = Astro.props;
+const { login, year, fetchedAt, total, days } = calendar;
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const CELL = 13;
+const STEP = 16;
+const LEFT = 30;
+const TOP = 18;
+
+const dayOf = (iso: string) => new Date(`${iso}T00:00:00Z`);
+const longDate = (iso: string) => {
+  const d = dayOf(iso);
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+};
+const offset = (dayOf(days[0]![0]).getUTCDay() + 6) % 7; // Monday first
+const past = days.filter(([d]) => d <= fetchedAt);
+const counts = past.map(([, n]) => n).filter((n) => n > 0).sort((a, b) => a - b);
+const q = [0.25, 0.5, 0.75].map((p) => counts[Math.floor(p * (counts.length - 1))] ?? 0);
+const level = (n: number) => (n === 0 ? 0 : n <= q[0]! ? 1 : n <= q[1]! ? 2 : n <= q[2]! ? 3 : 4);
+const top = past.reduce((a, b) => (b[1] > a[1] ? b : a));
+
+const cells = days.map(([date, n], i) => ({
+  date, n, x: LEFT + Math.floor((i + offset) / 7) * STEP, y: TOP + ((i + offset) % 7) * STEP, future: date > fetchedAt,
+}));
+const width = LEFT + Math.ceil((days.length + offset) / 7) * STEP;
+const height = TOP + 7 * STEP;
+const months = MONTHS.map((name, m) => {
+  const i = days.findIndex(([d]) => dayOf(d).getUTCMonth() === m);
+  const sum = past.filter(([d]) => dayOf(d).getUTCMonth() === m).reduce((s, [, n]) => s + n, 0);
+  return { name, full: FULL[m]!, x: LEFT + Math.floor((i + offset) / 7) * STEP, sum };
+});
+const busiest = months.reduce((a, b) => (b.sum > a.sum ? b : a));
+const active = past.filter(([, n]) => n > 0).length;
+const fmt = (n: number) => n.toLocaleString('en-US');
+const label = `${fmt(total)} GitHub contributions in ${year}; busiest month ${busiest.full} with ${fmt(busiest.sum)}; ${active} active days.`;
+---
+
+<section class="gh" aria-labelledby="gh-h">
+  <div class="gh-head">
+    <h2 id="gh-h">{fmt(total)} contributions in {year}</h2>
+    <a href={`https://github.com/${login}`}>GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="gh-box" data-island="github-year" data-on="visible">
+    <div class="gh-scroll">
+      <svg class="gh-grid" role="img" aria-label={label} viewBox={`0 0 ${width} ${height}`} width={width} height={height}>
+        {months.map((m) => <text x={m.x} y="10" aria-hidden="true">{m.name}</text>)}
+        {['Mon', 'Wed', 'Fri'].map((d, i) => <text x="0" y={TOP + i * 2 * STEP + 10} aria-hidden="true">{d}</text>)}
+        {cells.map((c) =>
+          c.future ? (
+            <rect class="gh-f" x={c.x} y={c.y} width={CELL} height={CELL} rx="2" />
+          ) : (
+            <rect class={`gh-${level(c.n)}`} x={c.x} y={c.y} width={CELL} height={CELL} rx="2" data-n={c.n} data-d={longDate(c.date)} data-top={c.date === top[0] ? '' : undefined}>
+              <title>{`${c.n} contribution${c.n === 1 ? '' : 's'} on ${longDate(c.date)}`}</title>
+            </rect>
+          ),
+        )}
+      </svg>
+    </div>
+    <p class="pn gh-pn" aria-hidden="true"></p>
+  </div>
+  <p class="gh-note">Includes work in private repos, mirrored as commit activity only.</p>
+  <table class="sr">
+    <caption>GitHub contributions by month, {year}</caption>
+    <thead><tr><th scope="col">Month</th><th scope="col">Contributions</th></tr></thead>
+    <tbody>{months.map((m) => <tr><th scope="row">{m.full}</th><td>{m.sum}</td></tr>)}</tbody>
+  </table>
+</section>
+
