@@ -61,7 +61,7 @@ summary{cursor:pointer}
 /* footer: one system on every route, one picture per page (canvas "Footers" boards) */
 .ft{--ft-ink:#F1EADF;--ft-pen:#F2A65A;--ft-strip:var(--ink);position:relative;overflow-x:clip;background:var(--ink);color:var(--ft-ink)}
 .ft :focus-visible{outline-color:currentColor}
-.ft .tbc{color:inherit;font-size:.9375rem;opacity:.85}
+.ft .tbc{color:inherit;font-size:.9375rem;opacity:.55;border:0;padding:0;font-style:italic}
 .ft-k{margin:0 0 14px;font:700 .8125rem/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;opacity:.8}
 .ft-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 32px}
 .ft-links a{display:inline-flex;gap:.2em;font:400 clamp(2.5rem,4.4vw,4rem)/1.02 var(--serif);letter-spacing:-.03em;text-decoration:none}
@@ -97,12 +97,12 @@ summary{cursor:pointer}
 .ft-band img{object-position:var(--ft-pos);-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
 .ft-say{--ft-pen:var(--ft-say-pen);position:absolute;top:var(--ft-say-y);max-width:min(40%,460px);color:var(--ft-say)}
 .ft-say .ft-h{max-width:9em}
-.ft-r .ft-say{right:max(4vw,16px);text-align:right}
+.ft-r .ft-say{right:max(var(--g),calc((100% - 1440px)/2 + var(--g)));text-align:right}
 .ft-r .ft-say .ft-h{margin-left:auto}
-.ft-l .ft-say{left:max(4vw,16px)}
+.ft-l .ft-say{left:max(var(--g),calc((100% - 1440px)/2 + var(--g)))}
 .ft-home{--ft-strip:var(--ink);--ft-bh:clamp(320px,37.5vw,600px);--ft-pos:30% 78%;--ft-mpos:18% 100%;--ft-say:#1d2a4a;--ft-say-pen:#1d2a4a;--ft-say-y:30%}
 .ft-work{--ft-strip:#2C2A12;--ft-bh:clamp(300px,36vw,560px);--ft-pos:0 50%;--ft-mpos:0 50%;--ft-say:#1E3A22;--ft-say-pen:#1E3A22;--ft-say-y:30%}
-.ft-working-with-me{--ft-strip:#132F42;--ft-bh:clamp(360px,50vw,720px);--ft-pos:0 100%;--ft-mpos:0 100%;--ft-say:#E9C47E;--ft-say-pen:#F7E7C2;--ft-say-y:22%}
+.ft-working-with-me{--ft-strip:#132F42;--ft-bh:clamp(340px,44vw,640px);--ft-pos:0 100%;--ft-mpos:0 100%;--ft-say:#E9C47E;--ft-say-pen:#F7E7C2;--ft-say-y:0%}
 .ft-projects{--ft-strip:#2A0B02;--ft-bh:clamp(320px,38.9vw,600px);--ft-pos:80% 60%;--ft-mpos:72% 60%;--ft-say:#F4E6D6;--ft-say-pen:#F2A65A;--ft-say-y:30%}
 @media (max-width:900px){
  .ft-top{padding-block:40px 24px}
