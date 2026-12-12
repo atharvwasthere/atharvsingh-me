@@ -82,14 +82,14 @@ const wallTile = z.discriminatedUnion('kind', [
 ]);
 
 export const howIWorkSchema = z.object({
-  home: z.object({ questions: z.array(z.string()).length(3), cta: link }),
+  home: z.object({ questions: z.array(z.string()).length(3), cta: link, photo: photoId }),
   wall: z.object({
     hero: z.object({ kicker: z.string(), title: z.string(), titleRest: z.string(), image: wallImage, phone: wallImage.omit({ alt: true }) }),
     tiles: z.array(wallTile).min(1),
     credits: z.string(),
   }),
   page: z.object({
-    title: z.string(), lede: z.string(), anchorPhoto: photoId,
+    title: z.string(), lede: z.string(),
     groups: z.array(z.object({
       label: z.string(),
       questions: z.array(z.object({

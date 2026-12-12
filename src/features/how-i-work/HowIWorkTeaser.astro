@@ -1,5 +1,6 @@
 ---
 import './how-i-work.css';
+import Photo from '@/features/photos/Photo.astro';
 import type { HowIWork } from '@/content/schema';
 
 interface Props {
@@ -10,7 +11,13 @@ const { home } = Astro.props;
 
 <section class="ch how7" id="how" aria-labelledby="how-h">
   <div class="wrap how7-in">
-    <h2 id="how-h">How I work</h2>
+    <div class="how7-l">
+      <h2 id="how-h">How I work</h2>
+      <figure class="how7-fig">
+        <Fragment set:html="<!-- rights: check -->" />
+        <Photo id={home.photo} where="home/how/photo" sizes="(max-width:1023px) 40vw, 260px" />
+      </figure>
+    </div>
     <ul class="how7-q">
       {home.questions.map((q) => <li><h3>{q}</h3></li>)}
     </ul>

@@ -5,12 +5,12 @@
       "What does taking ownership actually mean when something breaks?",
       "What happens when I disagree with a technical decision?"
     ],
-    "cta": { "label": "What it’s actually like to work with me", "href": "/working-with-me/" }
+    "cta": { "label": "What it’s actually like to work with me", "href": "/working-with-me/" },
+    "photo": "b2fe1d9f"
   },
   "page": {
     "title": "What is it like to work with Atharv?",
     "lede": "Eight questions a future teammate would ask. Under each, what is already on record.",
-    "anchorPhoto": "b2fe1d9f",
     "groups": [
       {
         "label": "Starting",
