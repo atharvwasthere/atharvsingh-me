@@ -26,7 +26,7 @@ const data = JSON.stringify(titles(groups)).replace(/</g, '\\u003c');
       <div class="ps-bs" role="group" aria-label="Open a drawer">
         {ORDER.map((s) => <button type="button" class="ps-b" data-s={s} aria-pressed={s === open ? 'true' : 'false'}><b>{NAME[s]}</b> <span>{groups[s].length}</span></button>)}
       </div>
-      <p class="ps-say" id="ps-say" aria-live="polite">{sayFor(open, groups[open].length)}</p>
+      <p class="ps-say sr" id="ps-say" aria-live="polite">{sayFor(open, groups[open].length)}</p>
       {
         ORDER.map((s) => (
           <div class="ps-list" data-s={s} hidden={s !== open}>

@@ -15,7 +15,7 @@ import { projectsGraph } from '@/features/seo/jsonld';
 <BaseLayout {...site.seo.projects} path="/projects/" jsonld={projectsGraph()} bodyClass="pg pg-proj" footer="projects">
   <SubBar current="projects" />
   <main id="main">
-    <ProjectsHeader kicker={projects.kicker} title={projects.title} lede={projects.lede} photo={projects.photo} />
+    <ProjectsHeader title={projects.title} photo={projects.photo} />
     <MainBuilds builds={projects.builds} more={projects.buildsMore} />
     <Learning shelfLede={projects.shelfLede} papers={papers} />
     <Tools tools={projects.tools} />

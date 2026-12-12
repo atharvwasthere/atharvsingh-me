@@ -1,7 +1,5 @@
 {
-  "kicker": "Projects",
   "title": "Built, read, used",
-  "lede": "His own builds first. Then what he is learning, the tools and how he uses them, and the earlier projects.",
   "photo": { "id": "c90a3f44", "caption": "Sarvam Epoch Buildathon, Jul 2026" },
   "builds": [
     {
@@ -36,7 +34,7 @@
     }
   ],
   "buildsMore": "Production work at Powerplay and SurgeGrowth is on",
-  "shelfLede": "The papers behind “I shipped this, then read the paper that invented it”. Three drawers: Done, Now, Next.",
+  "shelfLede": "The papers behind “I shipped this, then read the paper that invented it”.",
   "tools": [
     { "name": "Go", "paras": [
       "Go-based job processing and scheduling at SurgeGrowth: the job server and the job scheduler.",

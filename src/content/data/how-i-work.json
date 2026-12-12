@@ -18,8 +18,7 @@
           {
             "id": "unfamiliar", "short": "Unfamiliar problems", "q": "How does he approach an unfamiliar problem?",
             "records": [
-              { "label": "Learning approach", "text": "Build a naive version first, hit the real bottleneck, read the paper that solves it, then reimplement and measure." },
-              { "label": "From his notes", "text": "Learning approach: build the dumb version first, then read the paper." }
+              { "label": "Learning approach", "text": "Build a naive version first, hit the real bottleneck, read the paper that solves it, then reimplement and measure." }
             ]
           },
           {
@@ -79,7 +78,6 @@
   },
   "wall": {
     "hero": {
-      "kicker": "working with me · what I live by",
       "title": "What I live by,",
       "titleRest": "and who I'm trying to live up to.",
       "image": { "key": "site/wall/earth", "widths": [480, 800, 1280, 2000], "avif": true, "width": 2000, "height": 1125, "alt": "Earth seen through a spacecraft window" },

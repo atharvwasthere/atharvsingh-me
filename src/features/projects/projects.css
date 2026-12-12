@@ -1,7 +1,5 @@
 .pj-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding-top:clamp(32px,4.5vw,72px);align-items:end}
 .pj-id{grid-column:1/9}
-.pj-top h1{margin-top:14px}
-.pj-lede{margin-top:20px;font:400 1.1875rem/1.45 var(--serif);max-width:48ch}
 .pj-fig{grid-column:10/13}
 .pj-fig img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 40%}
 .pj-fig figcaption{margin-top:6px;font-size:.8125rem;color:var(--ink-2)}

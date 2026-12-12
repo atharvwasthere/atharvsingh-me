@@ -19,11 +19,8 @@ const cells = [...day].map((code) => schedule.categories.find((c) => c.code === 
     <header class="we-head">
       <div class="ruler" aria-hidden="true"></div>
       <h2 id="week-h" class="seg-t">A week</h2>
-      {!schedule.confirmed && <p class="we-stamp">Illustrative until Atharv adds real hours</p>}
-      <p class="we-lede">
-        What he would usually be doing right now, by your clock.
-        {!schedule.confirmed && ' The hours are a placeholder until Atharv adds real ones.'}
-      </p>
+      {!schedule.confirmed && <p class="we-stamp">{schedule.source ? `${schedule.source[0]!.toUpperCase()}${schedule.source.slice(1)}; the rest illustrative` : 'Illustrative until Atharv adds real hours'}</p>}
+      <p class="we-lede">What he would usually be doing right now, by your clock.</p>
     </header>
     <div class="dy" id="dy" data-island="day-timeline" data-on="visible">
       <script type="application/json" set:html={JSON.stringify(schedule)} />
