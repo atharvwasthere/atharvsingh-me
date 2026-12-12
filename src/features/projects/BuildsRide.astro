@@ -1,0 +1,14 @@
+---
+import { mediaUrl } from '@/shared/media';
+
+interface Props {
+  /** The builds the scooter rides past, in page order. */
+  stops: string[];
+}
+const { stops } = Astro.props;
+---
+
+<div class="pr" role="img" aria-label="An engraved statue riding an electric scooter across the page as you scroll">
+  <ol class="pr-stops">{stops.map((s) => <li>{s}</li>)}</ol>
+  <div class="pr-rider"><img src={mediaUrl('site/scooter.webp')} width="760" height="998" alt="" loading="lazy" decoding="async" /></div>
+</div>

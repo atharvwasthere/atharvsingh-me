@@ -96,3 +96,23 @@
 .ps-lab li:nth-child(2){top:57%}
 .ps-lab li:nth-child(3){top:74%}
 .ps-fig{margin-left:-6%}
+/* The scooter rides the three main builds: a road held to the bottom of the screen while Main builds is in view, and the
+   scooter passes each build's stop as you scroll through it. CSS scroll-driven, no JS. Without view timelines, or with
+   reduced motion, the road sits under the builds with the scooter parked at the middle stop. */
+.pe-wrap{view-timeline:--spine block}
+.pr{position:sticky;bottom:0;z-index:2;height:clamp(104px,11vw,156px);margin-top:16px;container-type:inline-size;pointer-events:none;background:linear-gradient(180deg,rgb(244 239 230 / 0),var(--paper) 62%)}
+.pr::after{content:"";position:absolute;left:0;right:0;bottom:24px;height:1px;background:var(--ink);opacity:.5}
+.pr-stops{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0;list-style:none;text-align:center;font:700 .6875rem/22px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.pr-stops li{position:relative}
+.pr-stops li::before{content:"";position:absolute;left:50%;top:-6px;width:1px;height:7px;background:var(--ink)}
+.pr-rider{position:absolute;left:0;bottom:23px;width:clamp(68px,7.5vw,116px);transform:translateX(calc(50cqw - 50%))}
+.pr-rider img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 14%)}
+/* longhands only: the minifier folds a timeline into the animation shorthand, which browsers reject */
+@supports (animation-timeline: view()){
+ @media (prefers-reduced-motion:no-preference){
+  .pr-rider{animation-name:pr-go;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--spine;animation-range:cover 45vh cover calc(100% - 45vh)}
+ }
+}
+@keyframes pr-go{from{transform:translateX(calc(16.667cqw - 50%))}to{transform:translateX(calc(83.333cqw - 50%))}}
+@supports not (animation-timeline: view()){.pr{position:relative}}
+@media (prefers-reduced-motion:reduce){.pr{position:relative}}

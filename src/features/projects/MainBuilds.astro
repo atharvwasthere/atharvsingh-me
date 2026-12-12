@@ -1,5 +1,6 @@
 ---
 import Tbc from '@/shared/Tbc.astro';
+import BuildsRide from './BuildsRide.astro';
 import type { Projects } from '@/content/schema';
 
 interface Props {
@@ -26,4 +27,5 @@ const { builds, more } = Astro.props;
     }
   </div>
   <p class="pe-more">{more} <a href="/work/">the work page</a>.</p>
+  <BuildsRide stops={builds.map((b) => b.name)} />
 </section>
