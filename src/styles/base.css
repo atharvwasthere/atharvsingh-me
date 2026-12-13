@@ -43,7 +43,8 @@ summary{cursor:pointer}
 .seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:999px;padding:2px;gap:2px;margin:0;min-width:0}
 .seg label{position:relative;display:block;cursor:pointer}
 .seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.seg span{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;font:600 .9375rem/1.1 var(--sans);transition:background-color .16s,color .16s;white-space:nowrap}
+.seg span{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;font:600 .9375rem/1.1 var(--sans);transition:background-color .16s,color .16s,transform 160ms cubic-bezier(.23,1,.32,1);white-space:nowrap}
+.seg label:active span{transform:scale(.97)}
 .seg input:checked+span{background:var(--ink);color:var(--paper)}
 .seg input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
 .e25{font-family:var(--serif);font-variation-settings:'ELSH' 25}.e50{font-family:var(--serif);font-variation-settings:'ELSH' 50}.e100{font-family:var(--serif);font-variation-settings:'ELSH' 100}

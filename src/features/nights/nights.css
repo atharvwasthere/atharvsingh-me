@@ -19,7 +19,7 @@
 .lt-count{font-size:.875rem}
 .lt-th{grid-column:8/13;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .lt-th button{all:unset;box-sizing:border-box;display:block;width:100%;aspect-ratio:3/4;cursor:pointer;border-radius:2px;outline-offset:2px;position:relative;overflow:hidden;background:#151413}
-.lt-th img{width:100%;height:100%;object-fit:cover;opacity:.6;transition:opacity .2s}
+.lt-th img{width:100%;height:100%;object-fit:cover;opacity:.6;transition:opacity 200ms cubic-bezier(.23,1,.32,1)}
 .lt-th button.on img,.lt-th button:focus-visible img{opacity:1}
 @media (hover:hover) and (pointer:fine){.lt-th button:hover img{opacity:1}}
 .lt-th button.on{box-shadow:0 0 0 2px var(--amber)}

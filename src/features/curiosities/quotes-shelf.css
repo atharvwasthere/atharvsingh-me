@@ -3,10 +3,11 @@
 .qsh-r{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap,24px);border-bottom:4px solid var(--ink);padding:0 8px}
 .qsh-l{list-style:none;margin:0;padding:0;display:flex;align-items:flex-end;gap:7px;height:104px}
 .qsh-i{display:flex;align-items:flex-end}
-.qsh-sp{display:block;width:20px;height:var(--h);border:1.5px dashed var(--ink-3);border-bottom:0;border-radius:3px 3px 0 0;background:transparent;padding:0;cursor:pointer;transition:background-color .16s cubic-bezier(.23,1,.32,1),border-color .16s cubic-bezier(.23,1,.32,1);transform-origin:bottom center}
+.qsh-sp{display:block;width:20px;height:var(--h);border:1.5px dashed var(--ink-3);border-bottom:0;border-radius:3px 3px 0 0;background:transparent;padding:0;cursor:pointer;transition:background-color .16s cubic-bezier(.23,1,.32,1),border-color .16s cubic-bezier(.23,1,.32,1),scale 160ms cubic-bezier(.23,1,.32,1);transform-origin:bottom center}
 .qsh-i:nth-child(2) .qsh-sp{width:24px}
 .qsh-i:nth-child(3) .qsh-sp{width:18px;transform:rotate(6deg)}
 .qsh-sp:focus-visible,.q-on .qsh-sp{border-style:solid;border-color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.qsh-sp:active{scale:.97}
 .qsh-sp:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .qsh-lb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap,24px);padding:14px 8px 0;font:600 .875rem/1.15 var(--sans);color:var(--ink-2)}
 .qsh-hint{margin:40px 0 0;font:400 1rem/1.45 var(--serif);color:var(--ink-2);text-align:center}

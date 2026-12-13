@@ -12,7 +12,7 @@
 .hero-film{position:relative;aspect-ratio:16/9;overflow:hidden}
 .hero-film picture{display:contents}
 .hero-film img,.hero-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--h-pos,50% 50%)}
-.hero-film video{opacity:0;transition:opacity .6s linear}
+.hero-film video{opacity:0;transition:opacity 400ms cubic-bezier(.23,1,.32,1)}
 .hero.is-playing .hero-film video{opacity:1}
 .hero-film::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* white treatment: a soft, shapeless scrim over the sky only (no card) */
@@ -34,15 +34,15 @@
 .who input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
 .who label{position:relative;cursor:pointer;white-space:nowrap;user-select:none;-webkit-user-select:none;font:var(--h-tab);color:var(--h-ink-ui);padding:.45em 0 .5em}
 .who label span{position:relative}
-.who label span::after{content:"";position:absolute;left:0;right:0;bottom:-.4em;height:3px;border-radius:2px;background:var(--h-accent);transform:scaleX(0);transform-origin:left;transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+.who label span::after{content:"";position:absolute;left:0;right:0;bottom:-.4em;height:3px;border-radius:2px;background:var(--h-accent);transform:scaleX(0);transform-origin:left;transition:transform 200ms cubic-bezier(.23,1,.32,1)}
 .who label:has(:checked) span::after{transform:none}
-@media (hover:hover){.who label:hover span::after{transform:scaleX(.3)}.who label:has(:checked):hover span::after{transform:none}
+@media (hover:hover) and (pointer:fine){.who label:hover span::after{transform:scaleX(.3)}.who label:has(:checked):hover span::after{transform:none}
 }
 .who label:has(:focus-visible){outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .swipe-hint{display:none}
 .intros{display:grid;margin-top:1.1cqw}
 .intro{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(5px);transition:opacity 140ms ease,transform 0s 140ms,visibility 0s 140ms}
-.hero:has(#for-anyone:checked) [data-for=anyone],.hero:has(#for-recruiters:checked) [data-for=recruiters],.hero:has(#for-pm:checked) [data-for=pm],.hero:has(#for-finance:checked) [data-for=finance],.hero:has(#for-designers:checked) [data-for=designers]{visibility:visible;opacity:1;transform:none;transition:opacity 260ms cubic-bezier(.2,.7,.2,1) 60ms,transform 320ms cubic-bezier(.2,.7,.2,1) 60ms,visibility 0s}
+.hero:has(#for-anyone:checked) [data-for=anyone],.hero:has(#for-recruiters:checked) [data-for=recruiters],.hero:has(#for-pm:checked) [data-for=pm],.hero:has(#for-finance:checked) [data-for=finance],.hero:has(#for-designers:checked) [data-for=designers]{visibility:visible;opacity:1;transform:none;transition:opacity 240ms cubic-bezier(.23,1,.32,1) 60ms,transform 240ms cubic-bezier(.23,1,.32,1) 60ms,visibility 0s}
 .intro p{font:var(--h-stmt);letter-spacing:var(--h-stmt-ls);text-wrap:pretty;max-width:27ch}
 .intro em{font-style:normal}
 .cta{display:inline-flex;gap:.35em;margin-top:1cqw;font:700 clamp(1.17rem,1.3cqw,1.4rem)/1.3 'Satoshi',sans-serif;color:var(--h-ink-ui);text-decoration:none}
@@ -78,7 +78,7 @@
   margin-inline:-16px;padding-inline:16px 48px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
  .who-row::-webkit-scrollbar{display:none}
  .who-row label{scroll-snap-align:start;font-size:18.7px}
- .swipe-hint{display:block;margin-top:0;font:600 .8125rem/1 'Satoshi',sans-serif;letter-spacing:.02em;color:var(--h-ink-ui);opacity:.62;transition:opacity .3s}
+ .swipe-hint{display:block;margin-top:0;font:600 .8125rem/1 'Satoshi',sans-serif;letter-spacing:.02em;color:var(--h-ink-ui);opacity:.62;transition:opacity 200ms cubic-bezier(.23,1,.32,1)}
  .intros{margin-top:18px}
  .intro p{font-size:1.55rem;max-width:17ch}
  .cta{font-size:1.17rem;margin-top:16px}

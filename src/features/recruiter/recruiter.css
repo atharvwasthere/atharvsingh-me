@@ -285,4 +285,6 @@
 .gh-pn{left:0;top:0;padding:3px 8px 4px;border-radius:3px;background:var(--bright);box-shadow:0 0 0 1px var(--rule);line-height:1.05;text-align:center}
 .gh-pn.on{opacity:1;transform:translate(-50%,10px) rotate(-3deg);transition-duration:.2s}
 .gh-dot{display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:currentColor;vertical-align:middle}
+.gh-grid rect[data-n]{transform-box:fill-box;transform-origin:center;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.gh-grid rect[data-n]:active{transform:scale(.85)}
 @media (hover:hover) and (pointer:fine){.gh-grid rect[data-n]{cursor:pointer}}
