@@ -65,8 +65,8 @@ if (existsSync(wall)) {
   mkdirSync(out, { recursive: true });
   const widthOf = (file) =>
     Number(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width', '-of', 'csv=p=0', file], { encoding: 'utf8' }).trim());
-  // ffmpeg crops and scales; cwebp encodes, keeping the stamp's alpha. The hero (the page's LCP) and the stamp (an engraving
-  // WebP keeps near 250 KB) also get AVIF at q45, which side by side at 1:1 is hard to tell from the already soft sources.
+  // ffmpeg scales; cwebp encodes, keeping the stamp's alpha. The stamp (an engraving WebP keeps near 250 KB) also gets AVIF
+  // at q45, which side by side at 1:1 is hard to tell from the already soft source.
   const encode = (src, filter, to, avif) => {
     const png = join(tmpdir(), 'wall-encode.png');
     execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', src, '-vf', filter, png]);
@@ -80,7 +80,7 @@ if (existsSync(wall)) {
     const base = name.replace(/\.webp$/, '');
     const width = widthOf(src);
     // smaller widths only where they save real bytes; at the source width, the handoff file when re-encoding would grow it
-    const avif = base === 'earth' || base === 'stamp';
+    const avif = base === 'stamp';
     // the stamp shows at most 330 px wide, so 600 covers it at 1.75x
     const widths = base === 'stamp' ? [480, 600] : [480, 800, 1280];
     for (const w of widths.filter((w) => w <= width * 0.85)) encode(src, `scale=${w}:-2:flags=lanczos`, join(out, `${base}-${w}`), avif);
@@ -88,8 +88,12 @@ if (existsSync(wall)) {
     encode(src, 'null', full, avif);
     if (statSync(`${full}.webp`).size > statSync(src).size) cpSync(src, `${full}.webp`);
   }
-  // phones see only the window's right side of the hero, so they get a 4:5 crop of it (earth-m) instead of the whole frame
-  for (const w of [480, 750, 900]) encode(join(wall, 'earth.webp'), `crop=900:1125:792:0,scale=${w}:-2:flags=lanczos`, join(out, `earth-m-${w}`), true);
+  // the hero is composed by tools/media/compose-hero.py: a 16:9 frame, and a 1:2 one for phones; it is the page's LCP, so AVIF too
+  const hero = join(root, 'handoff/wall/hero');
+  if (existsSync(hero)) {
+    for (const w of [800, 1280, 1600, 2396]) encode(join(hero, 'kittyhawk.png'), `scale=${w}:-2:flags=lanczos`, join(out, `kittyhawk-${w}`), true);
+    for (const w of [480, 750, 1080]) encode(join(hero, 'kittyhawk-m.png'), `scale=${w}:-2:flags=lanczos`, join(out, `kittyhawk-m-${w}`), true);
+  } else console.log('handoff/wall/hero not found: run tools/media/compose-hero.py for the /working-with-me hero.');
   console.log(`wall: ${names.length} pictures`);
 } else console.log('handoff/wall not found: the /working-with-me wall pictures stay missing.');
 

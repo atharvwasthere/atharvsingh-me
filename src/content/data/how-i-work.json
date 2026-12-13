@@ -80,8 +80,8 @@
     "hero": {
       "title": "What I live by,",
       "titleRest": "and who I'm trying to live up to.",
-      "image": { "key": "site/wall/earth", "widths": [480, 800, 1280, 2000], "avif": true, "width": 2000, "height": 1125, "alt": "Earth seen through a spacecraft window" },
-      "phone": { "key": "site/wall/earth-m", "widths": [480, 750, 900], "avif": true, "width": 900, "height": 1125 }
+      "image": { "key": "site/wall/kittyhawk", "widths": [800, 1280, 1600, 2396], "avif": true, "width": 2396, "height": 1348, "alt": "The 1902 Wright glider held up on a sand dune" },
+      "phone": { "key": "site/wall/kittyhawk-m", "widths": [480, 750, 1080], "avif": true, "width": 1080, "height": 2160 }
     },
     "tiles": [
       {
@@ -99,7 +99,7 @@
       },
       {
         "kind": "image", "id": "wright", "span": "w2", "rights": "check", "note": "it flew first, then they agreed", "caption": "the wright glider",
-        "image": { "key": "site/wall/wright", "widths": [480, 800, 1200, 1600, 2396], "width": 2396, "height": 1052, "alt": "A biplane glider held up on a sand dune" }
+        "image": { "key": "site/wall/wright", "widths": [480, 800, 1280, 2396], "width": 2396, "height": 1052, "alt": "A biplane glider held up on a sand dune" }
       },
       {
         "kind": "belief", "n": "02", "title": "I build the dumb version first.", "fig": "format",
@@ -158,6 +158,6 @@
         "names": ["Richard Feynman", "Alan Turing", "Aaron Swartz", "the Wright brothers", "Steve Jobs", "Elon Musk", "the people who carried a rocket on a bicycle at Thumba"]
       }
     ],
-    "credits": "opening photo: NASA, Artemis II (art002e008486), public domain, crew member edited out · Sojourner: NASA/JPL, Mars Pathfinder, 1997, public domain (PIA01120) · Wright glider, 1902: NASA (GPN-2002-000125), public domain · the bombe: wartime photograph, public domain · Andromeda: David Dayag, CC BY-SA 4.0 · Super Heavy booster return, Starship flight 5, 13 Oct 2024: Steve Jurvetson, CC BY 2.0"
+    "credits": "Sojourner: NASA/JPL, Mars Pathfinder, 1997, public domain (PIA01120) · opening photo and Wright glider, 1902: NASA (GPN-2002-000125), public domain · the bombe: wartime photograph, public domain · Andromeda: David Dayag, CC BY-SA 4.0 · Super Heavy booster return, Starship flight 5, 13 Oct 2024: Steve Jurvetson, CC BY 2.0"
   }
 }
