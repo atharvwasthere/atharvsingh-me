@@ -17,7 +17,7 @@ const items = [
   <div class="wrap bar-in">
     <nav class="bar-nav" aria-label="Main">
       {items.map((i) => <a href={i.href} aria-current={i.id === current ? 'page' : undefined}>{i.label}</a>)}
-      <a href={site.links.blog}>Writing ↗</a>
+      <a href={site.links.blog}>Writing <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
 </header>

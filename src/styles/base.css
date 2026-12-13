@@ -37,6 +37,9 @@ summary{cursor:pointer}
 .go{display:inline-flex;align-items:center;gap:.35em;min-height:44px;font:400 clamp(1.15rem,1rem + .5vw,1.45rem)/1.3 var(--serif);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
 .go-s{font-size:1.0625rem}
 .go:hover{text-decoration-thickness:2px}
+/* a flex link underlines its flex items too; an out-of-flow arrow is the one child it can't reach */
+:is(.go,.bar-nav a,.gh-head a,.pe-l a):has(>[aria-hidden="true"]){position:relative;padding-right:1.15em}
+:is(.go,.bar-nav a,.gh-head a,.pe-l a)>[aria-hidden="true"]{position:absolute;right:0}
 .btn,.btn-s{display:inline-flex;align-items:center;min-height:44px;font:600 .9375rem/1 var(--sans);background:transparent;border:1.5px solid currentColor;border-radius:999px;padding:0 20px;cursor:pointer;text-decoration:none}
 :is(.btn,.btn-s,.ps-b,.menu-btn,.vt){transition:transform 160ms cubic-bezier(.23,1,.32,1)}
 :is(.btn,.btn-s,.ps-b,.cs-step,.menu-btn,.vt):active{transform:scale(.97)}

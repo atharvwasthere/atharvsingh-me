@@ -50,7 +50,7 @@ const nav = [
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="hero-nav">Menu</button>
     <nav class="hero-nav" id="hero-nav" aria-label="Main">
       {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-      <a class="rec" href="/work/">For recruiters →</a>
+      <a class="rec" href="/work/">For recruiters <span aria-hidden="true">→</span></a>
     </nav>
     <div class="hero-copy">
       <h1 class="sr">{site.person.name}</h1>
