@@ -4,13 +4,26 @@ import SubBar from '@/features/site/SubBar.astro';
 import '@/styles/pages-shared.css';
 import { site } from '@/content';
 import { notFoundGraph } from '@/features/seo/jsonld';
+import { mediaUrl } from '@/shared/media';
+
+// The sea: a 4 s loop cut from Atharv's own clip (rights: check), stabilised and cross-faded so the seam doesn't show.
+const poster = (w: number) => mediaUrl(`video/nf-poster-${w}.webp`);
 ---
 
 <BaseLayout {...site.seo.notFound} path="/404" jsonld={notFoundGraph()} noindex bodyClass="pg pg-404" footer={false}>
   <SubBar />
-  <main id="main" class="wrap nf">
-    <h1>Nothing at this address.</h1>
-    <p><a href="/">Home</a></p>
-    <div class="nf-hl" data-island="plug" role="img" aria-label="A plug on the floor at the end of its cord, short of the wall socket."></div>
+  <main id="main" class="nf">
+    <div class="wrap">
+      <h1>Nothing at this address.</h1>
+      <p><a href="/">Home</a></p>
+    </div>
+    <figure class="nf-sea" data-island="nf-sea" data-on="load" data-media={mediaUrl('video/')}>
+      <img src={poster(1276)} srcset={`${poster(854)} 854w, ${poster(1276)} 1276w`} sizes="100vw" width="1276" height="718" alt="" decoding="async" />
+      <video muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+      <button class="vt" type="button" aria-pressed="false" aria-label="Pause background video">
+        <svg class="pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"></path></svg>
+        <svg class="play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"></path></svg>
+      </button>
+    </figure>
   </main>
 </BaseLayout>
