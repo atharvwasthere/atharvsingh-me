@@ -29,9 +29,17 @@ const resolve = (path) => {
 };
 
 createServer((req, res) => {
-  const { file, immutable } = resolve((req.url ?? '/').split('?')[0]);
+  const [path = '/', query] = (req.url ?? '/').split('?');
+  // like Cloudflare's assets: a page path without its slash is redirected, anything unknown gets 404.html
+  if (!path.endsWith('/') && !extname(path) && existsSync(join(dir, path, 'index.html'))) {
+    res.writeHead(307, { Location: `${path}/${query ? `?${query}` : ''}` }).end();
+    return;
+  }
+  const { file, immutable } = resolve(path);
   if (!existsSync(file) || !statSync(file).isFile()) {
-    res.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found');
+    const page = join(dir, '404.html');
+    if (path.startsWith('/__media/') || !existsSync(page)) res.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found');
+    else res.writeHead(404, { 'Content-Type': TYPES['.html'] }).end(readFileSync(page));
     return;
   }
   const ext = extname(file);
