@@ -4,17 +4,15 @@ import Tbc from '@/shared/Tbc.astro';
 import type { Site } from '@/content/schema';
 
 interface Props {
-  kicker: string;
   person: Site['person'];
   links: Site['links'];
 }
-const { kicker, person, links } = Astro.props;
+const { person, links } = Astro.props;
 const { resume, linkedin, email } = links;
 ---
 
 <header class="rw-top">
   <div class="rw-id">
-    <p class="kick">{kicker}</p>
     <h1>{person.name}</h1>
     <p class="rw-role">{`${person.role} at ${person.employer}, since ${person.since} · ${person.city}`}</p>
     <p class="rw-sum">{person.description}</p>

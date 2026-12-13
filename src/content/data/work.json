@@ -2,7 +2,7 @@
   "home": {
     "intro": "Started UI-first. Fell in love with scaling. Now solving distributed backend problems.",
     "links": [
-      { "label": "For recruiters: the case studies, drawn out", "href": "/work/" },
+      { "label": "The 60-second version", "href": "/work/" },
       { "label": "Projects and side builds", "href": "/projects/" }
     ]
   },
@@ -14,7 +14,7 @@
       "when": "Currently",
       "role": "Full Stack & Applied AI Engineer",
       "dates": "Since 23 Jun 2026",
-      "pageRole": "Full Stack & Applied AI Engineer · since 23 Jun 2026",
+      "pageRole": "Full Stack & Applied AI Engineer",
       "what": "Series B construction-tech company, backed by Accel and Surge. Procurement and cash-flow infrastructure on top of project-management software.",
       "pageWhat": "Series B construction-tech company (backed by Accel and Surge). Procurement and cash-flow infrastructure on top of project-management software.",
       "homeBullets": [
@@ -69,7 +69,7 @@
       "name": "SurgeGrowth",
       "when": "Previously",
       "role": "Internship",
-      "dates": { "tbc": "dates tbc" },
+      "dates": "19 Nov 2025 – 31 May 2026",
       "pageRole": { "tbc": "Intern (title tbc)" },
       "pageWhat": "Internship. 239 branches, 1,614 commits (his retrospective).",
       "homeBullets": [
@@ -113,13 +113,11 @@
     }
   ],
   "page": {
-    "kicker": "For recruiters · the 60-second version",
     "numbers": [
       { "value": "5 h → 14–24 min", "label": "Vertex AI batch pipeline, SurgeGrowth" },
       { "value": "~463 s → 152 s", "label": "Bulk download fan-out, Powerplay" },
       { "value": "~7 → 2 days", "label": "Requirement-ticket turnaround, Powerplay" }
     ],
-    "resultsNote": "Real numbers only. Ranges stay ranges.",
     "results": [
       { "what": "Vertex AI batch pipeline", "where": "SurgeGrowth", "before": "5 h", "after": "14–24 min", "context": "~50% cost; one batch job instead of 13K" },
       { "what": "Bulk download, fan-out", "where": "Powerplay", "before": "~463 s", "after": "152 s", "context": "50 files / 13.8 GB" },

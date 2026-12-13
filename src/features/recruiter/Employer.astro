@@ -7,6 +7,8 @@ interface Props {
   employer: Work['employers'][number];
 }
 const { employer: e } = Astro.props;
+// "Since 23 Jun 2026" reads "since …" mid-line
+const dates = typeof e.dates === 'string' ? e.dates.replace(/^Since /, 'since ') : null;
 const featured = e.items.filter((i) => i.featured);
 const rest = e.items.filter((i) => !i.featured);
 ---
@@ -14,7 +16,7 @@ const rest = e.items.filter((i) => !i.featured);
 <article class="rx">
   <header class="rx-h">
     <h3 class="co-n">{e.logo === 'powerplay' && <PowerplayLogo />}<span>{e.name}</span></h3>
-    <p class="rx-role">{typeof e.pageRole === 'string' ? e.pageRole : <Tbc text={e.pageRole.tbc} />}{typeof e.dates !== 'string' && <Fragment> <Tbc text={e.dates.tbc} /></Fragment>}</p>
+    <p class="rx-role">{typeof e.pageRole === 'string' ? e.pageRole : <Tbc text={e.pageRole.tbc} />}{dates ? ` · ${dates}` : typeof e.dates !== 'string' && <Fragment> <Tbc text={e.dates.tbc} /></Fragment>}</p>
     <p class="rx-what">{e.pageWhat}</p>
   </header>
   <div class="rx-b">
@@ -23,7 +25,6 @@ const rest = e.items.filter((i) => !i.featured);
         featured.map((i) => (
           <li id={i.key}>
             <h4>{i.title}</h4>
-            {i.metric && <p class="rx-m">{i.metric}</p>}
             <p>{i.detail}{i.post && <Fragment> <a href={i.post}>Write-up <span aria-hidden="true">↗</span></a></Fragment>}</p>
           </li>
         ))

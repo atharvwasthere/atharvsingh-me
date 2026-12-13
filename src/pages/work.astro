@@ -21,10 +21,10 @@ const { page } = work;
 <BaseLayout {...site.seo.work} path="/work/" jsonld={workGraph()} bodyClass="pg pg-work" footer="work">
   <SubBar current="work" />
   <main id="main" class="wrap rw">
-    <RecruiterHeader kicker={page.kicker} person={site.person} links={site.links} />
+    <RecruiterHeader person={site.person} links={site.links} />
     <Numbers numbers={page.numbers} />
     <GithubYear calendar={githubCalendar} />
-    <Results note={page.resultsNote} results={page.results} />
+    <Results results={page.results} />
     <Experience employers={work.employers} />
     <Cases />
     <RecruiterProjects builds={projects.builds} />

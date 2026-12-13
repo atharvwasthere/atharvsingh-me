@@ -38,26 +38,24 @@
   "tools": [
     { "name": "Go", "paras": [
       "Go-based job processing and scheduling at SurgeGrowth: the job server and the job scheduler.",
-      "Fastlane, his network-benchmarking CLI, is Go too: cobra, lipgloss and bubbletea, with convergence stopping on the coefficient of variation and Prometheus output."
+      "Fastlane, his network-benchmarking CLI, is Go too."
     ] },
     { "name": "AWS", "paras": [
-      "The Drive bulk download service runs on it: Lambda, S3 multipart uploads, an SQS fan-out, and DynamoDB counters with a conditional per-chunk write in one TransactWriteItems.",
-      "InferScope encrypts with envelope keys held in AWS KMS."
+      "The Drive bulk download service runs on it: Lambda, S3 multipart uploads, an SQS fan-out, and DynamoDB counters with a conditional per-chunk write in one TransactWriteItems."
     ] },
     { "name": "Databases: MongoDB, DynamoDB, PostgreSQL, ClickHouse", "paras": [
       "MongoDB: turned default:create:indexes into a minimal release command and a quarterly sync report. ClickHouse: found a CTE re-materialised on every page of an export, then raised the page size 10× to collapse the scans.",
-      "DynamoDB holds the bulk download completion counters. Leader election at SurgeGrowth moved into the database: a unique partial index and ON CONFLICT."
+      "DynamoDB holds the bulk download completion counters."
     ] },
     { "name": "Python / FastAPI", "paras": [
-      "SurgeGrowth’s backend: soft delete through SQLAlchemy before_flush and do_orm_execute hooks, and a persistent httpx.AsyncClient that helped take the billing page from 4 s to under 1 s.",
-      "InferScope is a pip-installable SDK."
+      "SurgeGrowth’s backend: soft delete through SQLAlchemy before_flush and do_orm_execute hooks, and a persistent httpx.AsyncClient."
     ] },
     { "name": "AI / ML", "paras": [
       "Vertex AI Batch Prediction and Gemini for 50K+ ad videos; Sarvam Saaras v3 and Sarvam-30B for vernacular screening at a buildathon; InferScope for LLM observability.",
       "Learning inference itself from no ML background."
     ] },
     { "name": "TypeScript / React", "paras": [
-      "He started React-first. The billing page lost a three-step useEffect waterfall.",
+      "He started React-first.",
       "Now moving legacy file and image viewers onto a shared previewer at Powerplay."
     ] }
   ],

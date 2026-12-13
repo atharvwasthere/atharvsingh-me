@@ -103,8 +103,6 @@ export const llmsFullTxt = (): string =>
     '',
     '## Results',
     '',
-    work.page.resultsNote,
-    '',
     ...work.page.results.map((r) => `- ${r.what} (${r.where}): ${r.before ? `${r.before} → ` : ''}${r.after}; ${r.context}`),
     '',
     employers(true),

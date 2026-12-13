@@ -45,9 +45,7 @@ export const workSchema = z.object({
     items: z.array(workItem),
   })),
   page: z.object({
-    kicker: z.string(),
     numbers: z.array(z.object({ value: z.string(), label: z.string() })).length(3),
-    resultsNote: z.string(),
     results: z.array(z.object({ what: z.string(), where: z.string(), before: z.string().optional(), after: z.string(), context: z.string() })),
     skills: z.array(z.object({ label: z.string(), items: z.array(z.string()) })),
     skillsNote: orTbc(z.string()).optional(),

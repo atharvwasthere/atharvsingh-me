@@ -36,7 +36,6 @@
 .rx-items{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap)}
 .rx-items>li{padding:12px 0 16px;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
 .rx-items h4{font:700 1.0625rem/1.3 var(--sans)}
-.rx-m{margin-top:3px;font:400 1.1875rem/1.25 var(--serif);color:var(--accent);font-variation-settings:'ELSH' 25}
 .rx-items p:last-child{margin-top:6px;font-size:.9375rem;color:var(--ink-2)}
 .rx-items>li:target{background:linear-gradient(var(--paper-2),var(--paper-2)) -12px 0/calc(100% + 24px) 100% no-repeat}
 .rx-more{margin-top:8px}
