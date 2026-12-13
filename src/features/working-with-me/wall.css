@@ -34,7 +34,7 @@
 .wl-andromeda cite{display:block;margin-top:10px;font-size:11px;line-height:1;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:rgb(255 255 255 / 75%)}
 .wl-starship{background:#0B0A0E}
 .wl-starship img{filter:brightness(.8) saturate(.9)}
-.wl-v{position:absolute;left:22px;top:22px;bottom:22px;z-index:2;display:flex;flex-direction:column;justify-content:space-between;font:400 22px/1 var(--serif);color:#fff}
+.wl-v{position:absolute;left:22px;right:22px;bottom:22px;z-index:2;display:flex;justify-content:space-between;font:400 clamp(1.4rem,1rem + 1vw,2rem)/1 var(--serif);color:#fff;text-shadow:0 1px 10px rgb(0 0 0 / 55%)}
 
 /* 00: the wallpaper */
 .wl-fafo{display:grid;grid-template-columns:1.1fr .9fr;background:#0B0908;color:var(--n-ink)}
@@ -74,21 +74,22 @@
 .wl-gita dl{margin-top:12px}
 
 /* who I'm trying to live up to */
-.wl-ppl{padding:26px;background:var(--paper);color:var(--ink)}
+.wl-ppl{grid-column:1/-1;padding:26px;background:var(--paper);color:var(--ink)}
 .wl-ppl h2{margin-bottom:16px;font-size:12px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .wl-ppl ul{margin:0;padding:0;list-style:none;font:400 clamp(1.4rem,1rem + .8vw,1.8rem)/1.35 var(--serif);letter-spacing:-.01em}
-.wl-ppl li{padding:4px 0;border-bottom:1px solid var(--rule)}
+.wl-ppl ul{columns:2 320px;column-gap:48px}
+.wl-ppl li{break-inside:avoid;padding:4px 0;border-bottom:1px solid var(--rule)}
 
 .wl-credits{margin:0;padding:40px clamp(20px,6vw,96px) 60px;background:var(--wl-night);color:var(--n-2);font-size:13px;line-height:1.5;text-transform:none}
 
-@media (max-width:1100px){.wl{grid-template-columns:repeat(2,minmax(0,1fr))}.wl-t.w3{grid-column:span 2}}
+@media (max-width:1100px){.wl{grid-template-columns:repeat(2,minmax(0,1fr))}.wl-t.w3,.wl-b:nth-last-child(2){grid-column:span 2}}
 @media (max-width:900px){.wl-fafo{grid-template-columns:1fr}}
 @media (max-width:640px){
  .wh{height:calc(100svh - 53px)}
  .wh-img{object-position:50% 100%}
  .wh h1{font-size:clamp(2.6rem,1.2rem + 5.4vw,7rem);max-width:13ch}
  .wl{grid-template-columns:minmax(0,1fr)}
- .wl-t.w2,.wl-t.w3{grid-column:auto}.wl-t.h2{grid-row:auto}
+ .wl-t.w2,.wl-t.w3,.wl-b:nth-last-child(2){grid-column:auto}.wl-t.h2{grid-row:auto}
  .wl-img{min-height:340px}
  .wl-gita{grid-template-columns:1fr}
 }
