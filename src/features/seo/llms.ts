@@ -1,4 +1,5 @@
 import { howIWork, isTbc, papers, projects, site, work, writing } from '@/content';
+import { mediaUrl } from '@/shared/media';
 
 const ORIGIN = site.links.site;
 const url = (path: string) => `${ORIGIN}${path}`;
@@ -71,7 +72,7 @@ const links = () =>
     `- Blog: ${site.links.blog}`,
     ...(['linkedin', 'email', 'resume'] as const).flatMap((k) => {
       const value = site.links[k];
-      return isTbc(value) ? [] : [`- ${k}: ${value}`];
+      return isTbc(value) ? [] : [`- ${k}: ${k === 'resume' ? mediaUrl(value) : value}`];
     }),
   );
 

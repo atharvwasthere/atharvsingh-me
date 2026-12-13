@@ -17,7 +17,7 @@ export const siteSchema = z.object({
     name: z.string(), short: z.string(), city: z.string(), home: z.string(), role: z.string(),
     employer: z.string(), since: z.string(), description: z.string(),
   }),
-  links: z.object({ site: url, blog: url, github: url, email: orTbc(z.email()), linkedin: orTbc(url), resume: orTbc(href) }),
+  links: z.object({ site: url, blog: url, github: url, email: orTbc(z.email()), linkedin: orTbc(url), resume: orTbc(z.string().regex(/^resume\/[\w.-]+\.pdf$/)) }),
   blog: z.object({ name: z.string(), tagline: z.string() }),
   knowsAbout: z.array(z.string()),
   alumniOf: z.string(),
@@ -84,7 +84,6 @@ export const howIWorkSchema = z.object({
   wall: z.object({
     hero: z.object({ title: z.string(), titleRest: z.string(), image: wallImage, phone: wallImage.omit({ alt: true }) }),
     tiles: z.array(wallTile).min(1),
-    credits: z.string(),
   }),
   page: z.object({
     title: z.string(), lede: z.string(),

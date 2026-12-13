@@ -1,6 +1,7 @@
 ---
 import Photo from '@/features/photos/Photo.astro';
 import Tbc from '@/shared/Tbc.astro';
+import { mediaUrl } from '@/shared/media';
 import type { Site } from '@/content/schema';
 
 interface Props {
@@ -21,7 +22,7 @@ const { resume, linkedin, email } = links;
     <Photo id="ddbf37fb" where="work/header" sizes="(max-width:640px) 28vw, 21vw" eager style="object-position:50% 30%" />
   </figure>
   <ul class="rw-links">
-    <li>{typeof resume === 'string' ? <a href={resume}>Resume</a> : <Tbc text={resume.tbc} />}</li>
+    <li>{typeof resume === 'string' ? <a href={mediaUrl(resume)}>Resume</a> : <Tbc text={resume.tbc} />}</li>
     <li><a href={links.github}>GitHub</a></li>
     <li>{typeof linkedin === 'string' ? <a href={linkedin}>LinkedIn</a> : <Tbc text={linkedin.tbc} />}</li>
     <li>{typeof email === 'string' ? <a href={`mailto:${email}`}>Email</a> : <Tbc text={email.tbc} />}</li>

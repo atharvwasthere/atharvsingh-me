@@ -15,6 +15,7 @@
     "media:photos": "node tools/media/link-local.mjs --photos",
     "media:ingest": "node tools/media/ingest.mjs",
     "media:upload": "node tools/media/ingest.mjs --upload",
+    "resume:upload": "npx -y wrangler@4 r2 object put portfolio-assets/resume/atharv-singh-resume.pdf --file .media/resume/atharv-singh-resume.pdf --content-type application/pdf --cache-control 'public, max-age=300' --remote",
     "deploy": "PUBLIC_MEDIA_BASE=https://cdn.atharvsingh.me astro build && npx -y wrangler@4 deploy"
   },
   "dependencies": {

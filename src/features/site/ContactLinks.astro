@@ -1,6 +1,7 @@
 ---
 import Tbc from '@/shared/Tbc.astro';
 import { isTbc, site } from '@/content';
+import { mediaUrl } from '@/shared/media';
 
 interface Props {
   class: string;
@@ -17,7 +18,7 @@ const labels = ['Email', 'LinkedIn', 'Resume'];
   <li><a href={links.blog}>{blog.name}{arrows && <span aria-hidden="true">↗</span>}</a></li>
   {
     pending.map((value, i) => (
-      <li>{isTbc(value) ? <Tbc text={value.tbc} /> : <a href={i === 0 ? `mailto:${value}` : value}>{labels[i]}</a>}</li>
+      <li>{isTbc(value) ? <Tbc text={value.tbc} /> : <a href={i === 0 ? `mailto:${value}` : i === 2 ? mediaUrl(value) : value}>{labels[i]}</a>}</li>
     ))
   }
 </ul>
