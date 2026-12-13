@@ -107,7 +107,6 @@ export const llmsFullTxt = (): string =>
     '',
     employers(true),
     '',
-    // the skills list is still unconfirmed; it joins once skillsNote is no longer tbc
     ...(isTbc(work.page.skillsNote) ? [] : ['## Skills', '', ...work.page.skills.map((s) => `- ${s.label}: ${s.items.join(', ')}`), '']),
     '## Education',
     '',

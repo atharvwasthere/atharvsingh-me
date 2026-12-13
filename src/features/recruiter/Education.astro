@@ -11,5 +11,5 @@ const { education: ed } = Astro.props;
 
 <section class="rw-sec rw-split" aria-labelledby="e-h">
   <h2 id="e-h">Education</h2>
-  <p class="re"><b class="co-n"><img class="co-logo co-logo-i" src={vit} width="144" height="152" alt="" /><span>{ed.school}</span></b>{` · ${ed.years} · CGPA ${ed.cgpa} `}{typeof ed.degree === 'string' ? ed.degree : <Tbc text={ed.degree.tbc} />}</p>
+  <p class="re"><b class="co-n"><img class="co-logo co-logo-i" src={vit} width="144" height="152" alt="" /><span>{ed.school}</span></b>{` · ${ed.years} · CGPA ${ed.cgpa} · `}{typeof ed.degree === 'string' ? ed.degree : <Tbc text={ed.degree.tbc} />}</p>
 </section>

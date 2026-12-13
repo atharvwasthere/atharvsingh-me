@@ -206,15 +206,15 @@
 .al-axis span{position:absolute;left:var(--x);transform:translateX(-50%);white-space:nowrap}
 .al-axis span:first-child{transform:none}
 .al-axis span:last-child{transform:translateX(-100%)}
-.al-lanes{position:relative;margin-left:7rem;margin-top:6px;border-left:1.5px solid var(--ink)}
-.al-win{position:absolute;top:-4px;bottom:-30px;left:0;width:85.7%}
+.al-lanes{position:relative;margin-left:7rem;margin-top:6px;padding-bottom:26px;border-left:1.5px solid var(--ink)}
+.al-win{position:absolute;top:-4px;bottom:0;left:0;width:85.7%}
 /* fill scales and edge slides, so the window narrows to .71% (5 ms of 700) on transform alone */
 .al-win::before,.al-win::after{content:"";position:absolute;inset:0;transform-origin:0 0;transition:transform 250ms cubic-bezier(.23,1,.32,1)}
 .al-win::before{background:linear-gradient(90deg,rgba(194,69,45,.08) 0 83.3%,rgba(194,69,45,.16) 83.3%)}
 .al-win::after{border-right:2px solid var(--orange)}
 .cs-al[data-v="db"] .al-win::before{transform:scaleX(.0083)}
 .cs-al[data-v="db"] .al-win::after{transform:translateX(calc(max(.83%,3px) - 100%))}
-.al-wl{position:absolute;right:6px;bottom:7px;font:700 .8125rem/1 var(--sans);color:var(--accent);white-space:nowrap;z-index:1}
+.al-wl{position:absolute;right:6px;bottom:6px;font:700 .8125rem/1 var(--sans);color:var(--accent);white-space:nowrap;z-index:1}
 .cs-al[data-v="db"] .al-wl{right:auto;left:10px}
 .cs-al[data-v="db"] .al-wl::after{content:" ~5 ms"}
 .cs-al[data-v="app"] .al-wl::after{content:" 500–700 ms"}

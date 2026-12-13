@@ -70,7 +70,7 @@
       "when": "Previously",
       "role": "Internship",
       "dates": "19 Nov 2025 – 31 May 2026",
-      "pageRole": { "tbc": "Intern (title tbc)" },
+      "pageRole": "SDE Intern",
       "pageWhat": "Internship. 239 branches, 1,614 commits (his retrospective).",
       "homeBullets": [
         { "text": "A credit ledger." },
@@ -129,11 +129,12 @@
       { "what": "Production bug turnaround", "where": "SurgeGrowth", "after": "< 30 min", "context": "report → deploy, consistently" }
     ],
     "skills": [
-      { "label": "Languages", "items": ["Go", "Python", "TypeScript"] },
-      { "label": "Infra & data", "items": ["AWS (Lambda, SQS, S3, DynamoDB)", "GCP (Vertex AI, Pub/Sub)", "MongoDB", "PostgreSQL", "ClickHouse", "Redis"] },
-      { "label": "Frontend", "items": ["React", "TanStack Start"] }
+      { "label": "Languages", "items": ["Python", "Go", "TypeScript", "JavaScript", "C/C++"] },
+      { "label": "Frameworks", "items": ["FastAPI", "Express", "React"] },
+      { "label": "Databases", "items": ["PostgreSQL", "MySQL", "MongoDB", "ClickHouse", "Redis", "DynamoDB"] },
+      { "label": "Messaging", "items": ["Redis Streams", "SQS", "GCP Pub/Sub"] },
+      { "label": "Cloud & DevOps", "items": ["AWS (Lambda, S3, SQS, EC2, Bedrock)", "GCP (Cloud Run, Pub/Sub, Vertex AI)", "Docker", "Kubernetes (k3s)", "Linux", "CI/CD"] }
     ],
-    "skillsNote": { "tbc": "list to confirm: TypeScript, React, TanStack and PostgreSQL are inferred from the work" },
-    "education": { "school": "VIT", "logo": "vit", "years": "2022–2026", "cgpa": "8.52", "degree": { "tbc": "B.Tech CSE (confirm wording)" } }
+    "education": { "school": "VIT", "logo": "vit", "years": "2022–2026", "cgpa": "8.52", "degree": "B.Tech CSE" }
   }
 }
