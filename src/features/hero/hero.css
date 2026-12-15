@@ -15,6 +15,10 @@
 .hero-film picture{display:contents}
 .hero-film img,.hero-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--h-pos,50% 50%)}
 .hero-film video{opacity:0;transition:opacity 400ms cubic-bezier(.23,1,.32,1)}
+/* a 32px copy of the poster, blurred, paints with the CSS; the sharp poster fades in over it */
+.hero-film::before{content:"";position:absolute;inset:-48px;background:url(data:image/webp;base64,UklGRggBAABXRUJQVlA4IPwAAABwBgCdASogABIAPrVIoUunI6MhsBgIAOAWiWQAsRts1oBpgaTtpQiP4+SghtXLcvEBhhLECsRZjNtR5gAA/vffWchi9UcW2LuSX+kjlrJxitG70xlT8oaQk8tC4a5QykdolZfOaM3ds7mscE3tLSZZs1UAY59dOaBtWC9SMdjto9tXj2rkpI/NMhioeX/mOuN+qiTUt7srFA6NBxzaxIRVx4Tia5dSn4Y9Tfw6MZsrDcKwU6uZYrqdq25kbDfHPcwQdqLVym5eY7ZXw3l+j3NlE1atFHURuObVRTQarQzlu4ofwUidoppAk9wOtHCc0fArvVO1+tZ1AMtAAAA=) var(--h-pos,50% 50%)/cover;filter:blur(28px)}
+@media (max-width:900px){.hero-film::before{background-image:url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBACdASoQABIAPrVKnkmnJCKhMAgA4BaJZACdMoRwACh5fXKeHEiJHIAA8ojx98U018qgZW2yxivwUM6pbs5aqX1LDiE11eU7ev4S0/Nd0nmHl6cLFcp1GLnOqSvIoDwuvZXaJ80/0MLnbRPbYbflx8PxdwybfT2aeGnPeYK1skgAAAA=)}}
+@media (scripting:enabled){.hero-film img:not(.in){opacity:0}.hero-film img{transition:opacity 400ms cubic-bezier(.23,1,.32,1)}}
 .hero.is-playing .hero-film video{opacity:1}
 .hero-film::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* white treatment: a soft, shapeless scrim over the sky only (no card) */

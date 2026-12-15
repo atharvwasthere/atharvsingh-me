@@ -108,10 +108,13 @@ const film = (hero: HTMLElement) => {
     { threshold: 0.05 },
   ).observe(hero);
 
-  const later = () =>
-    'requestIdleCallback' in window ? requestIdleCallback(attach, { timeout: 1500 }) : setTimeout(attach, 600);
-  if (document.readyState === 'complete') later();
-  else addEventListener('load', later);
+  // the video waits only for the poster, so the two never compete for bandwidth
+  const poster = $<HTMLImageElement>('img', hero);
+  if (!poster || poster.complete) attach();
+  else {
+    poster.addEventListener('load', attach, { once: true });
+    addEventListener('load', attach, { once: true });
+  }
 };
 
 const slowNote = (hero: HTMLElement) => {
