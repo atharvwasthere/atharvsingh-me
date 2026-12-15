@@ -91,17 +91,49 @@
  .rs div{grid-template-columns:1fr;gap:0}
 }
 @media print{
- .pg-work{background:#fff;color:#000;font-size:10pt;line-height:1.4}
- .rw-ph,#print,.rw-more{display:none!important}
+ @page{margin:16mm 16mm 18mm;@bottom-left{content:"Atharv Singh · atharvsingh.me/work";font:8pt sans-serif;color:#777}@bottom-right{content:counter(page) " / " counter(pages);font:8pt sans-serif;color:#777}}
+ .pg-work{background:#fff;color:#000;font-size:11pt;line-height:1.5}
+ .rw-ph,#print,.rw-more,.rw-nums,.gh-box,.gh-head a,.rw-links li:has(>a[href$=".pdf"]),.rw-links li:has(#print){display:none!important}
  .pg-work *{color:#000!important}
- .rw-top{padding-top:0}
+ /* the PDF keeps links clickable: they read as quiet underlines, and the contact row spells out each address */
+ .rw a{text-decoration:underline;text-decoration-thickness:.5pt;text-underline-offset:2pt}
+ .rw-top{padding-top:0;display:block}
  .rw-id h1{font-size:30pt}
- .rw-nums ul{grid-template-columns:repeat(3,1fr)}
- .rx-items{grid-template-columns:1fr 1fr}
+ .rw-role{max-width:none;margin-top:4pt}
+ .rw-sum{max-width:60ch;font-size:11pt}
+ .rw-links{margin-top:10pt;gap:0 16pt;font-weight:400;font-size:9.5pt}
+ .rw-links a{min-height:0}
+ .rw-links a[data-p]{font-size:0}
+ .rw-links a[data-p]::after{content:attr(data-p);font-size:9.5pt}
+ .gh{margin-top:14pt}
+ .gh h2{font-size:11pt}
+ .rw-sec{margin-top:22pt}
+ .rw-sec>h2,.rx-h,.rx-items h4,.rx-more summary{break-after:avoid}
+ .res tr,.rx-items>li,.rx-more li,.re{break-inside:avoid}
+ .res th,.res td{padding:7pt 12pt 7pt 0}
+ .res .n{font-size:12pt}
+ /* one sheet per part: results, each employer, then projects with skills and education */
+ [aria-labelledby="x-h"],.rx+.rx,[aria-labelledby="p-h"]{break-before:page}
+ [aria-labelledby="x-h"],[aria-labelledby="p-h"]{margin-top:0}
+ .rx,.rx-b{display:block}
+ .rx{margin-top:12pt;padding-top:14pt}
+ .rx+.rx{margin-top:0;border-top:0;padding-top:0}
+ .rx-h h3{font-size:24pt}
+ .rx-role{margin-top:6pt}
+ .rx-what{margin-top:6pt;max-width:70ch}
+ .rx-items{grid-template-columns:1fr;margin-top:14pt}
+ .rx-items>li{padding:10pt 0 12pt;max-width:72ch}
+ .rx-items h4{font-size:12pt}
+ .rx-items p:last-child{font-size:11pt;margin-top:4pt}
+ /* paper can't open a <details>: its items print as a list under a plain heading */
  details.rx-more>*{display:block}
- .rw-sec,.rw-nums{margin-top:14pt}
- .rx,.rx-items>li,.rw-nums li,.res tr{break-inside:avoid}
- .rw a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em}
+ .rx-more{margin-top:16pt}
+ .rx-more summary{min-height:0;margin-bottom:8pt;font-size:0;list-style:none}
+ .rx-more summary::-webkit-details-marker{display:none}
+ .rx-more summary::after{content:attr(data-print);font:700 8.5pt/1.3 sans-serif;letter-spacing:.09em;text-transform:uppercase}
+ .rx-more ul{font-size:10.5pt;max-width:78ch}
+ .rx-more li+li{margin-top:8pt}
+ .rw-split{padding-top:14pt}
 }
 .cases>h2{margin-bottom:6px}
 .cs{margin-top:clamp(28px,3vw,44px);padding-top:clamp(22px,2.4vw,32px);border-top:2px solid var(--ink);scroll-margin-top:16px}
@@ -280,7 +312,6 @@
 .gh-grid{display:block;max-width:none;height:auto;direction:ltr;font:400 10px var(--sans);fill:var(--ink-3)}
 .gh-0{fill:#ECE4D6}.gh-1{fill:#EBC3B3}.gh-2{fill:#DD9177}.gh-3{fill:#C9603F}.gh-4{fill:#8E2E1B}
 .gh-f{fill:none;stroke:#ECE4D6}
-.gh-note{margin-top:6px;font-size:.8125rem;color:var(--ink-3)}
 .gh-pn{left:0;top:0;padding:3px 8px 4px;border-radius:3px;background:var(--bright);box-shadow:0 0 0 1px var(--rule);line-height:1.05;text-align:center}
 .gh-pn.on{opacity:1;transform:translate(-50%,10px) rotate(-3deg);transition-duration:.2s}
 .gh-dot{display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:currentColor;vertical-align:middle}

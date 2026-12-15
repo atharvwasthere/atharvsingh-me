@@ -33,7 +33,7 @@ const rest = e.items.filter((i) => !i.featured);
     {
       rest.length > 0 && (
         <details class="rx-more">
-          <summary>{`${rest.length} more at ${e.name}`}</summary>
+          <summary data-print={`Also at ${e.name}`}>{`${rest.length} more at ${e.name}`}</summary>
           <ul>
             {rest.map((i) => (
               <li id={i.key}><b>{i.title}</b>{i.metric ? ` · ${i.metric}. ${i.detail}` : `. ${i.detail}`}</li>

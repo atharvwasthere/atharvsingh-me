@@ -10,6 +10,8 @@ interface Props {
 }
 const { person, links } = Astro.props;
 const { resume, linkedin, email } = links;
+// print shows where a link goes: the address without its scheme
+const bare = (href: string) => href.replace(/^(https?:\/\/(www\.)?|mailto:)/, '').replace(/\/$/, '');
 ---
 
 <header class="rw-top">
@@ -23,10 +25,10 @@ const { resume, linkedin, email } = links;
   </figure>
   <ul class="rw-links">
     <li>{typeof resume === 'string' ? <a href={mediaUrl(resume)}>Resume</a> : <Tbc text={resume.tbc} />}</li>
-    <li><a href={links.github}>GitHub</a></li>
-    <li>{typeof linkedin === 'string' ? <a href={linkedin}>LinkedIn</a> : <Tbc text={linkedin.tbc} />}</li>
-    <li>{typeof email === 'string' ? <a href={`mailto:${email}`}>Email</a> : <Tbc text={email.tbc} />}</li>
-    <li><a href={links.blog}>Blog</a></li>
+    <li><a href={links.github} data-p={bare(links.github)}>GitHub</a></li>
+    <li>{typeof linkedin === 'string' ? <a href={linkedin} data-p={bare(linkedin)}>LinkedIn</a> : <Tbc text={linkedin.tbc} />}</li>
+    <li>{typeof email === 'string' ? <a href={`mailto:${email}`} data-p={email}>Email</a> : <Tbc text={email.tbc} />}</li>
+    <li><a href={links.blog} data-p={bare(links.blog)}>Blog</a></li>
     <li><button class="btn-s" type="button" id="print" data-island="print-page" data-on="load">Print this page</button></li>
   </ul>
 </header>
