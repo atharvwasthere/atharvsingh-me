@@ -16,7 +16,7 @@
     "media:ingest": "node tools/media/ingest.mjs",
     "media:upload": "node tools/media/ingest.mjs --upload",
     "resume:upload": "npx -y wrangler@4 r2 object put portfolio-assets/resume/atharv-singh-resume.pdf --file .media/resume/atharv-singh-resume.pdf --content-type application/pdf --cache-control 'public, max-age=300' --remote",
-    "deploy": "GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token 2>/dev/null)} PUBLIC_MEDIA_BASE=https://cdn.atharvsingh.me astro build && npx -y wrangler@4 deploy"
+    "deploy": "PUBLIC_MEDIA_BASE=https://cdn.atharvsingh.me astro build && npx -y wrangler@4 deploy"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.5",
