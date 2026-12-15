@@ -8,7 +8,8 @@ interface Props {
   site: Site;
 }
 const { site } = Astro.props;
-const poster = (name: string) => mediaUrl(`video/${name}.webp`);
+// ?v=3: the clean (no watermark) film replaced files first served as immutable
+const poster = (name: string) => `${mediaUrl(`video/${name}.webp`)}?v=3`;
 const wide = [800, 1280, 1920].map((w) => `${poster(`poster-${w}`)} ${w}w`).join(', ');
 const phone = [480, 640, 960].map((w) => `${poster(`poster-m-${w}`)} ${w}w`).join(', ');
 const nav = [

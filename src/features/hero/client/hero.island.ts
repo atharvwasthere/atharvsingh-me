@@ -72,7 +72,7 @@ const film = (hero: HTMLElement) => {
     const size = innerWidth <= 900 ? 'm' : innerWidth < 1200 ? '720' : '1080';
     for (const [ext, type] of TYPES) {
       const source = document.createElement('source');
-      source.src = `${base}gg-${size}.${ext}`;
+      source.src = `${base}gg-${size}.${ext}?v=3`;
       source.type = type;
       video.appendChild(source);
     }

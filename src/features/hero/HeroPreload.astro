@@ -2,14 +2,14 @@
 import { mediaUrl } from '@/shared/media';
 
 const set = (prefix: string, widths: number[]) =>
-  widths.map((w) => `${mediaUrl(`video/${prefix}-${w}.webp`)} ${w}w`).join(', ');
+  widths.map((w) => `${mediaUrl(`video/${prefix}-${w}.webp`)}?v=3 ${w}w`).join(', ');
 ---
 
 <link
   rel="preload"
   as="image"
   media="(min-width:901px)"
-  href={mediaUrl('video/poster-1280.webp')}
+  href={`${mediaUrl('video/poster-1280.webp')}?v=3`}
   imagesrcset={set('poster', [800, 1280, 1920])}
   imagesizes="100vw"
   fetchpriority="high"
@@ -18,7 +18,7 @@ const set = (prefix: string, widths: number[]) =>
   rel="preload"
   as="image"
   media="(max-width:900px)"
-  href={mediaUrl('video/poster-m-640.webp')}
+  href={`${mediaUrl('video/poster-m-640.webp')}?v=3`}
   imagesrcset={set('poster-m', [480, 640, 960])}
   imagesizes="90vh"
   fetchpriority="high"
