@@ -87,10 +87,11 @@
  .wl-stamp{padding:16px}
  .wl-b,.wl-gita{min-height:0}
  .wl-b .wl-fig{max-width:200px}
- .wl-note{font-size:24px;line-height:1.05;max-width:calc(100% - 20px)}
+ /* phones write with the hero's pen (Nanum Pen Script): Damselfly's loops blur at this size */
+ .wl-note{font:400 28px/1 var(--hand);max-width:calc(100% - 20px)}
  .wl-img figcaption{left:10px;right:10px;bottom:10px;font-size:11px}
  .wl-andromeda blockquote{inset:auto 12px 12px;font-size:1.15rem}
  .wl-gita{grid-template-columns:1fr}
  /* on a half-width picture the pen note gets lost in the photo, so it sits on a scrap of paper, inked heavier */
- .wl .wl-note{padding:3px 8px 5px;background:#F4EFE6;color:var(--wl-pen);text-shadow:none;-webkit-text-stroke:.8px currentColor;box-shadow:0 2px 6px rgb(0 0 0 / 25%)}
+ .wl .wl-note{padding:3px 8px 5px;background:#F4EFE6;color:var(--wl-pen);text-shadow:none;-webkit-text-stroke:.4px currentColor;box-shadow:0 2px 6px rgb(0 0 0 / 25%)}
 }
