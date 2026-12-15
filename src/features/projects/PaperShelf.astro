@@ -9,6 +9,12 @@ interface Props {
   note: Papers['note'];
 }
 const { lede, papers, note } = Astro.props;
+// the destination a paper link opens, named in place of an arrow
+const dest = (url: string) => {
+  if (url.endsWith('.pdf')) return 'pdf';
+  const [tld = '', name = ''] = new URL(url).hostname.split('.').reverse();
+  return tld.length > 3 ? tld : name;
+};
 const groups = byStatus(papers);
 const open = DEFAULT_DRAWER;
 const data = JSON.stringify(titles(groups)).replace(/</g, '\\u003c');
@@ -32,7 +38,7 @@ const data = JSON.stringify(titles(groups)).replace(/</g, '\\u003c');
           <div class="ps-list" data-s={s} hidden={s !== open}>
             <h4 class="sr">{NAME[s]}</h4>
             {groups[s].length > 0 ? (
-              <ol>{groups[s].map((p) => <li><a href={p.url}>{p.title} <span aria-hidden="true">↗</span></a><span class="ps-v">{p.venue}</span></li>)}</ol>
+              <ol>{groups[s].map((p) => <li><a href={p.url}>{p.title}</a><span class="ps-v">{p.venue} <span class="lk-tag">{dest(p.url)}</span></span></li>)}</ol>
             ) : (
               <p class="ps-empty">Nothing here yet.</p>
             )}

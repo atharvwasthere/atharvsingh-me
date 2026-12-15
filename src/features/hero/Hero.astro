@@ -50,7 +50,7 @@ const nav = [
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="hero-nav">Menu</button>
     <nav class="hero-nav" id="hero-nav" aria-label="Main">
       {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-      <a class="rec" href="/work/">For recruiters <span aria-hidden="true">→</span></a>
+      <a class="rec" href="/work/">For recruiters</a>
     </nav>
     <div class="hero-copy">
       <h1 class="sr">{site.person.name}</h1>
@@ -90,7 +90,7 @@ const nav = [
                           this page took <b data-ms>…</b> ms to reach you
                         </span>
                         <a class="sl-how" href="/req/?live">
-                          how? <span aria-hidden="true">↗</span>
+                          how? <span aria-hidden="true">→</span>
                         </a>
                       </span>
                     </span>
@@ -98,7 +98,7 @@ const nav = [
                 })}
               </p>
               <a class="cta" href={p.cta.href}>
-                <span class="cta-t">{p.cta.label}</span> <span aria-hidden="true">{p.cta.arrow}</span>
+                <span class="cta-t">{p.cta.label}</span>{p.cta.arrow && <span aria-hidden="true">{p.cta.arrow}</span>}
               </a>
             </div>
           ))

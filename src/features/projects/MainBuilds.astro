@@ -21,7 +21,7 @@ const { builds, more } = Astro.props;
           {b.facts.length > 0 && (
             <ul>{b.facts.map((f) => <li>{f.text}{f.link && <a href={f.link.href}>{f.link.label}</a>}</li>)}</ul>
           )}
-          <p class="pe-l">{'tbc' in b.link ? <Tbc text={b.link.tbc} /> : <a href={b.link.href}>{b.link.label} <span aria-hidden="true">↗</span></a>}</p>
+          <p class="pe-l">{'tbc' in b.link ? <Tbc text={b.link.tbc} /> : <a href={b.link.href}>{b.link.label}<span class="ext" aria-hidden="true">↗</span></a>}</p>
         </article>
       ))
     }

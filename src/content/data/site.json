@@ -39,7 +39,7 @@
         { "t": "slow", "em": true, "note": "load" },
         { "t": "." }
       ],
-      "cta": { "label": "What I’m up to", "href": "#week", "arrow": "↓" }
+      "cta": { "label": "What I’m up to", "href": "#week" }
     },
     {
       "id": "recruiters",
@@ -51,7 +51,7 @@
         { "t": "5-hour Vertex AI pipeline became 14–24 minutes", "em": true },
         { "t": ". Go, Python, AWS, GCP." }
       ],
-      "cta": { "label": "The 60-second version", "href": "/work/", "arrow": "→" }
+      "cta": { "label": "The 60-second version", "href": "/work/" }
     },
     {
       "id": "pm",
@@ -74,7 +74,7 @@
         { "t": "that dip is worth buying", "em": true },
         { "t": "." }
       ],
-      "cta": { "label": "What I’m into right now", "href": "#curiosities", "arrow": "→" }
+      "cta": { "label": "What I’m into right now", "href": "#curiosities" }
     },
     {
       "id": "designers",
@@ -86,7 +86,7 @@
         { "t": "a lot of rounds", "em": true },
         { "t": " before any code." }
       ],
-      "cta": { "label": "Things I’ve built", "href": "#work", "arrow": "→" }
+      "cta": { "label": "Things I’ve built", "href": "#work" }
     }
   ],
   "seo": {

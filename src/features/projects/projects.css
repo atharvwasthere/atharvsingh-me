@@ -62,8 +62,7 @@
 .ps-list{margin-top:10px}
 .ps-list ol{counter-reset:p}
 .ps-list li{padding:10px 0;border-bottom:1px solid var(--rule)}
-.ps-list a{display:block;font:400 1.0625rem/1.3 var(--serif);color:var(--ink);text-decoration:none}
-.ps-list a:hover{text-decoration:underline}
+.ps-list a{display:block;font:400 1.0625rem/1.3 var(--serif);color:var(--ink)}
 .ps-v{display:block;margin-top:3px;font-size:.8125rem;color:var(--ink-3)}
 .ps-empty{font-size:.9375rem;color:var(--ink-3);padding:10px 0}
 .ps-note{margin-top:14px;font-size:.8125rem;color:var(--ink-3)}

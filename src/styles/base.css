@@ -20,10 +20,15 @@ h1,h2,h3,h4,p,ul,ol,figure,dl,dd{margin:0}
 ul,ol{padding:0;list-style:none}
 img,svg,video,canvas{display:block;max-width:100%}
 img{height:auto}
-a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
+/* every text link is underlined at rest; buttons, the nav and the footer links set their own */
+a{color:inherit;text-decoration:underline 1px color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:.22em;text-decoration-skip-ink:auto}
+a:is(:hover,:focus-visible){text-decoration-color:currentColor}
 /* arrows never carry the link's underline: an inline-block takes none from its parent */
 a>[aria-hidden="true"]{display:inline-block;text-decoration:none}
+/* ↗ marks only links that leave the site */
+.ext{font-size:.72em;vertical-align:.32em;margin-left:.12em;color:color-mix(in srgb,currentColor 55%,transparent)}
+/* where a list row links out, a tiny tag names the destination */
+.lk-tag{font:500 .6875rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em;text-transform:lowercase}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
 button{font:inherit;color:inherit}
 summary{cursor:pointer}

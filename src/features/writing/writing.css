@@ -7,8 +7,9 @@
 .wr-list{margin-top:clamp(36px,4.5vw,64px);border-bottom:1px solid rgba(247,240,228,.4)}
 .wr-list a{display:grid;grid-template-columns:minmax(0,1fr) 9rem;gap:24px;align-items:baseline;padding:18px 0;border-top:1px solid rgba(247,240,228,.4);text-decoration:none}
 .wr-t{font:400 clamp(1.45rem,1rem + 2vw,2.9rem)/1.08 var(--serif);letter-spacing:-.02em;font-variation-settings:'ELSH' 0}
-.wr-list a:hover .wr-t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
-.wr-list time{font-size:.9375rem;text-align:right;color:var(--on-rust-2);font-variant-numeric:tabular-nums}
+.wr-t{text-decoration:underline 1px color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:.14em;text-decoration-skip-ink:auto}
+.wr-list a:is(:hover,:focus-visible) .wr-t{text-decoration-color:currentColor}
+.wr-m{font-size:.9375rem;text-align:right;color:var(--on-rust-2);font-variant-numeric:tabular-nums}
 .wr-series{margin-top:clamp(44px,5vw,72px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start}
 .wr-s{grid-column:1/-1}
 .wr-s h3{font:400 clamp(1.35rem,1.15rem + .8vw,1.9rem)/1.15 var(--serif);max-width:30ch}
@@ -25,7 +26,7 @@
 @media (max-width:599px){
  .writing{padding-block:48px}
  .wr-list a{grid-template-columns:1fr;gap:4px;padding:14px 0}
- .wr-list time{text-align:left;order:-1}
+ .wr-m{text-align:left;order:-1}
  .wr-s ol{columns:1}
  .wr-s li{padding:5px 0;font-size:.9375rem}
 }

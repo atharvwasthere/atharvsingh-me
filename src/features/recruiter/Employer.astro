@@ -25,7 +25,7 @@ const rest = e.items.filter((i) => !i.featured);
         featured.map((i) => (
           <li id={i.key}>
             <h4>{i.title}</h4>
-            <p>{i.detail}{i.post && <Fragment> <a href={i.post}>Write-up <span aria-hidden="true">↗</span></a></Fragment>}</p>
+            <p>{i.detail}{i.post && <Fragment> <a href={i.post}>Write-up<span class="ext" aria-hidden="true">↗</span></a></Fragment>}</p>
           </li>
         ))
       }

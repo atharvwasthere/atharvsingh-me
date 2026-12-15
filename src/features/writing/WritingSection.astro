@@ -29,7 +29,7 @@ const pretty = (iso: string) => {
           <li>
             <a href={post.href}>
               <span class="wr-t">{post.title}</span>
-              <time datetime={post.date}>{pretty(post.date)}</time>
+              <span class="wr-m"><time datetime={post.date}>{pretty(post.date)}</time> <span class="lk-tag">blog</span></span>
             </a>
           </li>
         ))
@@ -46,7 +46,7 @@ const pretty = (iso: string) => {
       </div>
     </div>
     <p class="wr-go">
-      <a class="go" href={blogUrl}>All posts on {blog.name} <span aria-hidden="true">↗</span></a>
+      <a class="go" href={blogUrl}>All posts on {blog.name}<span class="ext" aria-hidden="true">↗</span></a>
     </p>
   </div>
 </section>
