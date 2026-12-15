@@ -71,12 +71,15 @@ export const mount = (root: HTMLElement) => {
     range.focus();
   });
   follow();
-  setInterval(() => {
+  const sync = () => {
     if (!following) return;
     const now = fromDate(new Date());
     if (now.minutes !== Number(range.value) || now.type !== type) {
       range.value = String(now.minutes);
       setType(now.type);
     }
-  }, 30000);
+  };
+  setInterval(sync, 30000);
+  // hidden tabs throttle the interval; catch up the moment the tab is seen again
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && sync());
 };
