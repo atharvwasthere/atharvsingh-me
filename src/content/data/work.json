@@ -21,10 +21,10 @@
         {"text": "I own the bulk download service, which turns a project's files into one zip. It's about 3× faster (13.8 GB: ~463 s → 152 s) and designed to handle about 2 TB per job.", "link": {"label": "write-up", "href": "https://blogs.atharvsingh.me/blog/how-i-designed-a-bulk-download-system-that-could-actually-scale"}},
         {"text": "Rebuilt the report exports. Our biggest customer's attendance report never finished; now it completes in one pass. All 38 reports stream, with 92% less memory per row."},
         {"text": "Co-built a Sentry skill that reproduces a crash before fixing it. 7 engineers, 30 PRs, 25 merged fixes, and 88% of the crashes it took on were fixed by the first fix."},
-        {"text": "Pick up 30–35 business-requirement tickets a sprint; their turnaround went from about 7 days to 2."}
+        {"text": "Made the end-to-end tests run in parallel, one tenant per worker: 1,611 tests ~4× faster, full suite 137 → 70 min in local benchmarks."}
       ],
       "homeMore": [
-        {"text": "Made the end-to-end tests run in parallel, one tenant per worker: 1,611 tests ~4× faster, full suite 137 → 70 min in local benchmarks."},
+        {"text": "Pick up 30–35 business-requirement tickets a sprint; their turnaround went from about 7 days to 2."},
         {"text": "Built a test SDK that AI can write against. AI attempts at a benchmark test went from 0 of 13 passing to 10 of 13, and one test shrank from 162 lines to 15."},
         {"text": "Found a ClickHouse export doing the same scan on every page, and cut the number of scans 10×."},
         {"text": "Closed an external security-audit finding: uploaded PDFs now render with scripting off."}
