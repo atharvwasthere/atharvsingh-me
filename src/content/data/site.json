@@ -82,11 +82,11 @@
       "id": "designers",
       "label": "Designers",
       "text": [
-        { "t": "Not a designer. This site began as " },
-        { "t": "scribbles on paper", "em": true },
-        { "t": ", then wireframes, then " },
-        { "t": "a lot of rounds", "em": true },
-        { "t": " before any code." }
+        { "t": "I’m " },
+        { "t": "{design-driven}", "em": true },
+        { "t": " and " },
+        { "t": "while(I’m\u00a0≠\u00a0designer)", "em": true },
+        { "t": " I know my way around design tools & can speak “creatively” with you." }
       ],
       "cta": { "label": "Things I’ve built", "href": "#work" }
     }
