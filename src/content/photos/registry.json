@@ -1,84 +1,150 @@
 [
   {
     "id": "528ef19f",
-    "key": null,
+    "key": "photos/528ef19f",
+    "hash": "44e7e4673d",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "TV show clip with subtitles (screen recording)",
     "sections": [
       "Quotes"
-    ]
+    ],
+    "width": 3840,
+    "height": 2160,
+    "colour": "#47506a",
+    "luminance": 0.313
   },
   {
     "id": "7d9c0f89",
-    "key": null,
+    "key": "photos/7d9c0f89",
+    "hash": "044a7148d0",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "A film still: a woman in a red shirt, subtitled “I just have a lot of feelings.”",
     "sections": [
       "Quotes"
     ],
     "width": 1080,
-    "height": 360
+    "height": 360,
+    "colour": "#84432e",
+    "luminance": 0.31
   },
   {
     "id": "f7195a8b",
-    "key": null,
+    "key": "photos/f7195a8b",
+    "hash": "97ca3ad545",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "A chat screenshot: “that’s a good way to put it”, “smart to tu hai”, “therapist banja”",
     "sections": [
       "Quotes"
     ],
     "width": 1080,
-    "height": 441
+    "height": 441,
+    "colour": "#1f272d",
+    "luminance": 0.149
   },
   {
     "id": "0c1f7167",
-    "key": null,
+    "key": "photos/0c1f7167",
+    "hash": "82ee23039c",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "white campus building, blue sky",
     "sections": [
       "Work"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.612,
-    "colour": "#c3c6c9"
+    "width": 3024,
+    "height": 4032,
+    "luminance": 0.538,
+    "colour": "#798d96"
   },
   {
     "id": "0f973e9d",
-    "key": null,
+    "key": "photos/0f973e9d",
+    "hash": "ae3c5257e4",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "chopping board: onion, garlic, coriander, blue coffee mug",
     "sections": [
       "Days",
       "Food"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.475,
-    "colour": "#9d7b5d"
+    "width": 3024,
+    "height": 4032,
+    "luminance": 0.402,
+    "colour": "#6d6752"
   },
   {
     "id": "88448ed4",
-    "key": null,
+    "key": "photos/88448ed4",
+    "hash": "d0b73cc2d7",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "tiled roof in warm night light",
     "sections": [
       "Installation art"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.137,
-    "colour": "#0d0c10"
+    "width": 3024,
+    "height": 4032,
+    "luminance": 0.101,
+    "colour": "#191a1b"
   },
   {
     "id": "bd066440",
-    "key": null,
+    "key": "photos/bd066440",
+    "hash": "e5f08d96cb",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "terracotta pots under red light",
     "sections": [
       "Installation art"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.325,
-    "colour": "#601701"
+    "width": 3024,
+    "height": 4032,
+    "luminance": 0.119,
+    "colour": "#4f1303"
   },
   {
     "id": "8a86e2af",
-    "key": null,
+    "key": "photos/8a86e2af",
+    "hash": "e8bfbb1579",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "album-cover edit, friends and car",
     "sections": [
       "Nights",
@@ -86,195 +152,335 @@
     ],
     "width": 1080,
     "height": 1080,
-    "luminance": 0.184,
-    "colour": "#000000"
+    "luminance": 0.174,
+    "colour": "#2a2d2f"
   },
   {
     "id": "c94164a8",
-    "key": null,
+    "key": "photos/c94164a8",
+    "hash": "c4388b3035",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "A wall of stacked terracotta pots in warm light",
     "sections": [
       "Installation art"
     ],
-    "width": 1400,
-    "height": 1400,
-    "luminance": 0.447,
-    "colour": "#1c0e08"
+    "width": 1440,
+    "height": 1440,
+    "luminance": 0.255,
+    "colour": "#6f3810"
   },
   {
     "id": "52979acc",
-    "key": null,
+    "key": "photos/52979acc",
+    "hash": "f2ff9b465b",
+    "widths": [
+      480,
+      700
+    ],
     "alt": "terracotta pots under red light",
     "sections": [
       "Installation art"
     ],
     "width": 960,
     "height": 960,
-    "luminance": 0.322,
-    "colour": "#5b190b"
+    "luminance": 0.121,
+    "colour": "#4b1408"
   },
   {
     "id": "85bde815",
-    "key": null,
+    "key": "photos/85bde815",
+    "hash": "d644184e86",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "moon through bare branches, white figure",
     "sections": [
       "Nights",
       "Installation art"
     ],
-    "width": 1400,
-    "height": 1400,
-    "luminance": 0.161,
-    "colour": "#1b2122"
+    "width": 1440,
+    "height": 1440,
+    "luminance": 0.125,
+    "colour": "#172225"
   },
   {
     "id": "4439d970",
-    "key": null,
+    "key": "photos/4439d970",
+    "hash": "84d93f9b49",
+    "widths": [
+      480,
+      700
+    ],
     "alt": "A sculpture of a tree hung with clay pots under red light",
     "sections": [
       "Installation art"
     ],
     "width": 960,
     "height": 960,
-    "luminance": 0.365,
-    "colour": "#5f3336"
+    "luminance": 0.217,
+    "colour": "#513031"
   },
   {
     "id": "33ae6267",
-    "key": null,
+    "key": "photos/33ae6267",
+    "hash": "6e758a56d0",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "Charminar lit at night",
     "sections": [
       "Days"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.114,
-    "colour": "#030304"
+    "width": 3072,
+    "height": 4096,
+    "luminance": 0.086,
+    "colour": "#181614"
   },
   {
     "id": "c0181b1e",
-    "key": null,
+    "key": "photos/c0181b1e",
+    "hash": "900860540c",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "restaurant mural wall",
     "sections": [
       "Cafés"
     ],
-    "width": 1400,
-    "height": 788,
-    "luminance": 0.208,
-    "colour": "#3a2221"
+    "width": 4032,
+    "height": 2268,
+    "luminance": 0.14,
+    "colour": "#2a2222"
   },
   {
     "id": "2c314504",
-    "key": null,
+    "key": "photos/2c314504",
+    "hash": "0339a0576b",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "train window, green hills",
     "sections": [
       "Days"
-    ]
+    ],
+    "width": 2160,
+    "height": 3840,
+    "colour": "#2f3734",
+    "luminance": 0.21
   },
   {
     "id": "9ba13030",
-    "key": null,
+    "key": "photos/9ba13030",
+    "hash": "be301df6fe",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "railway platform at dawn",
     "sections": [
       "Days"
     ],
-    "width": 787,
-    "height": 1400,
-    "luminance": 0.388,
-    "colour": "#4d4545"
+    "width": 2268,
+    "height": 4032,
+    "luminance": 0.342,
+    "colour": "#595755"
   },
   {
     "id": "666f762e",
-    "key": null,
+    "key": "photos/666f762e",
+    "hash": "75fdd3430b",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "train window, hills and poles",
     "sections": [
       "Days"
-    ]
+    ],
+    "width": 3840,
+    "height": 2160,
+    "colour": "#5288a5",
+    "luminance": 0.497
   },
   {
     "id": "233059f9",
-    "key": null,
+    "key": "photos/233059f9",
+    "hash": "e2ff382be7",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "green hills, tower on the ridge",
     "sections": [
       "Days"
-    ]
+    ],
+    "width": 3840,
+    "height": 2160,
+    "colour": "#527a8e",
+    "luminance": 0.452
   },
   {
     "id": "9f0f2ad7",
-    "key": null,
+    "key": "photos/9f0f2ad7",
+    "hash": "0fb0380ee8",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "roller coaster through a fence",
     "sections": [
       "Days"
-    ]
+    ],
+    "width": 1216,
+    "height": 2160,
+    "colour": "#677c8f",
+    "luminance": 0.474
   },
   {
     "id": "207f8754",
-    "key": null,
+    "key": "photos/207f8754",
+    "hash": "74fac72789",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "A street hung with glowing paper lanterns over balconies",
     "sections": [
       "Nights"
     ],
-    "width": 787,
-    "height": 1400,
-    "luminance": 0.286,
-    "colour": "#0c0a06"
+    "width": 2268,
+    "height": 4032,
+    "luminance": 0.233,
+    "colour": "#3f3c29"
   },
   {
     "id": "08433ff2",
-    "key": null,
+    "key": "photos/08433ff2",
+    "hash": "51fd0c2552",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "lantern street at night",
     "sections": [
       "Nights"
     ],
-    "width": 787,
-    "height": 1400,
-    "luminance": 0.133,
-    "colour": "#201c19"
+    "width": 2268,
+    "height": 4032,
+    "luminance": 0.104,
+    "colour": "#191b1b"
   },
   {
     "id": "511e0a34",
-    "key": null,
+    "key": "photos/511e0a34",
+    "hash": "e7c9776903",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "Lanterns floating along a dark arcade",
     "sections": [
       "Nights"
     ],
-    "width": 787,
-    "height": 1400
+    "width": 2268,
+    "height": 4032,
+    "colour": "#242319",
+    "luminance": 0.135
   },
   {
     "id": "400cb4f4",
-    "key": null,
+    "key": "photos/400cb4f4",
+    "hash": "e8641f00fd",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "Lanterns and street lamps between balconies hung with flowers",
     "sections": [
       "Nights"
     ],
-    "width": 785,
-    "height": 1400,
-    "luminance": 0.412,
-    "colour": "#666557"
+    "width": 2252,
+    "height": 4016,
+    "luminance": 0.362,
+    "colour": "#585f52"
   },
   {
     "id": "c26172af",
-    "key": null,
+    "key": "photos/c26172af",
+    "hash": "4ef56fc85f",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "A petrol pump canopy lit green and orange on an empty road",
     "sections": [
       "Nights"
     ],
-    "width": 897,
-    "height": 1600
+    "width": 2252,
+    "height": 4016,
+    "colour": "#14190f",
+    "luminance": 0.091
   },
   {
     "id": "a7745ed9",
-    "key": null,
+    "key": "photos/a7745ed9",
+    "hash": "fd76de4507",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "lanterns and balconies",
     "sections": [],
-    "width": 787,
-    "height": 1400,
-    "luminance": 0.216,
-    "colour": "#262d20"
+    "width": 1080,
+    "height": 1920,
+    "luminance": 0.167,
+    "colour": "#272d1e"
   },
   {
     "id": "f83120ec",
-    "key": null,
+    "key": "photos/f83120ec",
+    "hash": "8e5aff53fc",
+    "widths": [
+      480,
+      700
+    ],
     "alt": "Atharv smiling, warm background",
     "sections": [
       "Work",
@@ -282,48 +488,73 @@
     ],
     "width": 766,
     "height": 766,
-    "luminance": 0.404,
-    "colour": "#48433a"
+    "luminance": 0.369,
+    "colour": "#645d57"
   },
   {
     "id": "88bc0b8f",
-    "key": null,
+    "key": "photos/88bc0b8f",
+    "hash": "bca7aaa4bb",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "A motorbike’s view through a lit tunnel",
     "sections": [
       "Nights"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.169,
-    "colour": "#202421"
+    "width": 3024,
+    "height": 4032,
+    "luminance": 0.135,
+    "colour": "#1e2422"
   },
   {
     "id": "38263a59",
-    "key": null,
+    "key": "photos/38263a59",
+    "hash": "ad31776b52",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "warm restaurant interior",
     "sections": [
       "Cafés"
     ],
-    "width": 787,
-    "height": 1400,
-    "luminance": 0.584,
-    "colour": "#af7b4e"
+    "width": 1080,
+    "height": 1920,
+    "luminance": 0.453,
+    "colour": "#946f43"
   },
   {
     "id": "cc5d0eeb",
-    "key": null,
+    "key": "photos/cc5d0eeb",
+    "hash": "7ba4ca2d09",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "sky through trees",
     "sections": [
       "Days"
     ],
-    "width": 787,
-    "height": 1400,
-    "luminance": 0.514,
-    "colour": "#211c1b"
+    "width": 1080,
+    "height": 1920,
+    "luminance": 0.41,
+    "colour": "#42727c"
   },
   {
     "id": "fe22fcc8",
-    "key": null,
+    "key": "photos/fe22fcc8",
+    "hash": "6b492fca74",
+    "widths": [
+      480,
+      700
+    ],
     "alt": "blue palace corridor",
     "sections": [
       "Days",
@@ -331,832 +562,1394 @@
     ],
     "width": 900,
     "height": 1200,
-    "luminance": 0.51,
-    "colour": "#888881"
+    "luminance": 0.462,
+    "colour": "#71786e"
   },
   {
     "id": "d1880de2",
-    "key": null,
+    "key": "photos/d1880de2",
+    "hash": "ad0ca7f6df",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "looking up at towers at night",
     "sections": [
       "Nights"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.09,
-    "colour": "#0f0a06"
+    "width": 3024,
+    "height": 4032,
+    "luminance": 0.071,
+    "colour": "#121210"
   },
   {
     "id": "d734f56b",
-    "key": null,
+    "key": "photos/d734f56b",
+    "hash": "43150d3782",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "pasta, toast and chai",
     "sections": [
       "Food"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.471,
-    "colour": "#c4c5c1"
+    "width": 3024,
+    "height": 4032,
+    "luminance": 0.458,
+    "colour": "#757669"
   },
   {
     "id": "057bdbe3",
-    "key": null,
+    "key": "photos/057bdbe3",
+    "hash": "a60be20fcc",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "hotel corridor window",
     "sections": [
       "Things"
     ],
-    "width": 787,
-    "height": 1400,
-    "luminance": 0.459,
-    "colour": "#746c64"
+    "width": 2268,
+    "height": 4032,
+    "luminance": 0.389,
+    "colour": "#63645b"
   },
   {
     "id": "ddbf37fb",
-    "key": null,
+    "key": "photos/ddbf37fb",
+    "hash": "58cbf7da62",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "Atharv Singh in a light blue shirt, leaning at a bar",
     "sections": [
       "Portraits",
       "For recruiters"
     ],
-    "width": 1120,
-    "height": 1400,
-    "luminance": 0.471,
-    "colour": "#83725e"
+    "width": 1152,
+    "height": 1440,
+    "luminance": 0.399,
+    "colour": "#6f6459"
   },
   {
     "id": "3635a5b6",
-    "key": null,
+    "key": "photos/3635a5b6",
+    "hash": "2d66f8b404",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "A yellow neon sign reading love, ooru on a dark blue wall",
     "sections": [
       "Nights"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.145,
-    "colour": "#080405"
+    "width": 1536,
+    "height": 2048,
+    "luminance": 0.079,
+    "colour": "#14131e"
   },
   {
     "id": "2bfb1c0e",
-    "key": null,
+    "key": "photos/2bfb1c0e",
+    "hash": "ff2eb7c0dc",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "The Craftery cafe front, looks professional",
     "sections": [
       "Cafés"
     ],
-    "width": 1400,
-    "height": 1050,
-    "luminance": 0.345,
-    "colour": "#041e1f"
+    "width": 2048,
+    "height": 1536,
+    "luminance": 0.262,
+    "colour": "#3a4640"
   },
   {
     "id": "7773f420",
-    "key": null,
+    "key": "photos/7773f420",
+    "hash": "dad8048f08",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "code on a dark screen, glowing keyboard",
     "sections": [
       "Work",
       "Desks & reading"
     ],
-    "width": 787,
-    "height": 1400,
-    "luminance": 0.098,
-    "colour": "#050c0f"
+    "width": 2268,
+    "height": 4032,
+    "luminance": 0.073,
+    "colour": "#03161b"
   },
   {
     "id": "4815b6b0",
-    "key": null,
+    "key": "photos/4815b6b0",
+    "hash": "dc87a926ba",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "dark bar interior",
     "sections": [
       "Nights"
     ],
-    "width": 954,
-    "height": 1400,
-    "luminance": 0.075,
-    "colour": "#020101"
+    "width": 1396,
+    "height": 2048,
+    "luminance": 0.06,
+    "colour": "#100f0f"
   },
   {
     "id": "285e434d",
-    "key": null,
+    "key": "photos/285e434d",
+    "hash": "b41b3e498b",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "metro platform at Hosahalli, one man walking past empty benches",
     "sections": [
       "Days"
     ],
-    "width": 1400,
-    "height": 787,
-    "luminance": 0.275,
-    "colour": "#080e0f"
+    "width": 4096,
+    "height": 2302,
+    "luminance": 0.252,
+    "colour": "#36443c"
   },
   {
     "id": "45d0ea68",
-    "key": null,
+    "key": "photos/45d0ea68",
+    "hash": "0c6a3ccc94",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "framed photo on a wall",
     "sections": [],
-    "width": 1400,
-    "height": 1050,
-    "luminance": 0.557,
-    "colour": "#979491"
+    "width": 4032,
+    "height": 3024,
+    "luminance": 0.55,
+    "colour": "#8b8d84"
   },
   {
     "id": "08780118",
-    "key": null,
+    "key": "photos/08780118",
+    "hash": "fda6a33f85",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "book pages with highlighter marks",
     "sections": [],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.651,
-    "colour": "#b8b2b3"
+    "width": 3024,
+    "height": 4032,
+    "luminance": 0.608,
+    "colour": "#a19a94"
   },
   {
     "id": "3cf19bba",
-    "key": null,
+    "key": "photos/3cf19bba",
+    "hash": "afd204cb09",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "book pages with highlighter marks",
     "sections": [
       "Desks & reading"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.624,
-    "colour": "#bab0ad"
+    "width": 3024,
+    "height": 4032,
+    "luminance": 0.593,
+    "colour": "#9d9690"
   },
   {
     "id": "cbe1716a",
-    "key": null,
+    "key": "photos/cbe1716a",
+    "hash": "1542b002d1",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "noodles",
     "sections": [
       "Food"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.506,
-    "colour": "#6d5239"
+    "width": 3024,
+    "height": 4032,
+    "luminance": 0.427,
+    "colour": "#7d6b52"
   },
   {
     "id": "3cb59b6f",
-    "key": null,
+    "key": "photos/3cb59b6f",
+    "hash": "aa0cd0edc5",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "pizza",
     "sections": [
       "Food"
     ],
     "width": 1152,
     "height": 864,
-    "luminance": 0.616,
-    "colour": "#ddd6ca"
+    "luminance": 0.555,
+    "colour": "#9c8c75"
   },
   {
     "id": "4c56bf27",
-    "key": null,
+    "key": "photos/4c56bf27",
+    "hash": "1de9b9af4c",
+    "widths": [
+      480,
+      700
+    ],
     "alt": "cafe interior",
     "sections": [
       "Cafés"
     ],
     "width": 864,
     "height": 1152,
-    "luminance": 0.506,
-    "colour": "#8f8574"
+    "luminance": 0.476,
+    "colour": "#80796b"
   },
   {
     "id": "0d08ef4a",
-    "key": null,
+    "key": "photos/0d08ef4a",
+    "hash": "4c5f6a6f9b",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "thali spread",
     "sections": [
       "Food"
     ],
-    "width": 1400,
-    "height": 1050,
-    "luminance": 0.431,
-    "colour": "#756859"
+    "width": 4032,
+    "height": 3024,
+    "luminance": 0.366,
+    "colour": "#655d4d"
   },
   {
     "id": "e066c3c4",
-    "key": null,
+    "key": "photos/e066c3c4",
+    "hash": "f80fcd6e6d",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "lanterns in a mall atrium",
     "sections": [
       "Nights"
     ],
-    "width": 1281,
-    "height": 1400,
-    "luminance": 0.376,
-    "colour": "#161511"
+    "width": 2076,
+    "height": 2268,
+    "luminance": 0.306,
+    "colour": "#5b4d38"
   },
   {
     "id": "ed87f77f",
-    "key": null,
+    "key": "photos/ed87f77f",
+    "hash": "9f6544e0ae",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "A can of Diet Coke in an ice bucket",
     "sections": [
       "Things"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.322,
-    "colour": "#554f4d"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.291,
+    "colour": "#494b48"
   },
   {
     "id": "d656e30d",
-    "key": null,
+    "key": "photos/d656e30d",
+    "hash": "3f1feb0884",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "coffee roaster drum",
     "sections": [
       "Things"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.329,
-    "colour": "#3f3432"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.288,
+    "colour": "#494a47"
   },
   {
     "id": "869dfb0c",
-    "key": null,
+    "key": "photos/869dfb0c",
+    "hash": "fbce235203",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "A-frame cabin lit at night",
     "sections": [
       "Days"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.125,
-    "colour": "#010205"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.068,
+    "colour": "#061321"
   },
   {
     "id": "46de8a35",
-    "key": null,
+    "key": "photos/46de8a35",
+    "hash": "eef84f24ac",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "misty viewpoint, you in a cream sweater",
     "sections": [
       "Days"
     ],
-    "width": 1400,
-    "height": 1050,
-    "luminance": 0.518,
-    "colour": "#b9cce8"
+    "width": 4000,
+    "height": 3000,
+    "luminance": 0.45,
+    "colour": "#717372"
   },
   {
     "id": "a1b032d5",
-    "key": null,
+    "key": "photos/a1b032d5",
+    "hash": "17d840546d",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "waterfall (some with you, some with crowds)",
     "sections": [
       "Days"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.447,
-    "colour": "#717165"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.395,
+    "colour": "#5d685f"
   },
   {
     "id": "fecaba0d",
-    "key": null,
+    "key": "photos/fecaba0d",
+    "hash": "43523d7a5c",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "A-frame cabin",
     "sections": [
       "Days"
-    ]
+    ],
+    "width": 2160,
+    "height": 3840,
+    "colour": "#536267",
+    "luminance": 0.373
   },
   {
     "id": "ab83cbe1",
-    "key": null,
+    "key": "photos/ab83cbe1",
+    "hash": "092ed0a0fd",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "inside the A-frame, big windows",
     "sections": [
       "Days"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.365,
-    "colour": "#45231d"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.281,
+    "colour": "#534542"
   },
   {
     "id": "ddf5045d",
-    "key": null,
+    "key": "photos/ddf5045d",
+    "hash": "c21c13bd61",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "plantation walk, you on a wooden path",
     "sections": [
       "Days"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.459,
-    "colour": "#534f32"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.408,
+    "colour": "#6c6a4d"
   },
   {
     "id": "33bf7f0e",
-    "key": null,
+    "key": "photos/33bf7f0e",
+    "hash": "b836bf490f",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "tower under cloud",
     "sections": [
       "Days"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.659,
-    "colour": "#cbcbd1"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.66,
+    "colour": "#a2aaaa"
   },
   {
     "id": "c4b43eca",
-    "key": null,
+    "key": "photos/c4b43eca",
+    "hash": "bca7176a8e",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "barbecue skewers and smoke",
     "sections": [
       "Nights",
       "Food"
     ],
-    "width": 1200,
-    "height": 1600
+    "width": 3000,
+    "height": 4000,
+    "colour": "#534d45",
+    "luminance": 0.304
   },
   {
     "id": "d7a0040c",
-    "key": null,
+    "key": "photos/d7a0040c",
+    "hash": "001dedc9df",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "plantation boardwalk",
     "sections": [
       "Days"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.49,
-    "colour": "#5b5131"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.432,
+    "colour": "#717059"
   },
   {
     "id": "7fd5b8e9",
-    "key": null,
+    "key": "photos/7fd5b8e9",
+    "hash": "4d04d9c9b8",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "A-frame cabin, you on the balcony",
     "sections": [
       "Days"
     ],
-    "width": 1400,
-    "height": 1400,
-    "luminance": 0.431,
-    "colour": "#0e0f14"
+    "width": 3000,
+    "height": 3000,
+    "luminance": 0.381,
+    "colour": "#57636a"
   },
   {
     "id": "8c402ab9",
-    "key": null,
+    "key": "photos/8c402ab9",
+    "hash": "c4eb7c96d0",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "A café wall of colourful Coffees India posters above a wooden table",
     "sections": [
       "Cafés"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.463,
-    "colour": "#201c1e"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.393,
+    "colour": "#6d6359"
   },
   {
     "id": "ec531891",
-    "key": null,
+    "key": "photos/ec531891",
+    "hash": "fd96cfb224",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "latte art",
     "sections": [
       "Food"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.557,
-    "colour": "#968c83"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.473,
+    "colour": "#857670"
   },
   {
     "id": "0d041c11",
-    "key": null,
+    "key": "photos/0d041c11",
+    "hash": "af8e16bdf0",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "goldfish tank",
     "sections": [
       "Nights"
-    ]
+    ],
+    "width": 2160,
+    "height": 3840,
+    "colour": "#514d4d",
+    "luminance": 0.306
   },
   {
     "id": "66d29201",
-    "key": null,
+    "key": "photos/66d29201",
+    "hash": "2d4218ccfc",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "purple-lit tank",
     "sections": [
       "Nights"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.494,
-    "colour": "#4f2260"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.261,
+    "colour": "#62337b"
   },
   {
     "id": "51c6cea7",
-    "key": null,
+    "key": "photos/51c6cea7",
+    "hash": "ca23b7c81c",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "jellyfish",
     "sections": [
       "Nights"
-    ]
+    ],
+    "width": 2160,
+    "height": 3840,
+    "colour": "#312a03",
+    "luminance": 0.159
   },
   {
     "id": "1c8b927c",
-    "key": null,
+    "key": "photos/1c8b927c",
+    "hash": "cd6421b96e",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "jellyfish in coloured light",
     "sections": [
       "Nights"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.482,
-    "colour": "#384380"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.243,
+    "colour": "#2f3c7c"
   },
   {
     "id": "83055a2b",
-    "key": null,
+    "key": "photos/83055a2b",
+    "hash": "33393e488d",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "jellyfish in coloured light",
     "sections": [
       "Nights"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.271,
-    "colour": "#082d16"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.213,
+    "colour": "#104326"
   },
   {
     "id": "4e09673e",
-    "key": null,
+    "key": "photos/4e09673e",
+    "hash": "3f2133fefa",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "jellyfish in coloured light",
     "sections": [
       "Nights"
     ],
-    "width": 787,
-    "height": 1400,
-    "luminance": 0.412,
-    "colour": "#42440e"
+    "width": 2160,
+    "height": 3840,
+    "luminance": 0.354,
+    "colour": "#5e6018"
   },
   {
     "id": "fad65418",
-    "key": null,
+    "key": "photos/fad65418",
+    "hash": "bf076caaeb",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "noodles",
     "sections": [
       "Food"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.608,
-    "colour": "#c0a98f"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.555,
+    "colour": "#9a8d6d"
   },
   {
     "id": "b2fe1d9f",
-    "key": null,
+    "key": "photos/b2fe1d9f",
+    "hash": "b311e97a04",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "An illustration: a pilot in a cockpit reading a book titled How to Fly",
     "sections": [
       "Work",
       "Working With Me"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.447,
-    "colour": "#7b8e84"
+    "width": 1200,
+    "height": 1600,
+    "luminance": 0.432,
+    "colour": "#627361"
   },
   {
     "id": "489217b6",
-    "key": null,
+    "key": "photos/489217b6",
+    "hash": "6068c30427",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "flatbread on wooden boards",
     "sections": [
       "Food"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.467,
-    "colour": "#816044"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.374,
+    "colour": "#745c41"
   },
   {
     "id": "8f8a231e",
-    "key": null,
+    "key": "photos/8f8a231e",
+    "hash": "13ae06d5cc",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "flatbread on wooden boards",
     "sections": [
       "Food"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.451,
-    "colour": "#836246"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.353,
+    "colour": "#6f573a"
   },
   {
     "id": "94e24228",
-    "key": null,
+    "key": "photos/94e24228",
+    "hash": "b9c0a7e933",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "A bowling lane under pink neon, coloured balls in the return",
     "sections": [
       "Nights"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.514,
-    "colour": "#d10061"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.153,
+    "colour": "#7e094f"
   },
   {
     "id": "d1eac9b1",
-    "key": null,
+    "key": "photos/d1eac9b1",
+    "hash": "cc8f2e9017",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "bowling / pool / neon graffiti",
     "sections": [
       "Nights"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.341,
-    "colour": "#03062a"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.163,
+    "colour": "#2c254a"
   },
   {
     "id": "4a4168b8",
-    "key": null,
+    "key": "photos/4a4168b8",
+    "hash": "669c03314a",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "Neon graffiti over a games floor",
     "sections": [
       "Nights"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.357,
-    "colour": "#05071e"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.212,
+    "colour": "#2e3554"
   },
   {
     "id": "08e2296d",
-    "key": null,
+    "key": "photos/08e2296d",
+    "hash": "d6ab2a3085",
+    "widths": [
+      480,
+      700
+    ],
     "alt": "mirror selfie, blue shirt",
     "sections": [
       "Portraits"
     ],
-    "width": 824,
-    "height": 1400,
-    "luminance": 0.424,
-    "colour": "#bdbba5"
+    "width": 864,
+    "height": 1468,
+    "luminance": 0.381,
+    "colour": "#646254"
   },
   {
     "id": "e725d7d6",
-    "key": null,
+    "key": "photos/e725d7d6",
+    "hash": "7962e8fc06",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "A dark bar with a small lit “Flavour poured” sign",
     "sections": [
       "Nights"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.184,
-    "colour": "#341d0c"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.117,
+    "colour": "#271c13"
   },
   {
     "id": "512d8f74",
-    "key": null,
+    "key": "photos/512d8f74",
+    "hash": "16165010e1",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "research paper with highlighter marks",
     "sections": [
       "Desks & reading",
       "Writing"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.698,
-    "colour": "#b4b8ce"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.636,
+    "colour": "#a0a3a1"
   },
   {
     "id": "d1577e56",
-    "key": null,
+    "key": "photos/d1577e56",
+    "hash": "3ef376af22",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "\"fuck around and find out\" wallpaper + annotated printout",
     "sections": [
       "Work",
       "Desks & reading"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.498,
-    "colour": "#958081"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.404,
+    "colour": "#6c6667"
   },
   {
     "id": "7779704d",
-    "key": null,
+    "key": "photos/7779704d",
+    "hash": "a5ca9f1990",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "laptop + highlighted paper + notebook",
     "sections": [
       "Work",
       "Desks & reading",
       "Writing"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.553,
-    "colour": "#c0b7ba"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.48,
+    "colour": "#7b7a79"
   },
   {
     "id": "abe7fbe0",
-    "key": null,
+    "key": "photos/abe7fbe0",
+    "hash": "6bc9f942b5",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "football turf under floodlights",
     "sections": [
       "Nights"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.298,
-    "colour": "#090e0c"
+    "width": 3024,
+    "height": 4032,
+    "luminance": 0.278,
+    "colour": "#404a3d"
   },
   {
     "id": "2d4fb837",
-    "key": null,
+    "key": "photos/2d4fb837",
+    "hash": "f815ef9e6e",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "laptop and monitor, desk",
     "sections": [
       "Work",
       "Desks & reading"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.549,
-    "colour": "#e3d7d5"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.523,
+    "colour": "#828783"
   },
   {
     "id": "de05bf73",
-    "key": null,
+    "key": "photos/de05bf73",
+    "hash": "3769263157",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "Atharv with friends at a table",
     "sections": [],
-    "width": 1400,
-    "height": 788,
-    "luminance": 0.522,
-    "colour": "#9d9781"
+    "width": 1600,
+    "height": 900,
+    "luminance": 0.479,
+    "colour": "#807a6b"
   },
   {
     "id": "56144b1a",
-    "key": null,
+    "key": "photos/56144b1a",
+    "hash": "a42ae17eee",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "Ishaara",
     "sections": [
       "Nights"
     ],
-    "width": 1400,
-    "height": 1050,
-    "luminance": 0.29,
-    "colour": "#272319"
+    "width": 4000,
+    "height": 3000,
+    "luminance": 0.252,
+    "colour": "#444132"
   },
   {
     "id": "9829dab5",
-    "key": null,
+    "key": "photos/9829dab5",
+    "hash": "91c084447d",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "restaurant interior, fisheye",
     "sections": [
       "Cafés"
     ],
     "width": 1320,
     "height": 1320,
-    "luminance": 0.392,
-    "colour": "#735c40"
+    "luminance": 0.315,
+    "colour": "#5e4f36"
   },
   {
     "id": "33b1a48d",
-    "key": null,
+    "key": "photos/33b1a48d",
+    "hash": "5e924b919c",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "dessert at a cafe",
     "sections": [
       "Food",
       "Cafés"
-    ]
+    ],
+    "width": 3000,
+    "height": 4000,
+    "colour": "#868479",
+    "luminance": 0.516
   },
   {
     "id": "9bd21bb8",
-    "key": null,
+    "key": "photos/9bd21bb8",
+    "hash": "0da23e87dd",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "A Mona Lisa mural on the wall of a pizza place",
     "sections": [
       "Cafés"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.298,
-    "colour": "#4c382b"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.236,
+    "colour": "#4c392a"
   },
   {
     "id": "c6fc6bdf",
-    "key": null,
+    "key": "photos/c6fc6bdf",
+    "hash": "7d99fc91e7",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "The same target, closer, in the range lights",
     "sections": [
       "Things"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.412,
-    "colour": "#4e4943"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.382,
+    "colour": "#60625b"
   },
   {
     "id": "7a1a4532",
-    "key": null,
+    "key": "photos/7a1a4532",
+    "hash": "fa75a2cd80",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "A shooting-range paper target held up, the Elite Shooting Club logo in the corner",
     "sections": [
       "Things"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.471,
-    "colour": "#1e1e1e"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.469,
+    "colour": "#757975"
   },
   {
     "id": "3cc6e479",
-    "key": null,
+    "key": "photos/3cc6e479",
+    "hash": "936625e30a",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "rattan pendant lamps, restaurant",
     "sections": [
       "Nights"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.298,
-    "colour": "#4d4434"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.235,
+    "colour": "#3f3c2d"
   },
   {
     "id": "0c951d9c",
-    "key": null,
+    "key": "photos/0c951d9c",
+    "hash": "2701b4d917",
+    "widths": [
+      480,
+      700
+    ],
     "alt": "Atharv driving at night",
     "sections": [],
     "width": 960,
     "height": 960,
-    "luminance": 0.424,
-    "colour": "#111011"
+    "luminance": 0.373,
+    "colour": "#695c5c"
   },
   {
     "id": "369d1caf",
-    "key": null,
+    "key": "photos/369d1caf",
+    "hash": "8a2084f023",
+    "widths": [
+      480,
+      700
+    ],
     "alt": "tree canopy over traffic",
     "sections": [
       "Days"
     ],
     "width": 900,
     "height": 1200,
-    "luminance": 0.349,
-    "colour": "#5a603c"
+    "luminance": 0.322,
+    "colour": "#4c5639"
   },
   {
     "id": "c90a3f44",
-    "key": null,
+    "key": "photos/c90a3f44",
+    "hash": "a0a9574ccc",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "A Sarvam Epoch Buildathon poster on an easel",
     "sections": [
       "Projects"
     ],
-    "width": 787,
-    "height": 1400,
-    "luminance": 0.467,
-    "colour": "#323038"
+    "width": 1152,
+    "height": 2048,
+    "luminance": 0.422,
+    "colour": "#696d67"
   },
   {
     "id": "e6f9b269",
-    "key": null,
+    "key": "photos/e6f9b269",
+    "hash": "fcfc3915de",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "drink with a date stamp",
     "sections": [
       "Food"
     ],
-    "width": 787,
-    "height": 1400,
-    "luminance": 0.459,
-    "colour": "#3e3536"
+    "width": 1080,
+    "height": 1920,
+    "luminance": 0.363,
+    "colour": "#615c4f"
   },
   {
     "id": "a4ddf2f3",
-    "key": null,
+    "key": "photos/a4ddf2f3",
+    "hash": "013178a8a4",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "Badmaash at night",
     "sections": [
       "Nights"
     ],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.208,
-    "colour": "#03070b"
+    "width": 1086,
+    "height": 1448,
+    "luminance": 0.154,
+    "colour": "#2f261b"
   },
   {
     "id": "569ab9f4",
-    "key": null,
+    "key": "photos/569ab9f4",
+    "hash": "0e76bdffd9",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "mirror selfie, plain grey wall",
     "sections": [
       "Portraits"
     ],
     "width": 1254,
     "height": 1254,
-    "luminance": 0.682,
-    "colour": "#a39e9a"
+    "luminance": 0.643,
+    "colour": "#a7a3a2"
   },
   {
     "id": "f-0d041c11_f1_t3.1s",
-    "key": null,
+    "key": "photos/f-0d041c11_f1_t3.1s",
+    "hash": "f5d871884a",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "still from: goldfish tank",
     "sections": [
       "Nights"
     ],
-    "width": 675,
-    "height": 1200
+    "width": 2160,
+    "height": 3840,
+    "colour": "#595857",
+    "luminance": 0.346
   },
   {
     "id": "f-233059f9_f1_t2.2s",
-    "key": null,
+    "key": "photos/f-233059f9_f1_t2.2s",
+    "hash": "300dc027fa",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "still from: green hills, tower on the ridge",
     "sections": [],
-    "width": 1000,
-    "height": 563
+    "width": 3840,
+    "height": 2160,
+    "colour": "#55747f",
+    "luminance": 0.434
   },
   {
     "id": "f-2c314504_f1_t2.5s",
-    "key": null,
+    "key": "photos/f-2c314504_f1_t2.5s",
+    "hash": "d9262870cc",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "still from: train window, green hills",
     "sections": [
       "Days"
     ],
-    "width": 675,
-    "height": 1200
+    "width": 2160,
+    "height": 3840,
+    "colour": "#566259",
+    "luminance": 0.37
   },
   {
     "id": "f-4cba4807_f2_t1.6s",
-    "key": null,
+    "key": "photos/f-4cba4807_f2_t1.6s",
+    "hash": "8a4e39d4a9",
+    "widths": [
+      480,
+      700
+    ],
     "alt": "still from: go-kart track at night",
-    "sections": []
+    "sections": [],
+    "width": 720,
+    "height": 1280,
+    "colour": "#60574b",
+    "luminance": 0.347
   },
   {
     "id": "f-528ef19f_f1_t1.2s",
-    "key": null,
+    "key": "photos/f-528ef19f_f1_t1.2s",
+    "hash": "442469265a",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "A still from How I Met Your Mother on a TV screen, subtitled “I don’t want Stella back, okay?”",
     "sections": [
       "Quotes"
     ],
-    "width": 1000,
-    "height": 563
+    "width": 3840,
+    "height": 2160,
+    "colour": "#474d63",
+    "luminance": 0.302
   },
   {
     "id": "f-8df8d8e3_f1_t0.0s",
-    "key": null,
+    "key": "photos/f-8df8d8e3_f1_t0.0s",
+    "hash": "64b96d8132",
+    "widths": [
+      480,
+      700
+    ],
     "alt": "Go-karts lined up on a lit track at night, from a video",
     "sections": [],
-    "width": 675,
-    "height": 1200
+    "width": 720,
+    "height": 1280,
+    "colour": "#5a574c",
+    "luminance": 0.341
   },
   {
     "id": "f-ea43db90_f0_t0.0s_rotated",
-    "key": null,
+    "key": "photos/f-ea43db90_f0_t0.0s_rotated",
+    "hash": "767d155cf8",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "still from: dark clip, red light (copy)",
     "sections": [
       "Nights"
-    ]
+    ],
+    "width": 2160,
+    "height": 3840,
+    "colour": "#050507",
+    "luminance": 0.021
   },
   {
     "id": "x-92925249",
@@ -1187,21 +1980,38 @@
   },
   {
     "id": "x-96561983",
-    "key": null,
+    "key": "photos/x-96561983",
+    "hash": "c83a94a506",
+    "widths": [
+      480,
+      700
+    ],
     "alt": "Four stills from How I Met Your Mother, the timing exchange in subtitles",
     "sections": [
       "Quotes"
     ],
     "width": 860,
-    "height": 850
+    "height": 850,
+    "colour": "#433c35",
+    "luminance": 0.24
   },
   {
     "id": "x-90672408",
-    "key": null,
+    "key": "photos/x-90672408",
+    "hash": "1d2c99aad8",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "Statue of Equality, Hyderabad, 22 Sep 2024",
     "sections": [
       "Days"
-    ]
+    ],
+    "width": 1200,
+    "height": 1600,
+    "colour": "#89939b",
+    "luminance": 0.569
   },
   {
     "id": "x-60377911",
@@ -1214,124 +2024,223 @@
   },
   {
     "id": "i-ll-make-it-work-i-m-insane",
-    "key": null,
+    "key": "photos/i-ll-make-it-work-i-m-insane",
+    "hash": "c24a1094a2",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "A sign on a train wall reading: I’ll make it work, I’m insane.",
     "sections": [],
     "width": 1200,
-    "height": 1200
+    "height": 1200,
+    "colour": "#535147",
+    "luminance": 0.316
   },
   {
     "id": "ecffcb0f",
-    "key": null,
+    "key": "photos/ecffcb0f",
+    "hash": "f466523955",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "Instagram story: a glass of hot chocolate beside an open laptop, captioned “Hot chocolate?”",
     "sections": [],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.412,
-    "colour": "#484131"
+    "width": 1080,
+    "height": 1440,
+    "luminance": 0.382,
+    "colour": "#616350"
   },
   {
     "id": "ea43db90-slab",
-    "key": null,
+    "key": "photos/ea43db90-slab",
+    "hash": "f31069772c",
+    "widths": [
+      443
+    ],
     "alt": "A dark room with one lit panel of swirling green and red light, from a video clip",
-    "sections": []
+    "sections": [],
+    "width": 443,
+    "height": 788,
+    "colour": "#100f0a",
+    "luminance": 0.058
   },
   {
     "id": "d5dee4e3",
-    "key": null,
+    "key": "photos/d5dee4e3",
+    "hash": "29dc4db5fa",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "paper notes in a notebook, highlighted",
     "sections": [],
-    "width": 1167,
-    "height": 1400,
-    "luminance": 0.616,
-    "colour": "#bcacba"
+    "width": 2662,
+    "height": 3194,
+    "luminance": 0.569,
+    "colour": "#9a8e92"
   },
   {
     "id": "ee97c2c1",
-    "key": null,
+    "key": "photos/ee97c2c1",
+    "hash": "37bcb66f3d",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "Streets of Europe sign at night",
     "sections": [],
-    "width": 787,
-    "height": 1400,
-    "luminance": 0.106,
-    "colour": "#141008"
+    "width": 2268,
+    "height": 4032,
+    "luminance": 0.073,
+    "colour": "#14130e"
   },
   {
     "id": "7d96f1be",
-    "key": null,
+    "key": "photos/7d96f1be",
+    "hash": "130c2daf3f",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "petrol pump canopy at night",
     "sections": [],
-    "width": 787,
-    "height": 1400,
-    "luminance": 0.235,
-    "colour": "#363830"
+    "width": 2268,
+    "height": 4032,
+    "luminance": 0.207,
+    "colour": "#303730"
   },
   {
     "id": "954aacc9",
-    "key": null,
+    "key": "photos/954aacc9",
+    "hash": "6e38155941",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "dark bar",
     "sections": [],
-    "width": 787,
-    "height": 1400,
-    "luminance": 0.043,
-    "colour": "#070603"
+    "width": 2160,
+    "height": 3840,
+    "luminance": 0.034,
+    "colour": "#07090b"
   },
   {
     "id": "e4a94a3f",
-    "key": null,
+    "key": "photos/e4a94a3f",
+    "hash": "7e35dd36e9",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
     "alt": "jellyfish in coloured light",
     "sections": [],
-    "width": 787,
-    "height": 1400,
-    "luminance": 0.4,
-    "colour": "#036e0c"
+    "width": 2160,
+    "height": 3840,
+    "luminance": 0.291,
+    "colour": "#00660e"
   },
   {
     "id": "621796ee",
-    "key": null,
+    "key": "photos/621796ee",
+    "hash": "5aecf4b8db",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "dark bar",
     "sections": [],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.098,
-    "colour": "#100e09"
+    "width": 3000,
+    "height": 4000,
+    "luminance": 0.074,
+    "colour": "#131311"
   },
   {
     "id": "13db8c79",
-    "key": null,
+    "key": "photos/13db8c79",
+    "hash": "b629c4849f",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
     "alt": "bowling / pool / neon graffiti",
     "sections": [],
-    "width": 1050,
-    "height": 1400,
-    "luminance": 0.216,
-    "colour": "#010713"
+    "width": 1086,
+    "height": 1448,
+    "luminance": 0.113,
+    "colour": "#1f1b29"
   },
   {
     "id": "f-4cba4807_f1_t16.8s",
-    "key": null,
+    "key": "photos/f-4cba4807_f1_t16.8s",
+    "hash": "35ec90580a",
+    "widths": [
+      480,
+      700
+    ],
     "alt": "Tyre barriers on the same go-kart track, from another clip",
     "sections": [],
-    "width": 562,
-    "height": 1000
+    "width": 720,
+    "height": 1280,
+    "colour": "#5d5b53",
+    "luminance": 0.357
   },
   {
     "id": "37ac5aa0",
-    "key": null,
+    "key": "photos/37ac5aa0",
+    "hash": "e7036b7b34",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "A bowl of dumplings, mushrooms and spring onions in chilli oil, cooked at home",
     "sections": [
       "Photos"
     ],
-    "width": 1050,
-    "height": 1400
+    "width": 3000,
+    "height": 4000,
+    "colour": "#686351",
+    "luminance": 0.387
   },
   {
     "id": "64dc4a3c",
-    "key": null,
+    "key": "photos/64dc4a3c",
+    "hash": "6939f60aea",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600,
+      2400
+    ],
     "alt": "A pink flowering tree over a lit ice-cream shop at night, Bangalore",
     "sections": [
       "Photos"
     ],
-    "width": 1050,
-    "height": 1400
+    "width": 3072,
+    "height": 4096,
+    "colour": "#2c2a2a",
+    "luminance": 0.165
   }
 ]
