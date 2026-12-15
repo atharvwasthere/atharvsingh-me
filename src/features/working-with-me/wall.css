@@ -87,13 +87,10 @@
  .wl-stamp{padding:16px}
  .wl-b,.wl-gita{min-height:0}
  .wl-b .wl-fig{max-width:200px}
- .wl-note{font-size:22px;line-height:1.1;max-width:calc(100% - 28px)}
+ .wl-note{font-size:24px;line-height:1.05;max-width:calc(100% - 20px)}
  .wl-img figcaption{left:10px;right:10px;bottom:10px;font-size:11px}
  .wl-andromeda blockquote{inset:auto 12px 12px;font-size:1.15rem}
  .wl-gita{grid-template-columns:1fr}
- /* small screens thin the type out: Satoshi has real weights; the serif, mono and pen fonts have one, so they get a hairline stroke */
- .wl dd,.wl-fafo p:last-child{font-weight:500}
- .wl h2,.wl blockquote,.wl-en{-webkit-text-stroke:.4px currentColor}
- .wl-n,.wl dt,.wl figcaption,.wl cite,.wl-gita pre{-webkit-text-stroke:.3px currentColor}
- .wl-note{-webkit-text-stroke:.5px currentColor}
+ /* on a half-width picture the pen note gets lost in the photo, so it sits on a scrap of paper, inked heavier */
+ .wl .wl-note{padding:3px 8px 5px;background:#F4EFE6;color:var(--wl-pen);text-shadow:none;-webkit-text-stroke:.8px currentColor;box-shadow:0 2px 6px rgb(0 0 0 / 25%)}
 }
