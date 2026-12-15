@@ -8,12 +8,13 @@
       "meta": "2001",
       "note": "could watch a billion times",
       "art": {
-        "key": "posters/serendipity",
+        "key": "posters/serendipity-t",
         "width": 700,
-        "height": 394,
+        "height": 393,
         "alt": "Serendipity, key art",
         "sizes": "(max-width:767px) 92vw, 52vw",
-        "bigWidth": 1400
+        "bigWidth": 1000,
+        "titled": true
       }
     },
     {
@@ -26,7 +27,8 @@
         "height": 393,
         "alt": "The Martian, key art",
         "sizes": "(max-width:767px) 76vw, 37vw",
-        "bigWidth": 1000
+        "bigWidth": 1000,
+        "titled": true
       }
     },
     {
@@ -39,7 +41,8 @@
         "height": 998,
         "alt": "Severance, poster",
         "sizes": "(max-width:767px) 44vw, 22vw",
-        "bigWidth": 1000
+        "bigWidth": 1000,
+        "titled": true
       }
     },
     {
@@ -62,12 +65,13 @@
       "title": "About Fate",
       "meta": "2022",
       "art": {
-        "key": "posters/about-fate",
-        "width": 700,
-        "height": 933,
+        "key": "posters/about-fate-t",
+        "width": 220,
+        "height": 330,
         "alt": "About Fate, poster",
         "sizes": "(max-width:767px) 140px, 210px",
-        "bigWidth": 1086
+        "bigWidth": 220,
+        "titled": true
       }
     },
     {
@@ -75,12 +79,13 @@
       "title": "Forgetting Sarah Marshall",
       "meta": "2008",
       "art": {
-        "key": "posters/forgetting-sarah-marshall",
+        "key": "posters/forgetting-sarah-marshall-t",
         "width": 700,
-        "height": 394,
+        "height": 393,
         "alt": "Forgetting Sarah Marshall, key art",
         "sizes": "(max-width:767px) 260px, 420px",
-        "bigWidth": 1400
+        "bigWidth": 1000,
+        "titled": true
       }
     },
     {
@@ -88,12 +93,13 @@
       "title": "3 Body Problem",
       "meta": "2024–",
       "art": {
-        "key": "posters/3-body-problem",
+        "key": "posters/3-body-problem-t",
         "width": 700,
         "height": 998,
         "alt": "3 Body Problem, poster",
         "sizes": "(max-width:767px) 140px, 210px",
-        "bigWidth": 1000
+        "bigWidth": 1000,
+        "titled": true
       }
     },
     {
@@ -101,12 +107,13 @@
       "title": "The Proposal",
       "meta": "2009",
       "art": {
-        "key": "posters/the-proposal",
-        "width": 700,
-        "height": 998,
+        "key": "posters/the-proposal-t",
+        "width": 300,
+        "height": 450,
         "alt": "The Proposal, poster",
         "sizes": "(max-width:767px) 140px, 210px",
-        "bigWidth": 1000
+        "bigWidth": 300,
+        "titled": true
       }
     },
     {
@@ -121,12 +128,13 @@
       "title": "Silo",
       "meta": "2023–",
       "art": {
-        "key": "posters/silo",
+        "key": "posters/silo-t",
         "width": 700,
         "height": 394,
         "alt": "Silo, key art",
         "sizes": "(max-width:767px) 260px, 420px",
-        "bigWidth": 1400
+        "bigWidth": 860,
+        "titled": true
       }
     },
     {
@@ -134,40 +142,56 @@
       "title": "Masters of the Air",
       "meta": "2024",
       "art": {
-        "key": "posters/masters-of-the-air-wide",
+        "key": "posters/masters-of-the-air-t",
         "width": 700,
-        "height": 394,
+        "height": 393,
         "alt": "Masters of the Air, key art",
         "sizes": "(max-width:767px) 260px, 420px",
-        "bigWidth": 1400
+        "bigWidth": 1000,
+        "titled": true
       }
     },
     {
       "slug": "the-lincoln-lawyer",
       "title": "The Lincoln Lawyer",
       "meta": "2022–",
-      "tbc": true,
       "art": {
-        "key": "posters/the-lincoln-lawyer",
-        "width": 700,
-        "height": 999,
+        "key": "posters/the-lincoln-lawyer-t",
+        "width": 220,
+        "height": 330,
         "alt": "The Lincoln Lawyer, poster",
         "sizes": "(max-width:767px) 140px, 210px",
-        "bigWidth": 1050
+        "bigWidth": 220,
+        "titled": true
       }
     },
     {
       "slug": "top-gun",
-      "title": "Top Gun",
-      "meta": "year",
-      "tbc": true,
-      "tone": "ochre"
+      "title": "Top Gun: Maverick",
+      "meta": "2022",
+      "art": {
+        "key": "posters/top-gun-t",
+        "width": 700,
+        "height": 998,
+        "alt": "Top Gun: Maverick, poster",
+        "sizes": "(max-width:767px) 30vw, 16vw",
+        "bigWidth": 1000,
+        "titled": true
+      }
     },
     {
       "slug": "lucifer",
       "title": "Lucifer",
       "meta": "2016–2021",
-      "tone": "bay"
+      "art": {
+        "key": "posters/lucifer-t",
+        "width": 700,
+        "height": 998,
+        "alt": "Lucifer, poster",
+        "sizes": "(max-width:767px) 30vw, 16vw",
+        "bigWidth": 1000,
+        "titled": true
+      }
     }
   ]
 }

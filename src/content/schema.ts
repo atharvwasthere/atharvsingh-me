@@ -121,7 +121,9 @@ export const papersSchema = z.object({
 const film = z.object({
   slug: z.string(), title: z.string(), meta: z.string(), tbc: z.boolean().optional(), note: z.string().optional(),
   tone: z.enum(['paper', 'rust', 'bay', 'ochre']).optional(),
-  art: z.object({ key: z.string(), width: z.number(), height: z.number(), alt: z.string().min(1), sizes: z.string(), bigWidth: z.number() }).optional(),
+  art: z.object({ key: z.string(), width: z.number(), height: z.number(), alt: z.string().min(1), sizes: z.string(), bigWidth: z.number(),
+    /** the picture carries its own title, so the tile shows no text label */
+    titled: z.boolean().optional() }).optional(),
 }).refine((f) => Boolean(f.art) !== Boolean(f.tone), 'a film has either poster art or a typographic tone');
 export const filmsSchema = z.object({ lede: z.string(), credit: z.string(), featured: z.array(film), rest: z.array(film) });
 

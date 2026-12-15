@@ -26,6 +26,8 @@ const cells: Record<string, [Cell, Cell]> = {
   silo: [[5, 11, 4, 2], [3, 19, 4, 3]],
   'masters-of-the-air': [[9, 11, 4, 2], [1, 22, 6, 3]],
 };
+// where a picture's own title sits, when a cell's crop would cut it at the default centre
+const focus: Record<string, string> = { 'forgetting-sarah-marshall': '0% 50%' };
 const all = [...films.featured, ...films.rest];
 const missing = all.filter((f) => !cells[f.slug]).map((f) => f.slug);
 if (missing.length) throw new Error(`MovieHall: no cell for ${missing.join(', ')}; place it on the board`);
@@ -38,7 +40,7 @@ const board = all
       art,
       order: r * 100 + c,
       cls: art ? ['hf-t', 'has-p'] : ['hf-t', `hf-${film.tone}`, 'hf-type'],
-      style: `--c:${c};--r:${r};--cs:${cs};--rs:${rs};--mc:${mc};--mr:${mr};--mcs:${mcs};--mrs:${mrs}`,
+      style: `--c:${c};--r:${r};--cs:${cs};--rs:${rs};--mc:${mc};--mr:${mr};--mcs:${mcs};--mrs:${mrs}${focus[film.slug] ? `;--op:${focus[film.slug]}` : ''}`,
       sizes: `(max-width:767px) ${Math.round((mcs / 6) * 92)}vw, ${Math.round((cs / 12) * 92)}vw`,
       srcset: art
         ? `${mediaUrl(`${art.key}-350.webp`)} 350w, ${mediaUrl(`${art.key}-700.webp`)} 700w, ${mediaUrl(`${art.key}-1400.webp`)} ${art.bigWidth}w`
@@ -72,15 +74,17 @@ const board = all
                 {film.title}
               </span>
             )}
-            <span class="hf-meta">
-              <b>{film.title}</b> {film.meta}
-              {film.tbc && (
-                <>
-                  {' '}
-                  <span class="tbc">tbc</span>
-                </>
-              )}
-            </span>
+            {!art?.titled && (
+              <span class="hf-meta">
+                <b>{film.title}</b> {film.meta}
+                {film.tbc && (
+                  <>
+                    {' '}
+                    <span class="tbc">tbc</span>
+                  </>
+                )}
+              </span>
+            )}
           </li>
         ))
       }
