@@ -93,36 +93,28 @@
         "image": { "key": "site/wall/stamp", "widths": [480, 600, 726], "avif": true, "width": 726, "height": 896, "alt": "Atharv, engraved as a postage stamp, postmarked Bengaluru, December 2026" }
       },
       {
-        "kind": "belief", "n": "01", "title": "First, what's the actual problem?", "fig": "query",
-        "because": "What I'm asked to fix is often a symptom. If a part of the design can't answer \"what does this solve?\", it doesn't go in.",
-        "so": "We build less, and every piece has a reason."
+        "kind": "belief", "n": "01", "title": "First, what's the actual problem?", "fig": "query"
       },
       {
         "kind": "image", "id": "wright", "span": "w2", "rights": "check", "note": "it flew first, then they agreed", "caption": "the wright glider",
         "image": { "key": "site/wall/wright", "widths": [480, 800, 1280, 2396], "width": 2396, "height": 1052, "alt": "A biplane glider held up on a sand dune" }
       },
       {
-        "kind": "belief", "n": "02", "title": "I build the dumb version first.", "fig": "format",
-        "because": "I don't know where it's slow until it's slow. Reading the paper before that is reading answers to questions I haven't had yet.",
-        "so": "When I do open the paper, I know which page I need."
+        "kind": "belief", "n": "02", "title": "I build the dumb version first.", "fig": "format"
       },
       {
         "kind": "image", "id": "andromeda", "rights": "check", "quote": { "text": "Do not go gentle into that good night.", "cite": "Dylan Thomas" },
         "image": { "key": "site/wall/andromeda", "widths": [480, 800, 1000], "width": 1000, "height": 1212, "alt": "The Andromeda galaxy" }
       },
       {
-        "kind": "belief", "n": "03", "title": "I care where the milliseconds go.", "fig": "slow", "dark": true,
-        "because": "Why something is slow, and what it costs to run, is what pulled me from interfaces into backend. Speed is the part people feel and can't name.",
-        "so": "You get a number before and a number after, not \"it feels faster\"."
+        "kind": "belief", "n": "03", "title": "I care where the milliseconds go.", "fig": "slow", "dark": true
       },
       {
         "kind": "image", "id": "sojourner", "span": "w2", "rights": "public domain", "note": "one rock at a time", "caption": "sojourner, mars, 1997 · how I start on anything new",
         "image": { "key": "site/wall/sojourner", "widths": [480, 800, 1400], "width": 1400, "height": 700, "alt": "A small six-wheeled rover among rocks on a rust-coloured plain" }
       },
       {
-        "kind": "belief", "n": "04", "title": "I'll disagree once, clearly. Then I build the other design well.", "fig": "branches",
-        "because": "The system being right matters more than me being right. If my idea loses, the job is to make the chosen one as solid as mine would have been.",
-        "so": "Decisions don't stall, and nothing ships half-hearted."
+        "kind": "belief", "n": "04", "title": "I'll disagree once, clearly. Then I build the other design well.", "fig": "branches"
       },
       {
         "kind": "image", "id": "thumba", "rights": "check", "note": "start with what you have", "caption": "thumba, a rocket on a bicycle",
@@ -131,27 +123,21 @@
       {
         "kind": "convergence", "span": "w2", "sanskrit": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।", "english": "Your right is to the work, never to its fruit.",
         "code": "repeat until convergence {\n  θⱼ := θⱼ − α ∂J/∂θⱼ\n}",
-        "n": "05", "title": "Repeat until convergence.", "fig": "plot",
-        "because": "I don't control the outcome. I control the next iteration, and whether I show up for it.",
-        "so": "A bad week doesn't stop the loop."
+        "n": "05", "title": "Repeat until convergence.", "fig": "plot"
       },
       {
         "kind": "image", "id": "starship", "rights": "check", "word": "accelerate",
         "image": { "key": "site/wall/starship", "widths": [480, 800, 1200], "width": 1200, "height": 1444, "alt": "A Super Heavy booster coming down beside its launch tower, about to be caught by the tower's arms" }
       },
       {
-        "kind": "belief", "n": "06", "title": "\"I'll make it work, I'm insane.\"", "fig": "vault", "dark": true,
-        "because": "Talent changes by the day. Turning the dial one more time doesn't.",
-        "so": "If I said it'll get done, it's getting done."
+        "kind": "belief", "n": "06", "title": "\"I'll make it work, I'm insane.\"", "fig": "vault", "dark": true
       },
       {
         "kind": "image", "id": "bombe", "rights": "check", "note": "patience, as a machine", "caption": "the bombe",
         "image": { "key": "site/wall/bombe", "widths": [480, 757], "width": 757, "height": 840, "alt": "The front of a Bombe codebreaking machine, rows of drums" }
       },
       {
-        "kind": "belief", "n": "07", "title": "I learn in public.", "fig": "padlock",
-        "because": "Information should be free, and writing it down is how I find out what I didn't understand. I ship something, then read the paper that invented it.",
-        "so": "Whatever I figure out, the next person doesn't have to."
+        "kind": "belief", "n": "07", "title": "The third time, I build the thing that does it.", "fig": "terminal"
       },
       {
         "kind": "people", "title": "who I'm trying to live up to",

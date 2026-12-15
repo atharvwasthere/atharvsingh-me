@@ -40,10 +40,12 @@ const rightsCheck = '<!-- rights: check -->';
             <p class="wl-n">{t.n}</p>
             <h2>{t.title}</h2>
             <div class="wl-fig" data-fig={t.fig} aria-hidden="true" />
-            <dl>
-              <div><dt>because</dt><dd>{t.because}</dd></div>
-              <div><dt>so</dt><dd>{t.so}</dd></div>
-            </dl>
+            {t.because && (
+              <dl>
+                <div><dt>because</dt><dd>{t.because}</dd></div>
+                {t.so && <div><dt>so</dt><dd>{t.so}</dd></div>}
+              </dl>
+            )}
           </article>
         );
       if (t.kind === 'image')
@@ -69,10 +71,12 @@ const rightsCheck = '<!-- rights: check -->';
               <p class="wl-n">{t.n}</p>
               <h2>{t.title}</h2>
               <div class="wl-fig" data-fig={t.fig} aria-hidden="true" />
-              <dl>
-                <div><dt>because</dt><dd>{t.because}</dd></div>
-                <div><dt>so</dt><dd>{t.so}</dd></div>
-              </dl>
+              {t.because && (
+                <dl>
+                  <div><dt>because</dt><dd>{t.because}</dd></div>
+                  {t.so && <div><dt>so</dt><dd>{t.so}</dd></div>}
+                </dl>
+              )}
             </div>
           </article>
         );

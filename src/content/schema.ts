@@ -59,8 +59,8 @@ const wallImage = z.object({
   width: z.number().int().positive(), height: z.number().int().positive(), alt: z.string().min(1),
 });
 const span = z.enum(['w2', 'w3', 'h2']).optional();
-const reason = { because: z.string(), so: z.string() };
-const hairlineFig = z.enum(['query', 'format', 'slow', 'branches', 'plot', 'vault', 'padlock']);
+const reason = { because: z.string().optional(), so: z.string().optional() };
+const hairlineFig = z.enum(['query', 'format', 'slow', 'branches', 'plot', 'vault', 'terminal']);
 const wallTile = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('fafo'), span, n: z.string(), title: z.string(), text: z.string(), photo: photoId }),
   z.object({ kind: z.literal('stamp'), span, note: z.string(), image: wallImage }),
