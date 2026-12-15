@@ -15,7 +15,7 @@ const groups = quotes.groups.map((group) => ({
 ---
 
 <div class="qsh" aria-labelledby="qsh-h" data-island="quotes-shelf" data-on="visible">
-  <h3 id="qsh-h" class="sr">Lines and things said to him</h3>
+  <h3 id="qsh-h" class="sr">Lines and things said to me</h3>
   <div class="qsh-r">
     {
       groups.map((group) => (
@@ -30,8 +30,7 @@ const groups = quotes.groups.map((group) => ({
                 aria-controls={`qsh-c${q.i}`}
               />
               <span class="qsh-card" id={`qsh-c${q.i}`} role="note">
-                <span class="qsh-line">“{q.line}”</span>
-                {q.source && <span class="qsh-src">{q.source}</span>}
+                <span class="sr">“{q.line}”</span>
                 {q.credit && <span class="qsh-cr">via {q.credit}</span>}
                 {q.still && <Photo id={q.still} where={`home/quotes/${q.id}`} sizes="(max-width:700px) 60vw, 330px" />}
               </span>

@@ -82,7 +82,7 @@ summary{cursor:pointer}
 .ft-nav{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px;font:500 .875rem/1.3 var(--sans)}
 .ft-nav a{display:inline-flex;align-items:center;min-height:44px}
 .ft-h{margin:0;font:400 clamp(2rem,1.2rem + 1.8vw,2.9rem)/1.04 var(--serif);letter-spacing:-.025em;text-wrap:balance}
-.ft-meta{margin:14px 0 0;font:500 .875rem/1.5 var(--sans)}
+.ft-meta{margin:14px 0 0;font:600 .875rem/1.5 var(--sans)}
 /* footer pen notes: Bengaluru answers with the time there, "Still being added to." with the build date */
 .mi{position:relative}
 .mi-b{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;text-decoration:underline dotted 1px;text-underline-offset:3px}
@@ -110,9 +110,10 @@ summary{cursor:pointer}
 .ft-r .ft-say{right:max(var(--g),calc((100% - 1440px)/2 + var(--g)));text-align:right}
 .ft-r .ft-say .ft-h{margin-left:auto}
 .ft-l .ft-say{left:max(var(--g),calc((100% - 1440px)/2 + var(--g)))}
-.ft-home{--ft-strip:var(--ink);--ft-bh:clamp(320px,37.5vw,600px);--ft-pos:30% 78%;--ft-mpos:18% 100%;--ft-say:#1d2a4a;--ft-say-pen:#1d2a4a;--ft-say-y:30%}
-.ft-work{--ft-strip:#2C2A12;--ft-bh:clamp(300px,36vw,560px);--ft-pos:0 50%;--ft-mpos:0 50%;--ft-say:#1E3A22;--ft-say-pen:#1E3A22;--ft-say-y:30%}
-.ft-working-with-me{--ft-strip:#132F42;--ft-bh:clamp(340px,44vw,640px);--ft-pos:0 100%;--ft-mpos:0 100%;--ft-say:#E9C47E;--ft-say-pen:#F7E7C2;--ft-say-y:0%}
+.ft-home{--ft-strip:var(--ink);--ft-bh:clamp(320px,37.5vw,600px);--ft-pos:30% 78%;--ft-mpos:18% 100%;--ft-say:#0F1830;--ft-say-pen:#0F1830;--ft-say-y:30%}
+.ft-work{--ft-strip:#2C2A12;--ft-bh:clamp(300px,36vw,560px);--ft-pos:0 50%;--ft-mpos:0 50%;--ft-say:#10230F;--ft-say-pen:#10230F;--ft-say-y:30%}
+.ft-working-with-me{--ft-strip:#132F42;--ft-bh:clamp(340px,44vw,640px);--ft-pos:0 100%;--ft-mpos:0 100%;--ft-say:#F2D08F;--ft-say-pen:#F7E7C2;--ft-say-y:0%}
+.ft-working-with-me .ft-say{text-shadow:0 1px 3px rgb(8 18 28 / 85%),0 0 14px rgb(8 18 28 / 70%)}
 .ft-projects{--ft-strip:#2A0B02;--ft-bh:clamp(320px,38.9vw,600px);--ft-pos:80% 60%;--ft-mpos:72% 60%;--ft-say:#F4E6D6;--ft-say-pen:#F2A65A;--ft-say-y:30%}
 @media (max-width:900px){
  .ft-top{padding-block:40px 24px}

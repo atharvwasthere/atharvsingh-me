@@ -9,7 +9,6 @@ interface Props {
   lights: Lights;
 }
 const { lights } = Astro.props;
-const points = lights.reduce((sum, photo) => sum + photo.pts.length, 0);
 
 const frieze = ['207f8754', '88bc0b8f', '511e0a34', '400cb4f4', 'c26172af'];
 // Boxes in % of the collage (1320×893 desktop, 358×625 phone), as on the canvas: x, y, w, h.
@@ -31,7 +30,7 @@ const box = (n: typeof neon[number]) =>
       <figure class="ni-slab">
         <Photo id="ea43db90-slab" where="home/nights/slab" sizes="(max-width:599px) 37vw, (max-width:1023px) 29vw, 21vw" />
       </figure>
-      <div class="ni-t"><h2 id="nights-h">Night, mapped in light.</h2></div>
+      <div class="ni-t"><h2 id="nights-h">After work.</h2></div>
     </div>
     <ol class="nbF" aria-label="Five nights">
       {
@@ -43,27 +42,16 @@ const box = (n: typeof neon[number]) =>
       }
     </ol>
     <div class="lt" id="lights" data-island="light-map" data-on="visible">
-      <div class="lt-txt">
-        <h3>{lights.length} nights, only the lights kept.</h3>
-        <p class="lt-now" id="lt-now" aria-live="polite"></p>
-        <p class="lt-count" id="lt-count">{points} lights · {lights.length} nights</p>
-      </div>
-      <div class="lt-field" id="lt-field" aria-hidden="true">
-        <img class="lt-ph" id="lt-ph" alt="" decoding="async" />
-        <canvas id="lt-cv"></canvas>
-        <p class="lt-cap" id="lt-cap"></p>
-      </div>
-      <ul class="lt-th" id="lt-th" aria-label={`The ${lights.length} photos the lights come from`}>
+      <ul class="lt-field" aria-hidden="true">
         {
-          lights.map((photo, i) => (
-            <li>
-              <button type="button" data-i={i} aria-pressed="false" aria-label={`${when(photo.date)}, ${photo.note}`}>
-                <Photo id={photo.id} where="home/nights/lights" sizes="64px" decorative />
-              </button>
+          lights.map((photo) => (
+            <li hidden data-t={photo.date.slice(11, 16)} data-when={when(photo.date)}>
+              <Photo id={photo.id} where="home/nights/lights" sizes="(max-width:1023px) 92vw, 46vw" decorative />
             </li>
           ))
         }
       </ul>
+      <p class="lt-now" id="lt-now" aria-live="polite"></p>
     </div>
     <ul class="nbN" aria-label="Neon">
       {

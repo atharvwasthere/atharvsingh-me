@@ -24,7 +24,7 @@ const { interests, curiosities, films, quotes } = Astro.props;
           {interests.map((interest) => <li>{interest}</li>)}
         </ul>
       </div>
-      <ul class="cur-ph" aria-label="Things he has photographed">
+      <ul class="cur-ph" aria-label="Things I have photographed">
         {
           curiosities.clusters.map((cluster, i) => (
             <li class={`cl cl-${i + 1}`}>
@@ -38,7 +38,7 @@ const { interests, curiosities, films, quotes } = Astro.props;
                   )}
                 </div>
                 <figcaption>
-                  <b>{cluster.when}</b> {cluster.caption}
+                  {cluster.when}
                 </figcaption>
               </figure>
             </li>

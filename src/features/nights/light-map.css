@@ -1,3 +1,5 @@
-/* The night a light came from, behind its lights. */
-.lt-ph{position:absolute;object-fit:cover;opacity:0;transition:opacity .2s cubic-bezier(.23,1,.32,1);pointer-events:none}
-.lt-ph.on{opacity:.55}
+/* One night photo, picked by the visitor's clock; the square holds its place until then. */
+.lt-field:not(:has(li:not([hidden]))){aspect-ratio:1/1}
+.lt-field li{margin:0;animation:lt-in .3s cubic-bezier(.23,1,.32,1)}
+.lt-field img{display:block;width:100%;height:auto;max-height:80svh;object-fit:contain;background:none}
+@keyframes lt-in{from{opacity:0}}

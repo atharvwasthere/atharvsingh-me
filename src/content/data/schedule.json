@@ -1,6 +1,5 @@
 {
   "confirmed": false,
-  "source": "job and side-project hours from git commit times, Jun–Dec 2026",
   "categories": [
     {
       "code": "j",
@@ -40,13 +39,13 @@
     }
   ],
   "days": {
-    "Mon": "jzzzzzzzrpjjjjjjjjjjcppp",
-    "Tue": "jzzzzzzzrpjjjjjjjjjjcppp",
-    "Wed": "jzzzzzzzrpjjjjjjjjjjcppp",
-    "Thu": "jzzzzzzzrpjjjjjjjjjjcppp",
-    "Fri": "zzzzzzzzrpjjjjjjjjjcccpz",
-    "Sat": "zzzzzzzzzzcpppprwccccpzz",
-    "Sun": "zzzzzzzzzzccrrwwppccrpzz"
+    "Mon": "zzzzzzzzrpjjjjjjjjjjcppp",
+    "Tue": "zzzzzzzzrpjjjjjjjjjjcppp",
+    "Wed": "zzzzzzzzrpjjjjjjjjjjcppp",
+    "Thu": "zzzzzzzzrpjjjjjjjjjjcppp",
+    "Fri": "zzzzzzzzrpjjjjjjjjjcccpp",
+    "Sat": "zzzzzzzzzzcpppprwccccppp",
+    "Sun": "zzzzzzzzzzccrrwwppccrppp"
   },
   "dayTypes": {
     "weekday": {
