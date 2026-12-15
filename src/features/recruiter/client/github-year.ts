@@ -30,5 +30,11 @@ export const mount = (box: HTMLElement): ((e: Event) => void) => {
   box.addEventListener('pointerover', handle);
   box.addEventListener('pointerleave', () => hover.matches && pn.classList.remove('on'));
   box.addEventListener('click', handle);
+  // on touch the note is placed once, so it goes when the strip scrolls under it or a tap lands off a day
+  const hide = () => pn.classList.remove('on');
+  box.querySelector('.gh-scroll')?.addEventListener('scroll', hide, { passive: true });
+  document.addEventListener('pointerdown', (e) => {
+    if (!cell(e)) hide();
+  });
   return handle;
 };
