@@ -6,7 +6,7 @@ import { tileSizes, wallSrc, wallSrcset } from './lib/wall';
 interface Props {
   wall: HowIWork['wall'];
 }
-const { tiles, credits } = Astro.props.wall;
+const { tiles } = Astro.props.wall;
 const rightsCheck = '<!-- rights: check -->';
 ---
 
@@ -82,4 +82,3 @@ const rightsCheck = '<!-- rights: check -->';
     })
   }
 </section>
-<p class="wl-credits">{credits}</p>

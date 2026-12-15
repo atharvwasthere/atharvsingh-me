@@ -84,7 +84,6 @@ export const howIWorkSchema = z.object({
   wall: z.object({
     hero: z.object({ title: z.string(), lede: z.string(), photo: photoId }),
     tiles: z.array(wallTile).min(1),
-    credits: z.string(),
   }),
   page: z.object({
     title: z.string(), lede: z.string(),
