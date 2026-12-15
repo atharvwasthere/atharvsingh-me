@@ -55,7 +55,8 @@
         "height": 394,
         "alt": "Oppenheimer, key art",
         "sizes": "(max-width:767px) 60vw, 37vw",
-        "bigWidth": 1400
+        "bigWidth": 1400,
+        "titled": true
       }
     }
   ],
@@ -120,8 +121,15 @@
       "slug": "one-night-only",
       "title": "One Night Only",
       "meta": "2026",
-      "tbc": true,
-      "tone": "rust"
+      "art": {
+        "key": "posters/one-night-only-t",
+        "width": 600,
+        "height": 900,
+        "alt": "One Night Only, poster",
+        "sizes": "(max-width:767px) 30vw, 16vw",
+        "bigWidth": 600,
+        "titled": true
+      }
     },
     {
       "slug": "silo",
