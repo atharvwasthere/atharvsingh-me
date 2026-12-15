@@ -31,11 +31,7 @@
       "The Tail at Scale (CACM '13)"
     ],
     "next": [
-      "Raft",
-      "vLLM / PagedAttention"
-    ],
-    "progress": {
-      "tbc": "progress per paper: Atharv to add"
-    }
+      "Raft"
+    ]
   }
 }

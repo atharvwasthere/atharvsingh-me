@@ -4,7 +4,6 @@ import SubBar from '@/features/site/SubBar.astro';
 import ProjectsHeader from '@/features/projects/ProjectsHeader.astro';
 import MainBuilds from '@/features/projects/MainBuilds.astro';
 import Learning from '@/features/projects/Learning.astro';
-import Tools from '@/features/projects/Tools.astro';
 import Earlier from '@/features/projects/Earlier.astro';
 import '@/styles/pages-shared.css';
 import '@/features/projects/projects.css';
@@ -18,7 +17,6 @@ import { projectsGraph } from '@/features/seo/jsonld';
     <ProjectsHeader title={projects.title} photo={projects.photo} />
     <MainBuilds builds={projects.builds} more={projects.buildsMore} />
     <Learning shelfLede={projects.shelfLede} papers={papers} />
-    <Tools tools={projects.tools} />
     <Earlier earlier={projects.earlier} />
   </main>
 </BaseLayout>

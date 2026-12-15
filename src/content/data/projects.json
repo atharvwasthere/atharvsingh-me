@@ -6,20 +6,20 @@
       "key": "inferscope", "name": "InferScope",
       "what": "LLM observability SDK (pip-installable), self-host-first collector.",
       "facts": [
-        { "text": "Envelope encryption: DEK + KEK via AWS KMS, AES-256-GCM, fail-closed" },
-        { "text": "Stream abort fanned over Redis pub/sub so any replica can cancel" },
-        { "text": "Test suite 130 → 188 tests" },
-        { "text": "XAUTOCLAIM failure test run: dead consumer's entry reassigned and reprocessed" }
+        { "text": "Redis Streams consumer groups with a durable Postgres outbox fallback and idempotent ingestion: effectively-once processing across 3 live-tested failure scenarios, with telemetry kept off the chat request path" },
+        { "text": "6 services on a self-hosted k3s cluster on an Ubuntu VM: declarative manifests, readiness probes, a migration Job" },
+        { "text": "Reversible PII tokenization through per-message JSONB vaults, and an SDK wrapper for Bedrock, Gemini and Groq" },
+        { "text": "A streaming SSE chatbot with trace IDs carried across services; one idempotent ingestion endpoint validates, redacts and prices 3 providers" }
       ],
-      "link": { "tbc": "link tbc" }
+      "link": { "label": "github.com/atharvwasthere/Inferscope", "href": "https://github.com/atharvwasthere/Inferscope/" }
     },
     {
       "key": "fastlane", "name": "Fastlane",
       "what": "Go CLI for network benchmarking: ping, download, upload, packet loss.",
       "facts": [
-        { "text": "Convergence stopping via coefficient of variation (Welford)" },
-        { "text": "Prometheus output, CI threshold flags" },
-        { "text": "cobra + lipgloss + bubbletea" }
+        { "text": "Multi-stream HTTP/1.1 throughput, and DNS, TCP, TLS and time-to-first-byte latency through httptrace, reported as median and jitter" },
+        { "text": "Throughput sampled every 100 ms with the slow-start warm-up discarded; a run stops early once the relative standard error falls below 3% (Welford’s algorithm)" },
+        { "text": "Checked against live endpoints, with race-detector regression tests and a fail-closed --ci gate; they caught HTTP/2 multiplexing parallel streams onto one TCP connection, and error pages misreported as throughput" }
       ],
       "link": { "label": "github.com/atharvwasthere/fastlane", "href": "https://github.com/atharvwasthere/fastlane" }
     },
@@ -35,30 +35,6 @@
   ],
   "buildsMore": "Production work at Powerplay and SurgeGrowth is on",
   "shelfLede": "The papers behind “I shipped this, then read the paper that invented it”.",
-  "tools": [
-    { "name": "Go", "paras": [
-      "Go-based job processing and scheduling at SurgeGrowth: the job server and the job scheduler.",
-      "Fastlane, his network-benchmarking CLI, is Go too."
-    ] },
-    { "name": "AWS", "paras": [
-      "The Drive bulk download service runs on it: Lambda, S3 multipart uploads, an SQS fan-out, and DynamoDB counters with a conditional per-chunk write in one TransactWriteItems."
-    ] },
-    { "name": "Databases: MongoDB, DynamoDB, PostgreSQL, ClickHouse", "paras": [
-      "MongoDB: turned default:create:indexes into a minimal release command and a quarterly sync report. ClickHouse: found a CTE re-materialised on every page of an export, then raised the page size 10× to collapse the scans.",
-      "DynamoDB holds the bulk download completion counters."
-    ] },
-    { "name": "Python / FastAPI", "paras": [
-      "SurgeGrowth’s backend: soft delete through SQLAlchemy before_flush and do_orm_execute hooks, and a persistent httpx.AsyncClient."
-    ] },
-    { "name": "AI / ML", "paras": [
-      "Vertex AI Batch Prediction and Gemini for 50K+ ad videos; Sarvam Saaras v3 and Sarvam-30B for vernacular screening at a buildathon; InferScope for LLM observability.",
-      "Learning inference itself from no ML background."
-    ] },
-    { "name": "TypeScript / React", "paras": [
-      "He started React-first.",
-      "Now moving legacy file and image viewers onto a shared previewer at Powerplay."
-    ] }
-  ],
   "earlier": [
     { "name": "Encryptify", "what": "File encryption in C++: chunks processed in parallel threads, system calls and memory-mapped I/O.", "href": "https://github.com/atharvwasthere/encryptify", "label": "github.com/atharvwasthere/encryptify" },
     { "name": "Signal", "what": "A C++17 chat system on Boost.Asio: a 4-byte length-prefixed protocol, multi-room routing, per-session queues, backpressure for slow readers.", "href": "https://github.com/atharvwasthere/signal", "label": "github.com/atharvwasthere/signal" },

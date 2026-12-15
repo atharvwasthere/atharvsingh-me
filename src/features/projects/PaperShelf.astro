@@ -1,14 +1,12 @@
 ---
-import Tbc from '@/shared/Tbc.astro';
 import { DEFAULT_DRAWER, NAME, ORDER, byStatus, sayFor, titles } from './lib/shelf';
 import type { Papers } from '@/content/schema';
 
 interface Props {
   lede: string;
   papers: Papers['papers'];
-  note: Papers['note'];
 }
-const { lede, papers, note } = Astro.props;
+const { lede, papers } = Astro.props;
 // the destination a paper link opens, named in place of an arrow
 const dest = (url: string) => {
   if (url.endsWith('.pdf')) return 'pdf';
@@ -45,7 +43,6 @@ const data = JSON.stringify(titles(groups)).replace(/</g, '\\u003c');
           </div>
         ))
       }
-      <p class="ps-note">A paper moves to Done when a post based on it is published.{note && <Fragment>{' '}{typeof note === 'string' ? note : <Tbc text={note.tbc} />}</Fragment>}</p>
     </div>
     <script is:inline type="application/json" id="ps-data" set:html={data} />
   </div>

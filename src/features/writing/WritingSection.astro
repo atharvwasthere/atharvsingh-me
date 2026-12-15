@@ -1,6 +1,5 @@
 ---
 import './writing.css';
-import Tbc from '@/shared/Tbc.astro';
 import type { Site, Writing } from '@/content/schema';
 
 interface Props {
@@ -42,7 +41,6 @@ const pretty = (iso: string) => {
           {series.papers.map((paper) => <li>{paper}</li>)}
           {series.next.map((paper) => <li class="nx">{paper} <span>next</span></li>)}
         </ol>
-        {typeof series.progress !== 'string' && <p><Tbc text={series.progress.tbc} /></p>}
       </div>
     </div>
     <p class="wr-go">
