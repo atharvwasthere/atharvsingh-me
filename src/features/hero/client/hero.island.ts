@@ -7,17 +7,23 @@ const TYPES = [
 ] as const;
 
 const personas = (hero: HTMLElement) => {
+  const row = $('.who-row', hero);
   for (const input of $$<HTMLInputElement>('.who input', hero)) {
     input.addEventListener('change', () => {
       const url = new URL(location.href);
       url.searchParams.set('for', input.value);
       history.replaceState(null, '', url);
     });
+    // slide only the persona row; the browser refocuses this input when the tab comes back, so never scroll the page
     input.addEventListener('focus', () => {
-      input.closest('label')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      const label = input.closest('label');
+      if (!row || !label) return;
+      const r = label.getBoundingClientRect();
+      const c = row.getBoundingClientRect();
+      if (r.left < c.left) row.scrollLeft += r.left - c.left;
+      else if (r.right > c.right) row.scrollLeft += r.right - c.right;
     });
   }
-  const row = $('.who-row', hero);
   const hint = $('.swipe-hint', hero);
   if (row && hint) row.addEventListener('scroll', () => (hint.style.opacity = '0'), { once: true, passive: true });
 };
