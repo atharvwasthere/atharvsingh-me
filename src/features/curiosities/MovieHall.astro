@@ -1,6 +1,6 @@
 ---
 import { mediaUrl } from '@/shared/media';
-import type { Film, Films } from '@/content/schema';
+import type { Films } from '@/content/schema';
 
 interface Props {
   films: Films;
@@ -8,21 +8,44 @@ interface Props {
 const { films } = Astro.props;
 const note = films.featured.find((f) => f.note);
 
-const tile = (film: Film, index: number) => {
-  const art = film.art;
-  const ratio = art ? art.width / art.height : 0;
-  return {
-    film,
-    art,
-    cls: art ? ['hf-t', 'has-p', ratio > 1 ? 'hf-wide' : 'hf-tall'] : ['hf-t', `hf-${film.tone}`, 'hf-type'],
-    style: art ? `--ar:${ratio.toFixed(4)};--i:${index}` : `--i:${index}`,
-    srcset: art
-      ? `${mediaUrl(`${art.key}-350.webp`)} 350w, ${mediaUrl(`${art.key}-700.webp`)} 700w, ${mediaUrl(`${art.key}-1400.webp`)} ${art.bigWidth}w`
-      : '',
-  };
+// the board is one packed rectangle; each film's cell [column, row, columns, rows], desktop on a 12-wide grid, phone on 6
+type Cell = [number, number, number, number];
+const cells: Record<string, [Cell, Cell]> = {
+  serendipity: [[1, 1, 7, 4], [1, 1, 6, 3]],
+  severance: [[8, 1, 3, 4], [1, 4, 2, 3]],
+  'top-gun': [[11, 1, 2, 4], [5, 4, 2, 3]],
+  'the-martian': [[1, 5, 6, 3], [1, 7, 6, 3]],
+  'the-proposal': [[7, 5, 2, 3], [3, 10, 2, 3]],
+  '3-body-problem': [[9, 5, 2, 3], [1, 10, 2, 3]],
+  'about-fate': [[11, 5, 2, 3], [3, 4, 2, 3]],
+  'the-lincoln-lawyer': [[1, 8, 2, 3], [5, 16, 2, 3]],
+  oppenheimer: [[3, 8, 6, 3], [1, 13, 6, 3]],
+  'one-night-only': [[9, 8, 2, 3], [5, 10, 2, 3]],
+  lucifer: [[11, 8, 2, 3], [1, 19, 2, 3]],
+  'forgetting-sarah-marshall': [[1, 11, 4, 2], [1, 16, 4, 3]],
+  silo: [[5, 11, 4, 2], [3, 19, 4, 3]],
+  'masters-of-the-air': [[9, 11, 4, 2], [1, 22, 6, 3]],
 };
-const featured = films.featured.map((f, i) => tile(f, i));
-const rest = films.rest.map((f, i) => tile(f, i + films.featured.length));
+const all = [...films.featured, ...films.rest];
+const missing = all.filter((f) => !cells[f.slug]).map((f) => f.slug);
+if (missing.length) throw new Error(`MovieHall: no cell for ${missing.join(', ')}; place it on the board`);
+const board = all
+  .map((film) => {
+    const art = film.art;
+    const [[c, r, cs, rs], [mc, mr, mcs, mrs]] = cells[film.slug]!;
+    return {
+      film,
+      art,
+      order: r * 100 + c,
+      cls: art ? ['hf-t', 'has-p'] : ['hf-t', `hf-${film.tone}`, 'hf-type'],
+      style: `--c:${c};--r:${r};--cs:${cs};--rs:${rs};--mc:${mc};--mr:${mr};--mcs:${mcs};--mrs:${mrs}`,
+      sizes: `(max-width:767px) ${Math.round((mcs / 6) * 92)}vw, ${Math.round((cs / 12) * 92)}vw`,
+      srcset: art
+        ? `${mediaUrl(`${art.key}-350.webp`)} 350w, ${mediaUrl(`${art.key}-700.webp`)} 700w, ${mediaUrl(`${art.key}-1400.webp`)} ${art.bigWidth}w`
+        : '',
+    };
+  })
+  .sort((x, y) => x.order - y.order);
 ---
 
 <div class="hf" aria-labelledby="hf-h">
@@ -31,20 +54,6 @@ const rest = films.rest.map((f, i) => tile(f, i + films.featured.length));
     <p>{films.lede}</p>
   </div>
   <div class="hf-stage">
-    <ul class="hf-feat">
-      {
-        featured.map(({ film, art, cls, style, srcset }) => (
-          <li class:list={cls} style={style}>
-            {art && (
-              <img src={mediaUrl(`${art.key}-350.webp`)} srcset={srcset} sizes={art.sizes} width={art.width} height={art.height} alt={art.alt} loading="lazy" decoding="async" />
-            )}
-            <span class="hf-meta">
-              <b>{film.title}</b> {film.meta}
-            </span>
-          </li>
-        ))
-      }
-    </ul>
     {
       note && (
         <p class="hf-his">
@@ -52,14 +61,12 @@ const rest = films.rest.map((f, i) => tile(f, i + films.featured.length));
         </p>
       )
     }
-  </div>
-  <div class="hf-strip" tabindex="0" role="region" aria-label="More favourites, scrolls sideways">
-    <ul class="hf-rest">
+    <ul class="hf-board">
       {
-        rest.map(({ film, art, cls, style, srcset }) => (
+        board.map(({ film, art, cls, style, sizes, srcset }) => (
           <li class:list={cls} style={style}>
             {art ? (
-              <img src={mediaUrl(`${art.key}-350.webp`)} srcset={srcset} sizes={art.sizes} width={art.width} height={art.height} alt={art.alt} loading="lazy" decoding="async" />
+              <img src={mediaUrl(`${art.key}-350.webp`)} srcset={srcset} sizes={sizes} width={art.width} height={art.height} alt={art.alt} loading="lazy" decoding="async" />
             ) : (
               <span class="hf-word" aria-hidden="true">
                 {film.title}
