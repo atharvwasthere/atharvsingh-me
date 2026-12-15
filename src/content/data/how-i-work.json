@@ -5,8 +5,7 @@
       "What does taking ownership actually mean when something breaks?",
       "What happens when I disagree with a technical decision?"
     ],
-    "cta": { "label": "What working with me is like", "href": "/working-with-me/" },
-    "photo": "b2fe1d9f"
+    "cta": { "label": "What working with me is like", "href": "/working-with-me/" }
   },
   "page": {
     "title": "What is it like to work with Atharv?",
@@ -69,7 +68,7 @@
             "id": "learning", "short": "Still learning", "q": "Where is he still learning?",
             "records": [
               { "label": "Background", "text": "No prior ML background." },
-              { "label": "Path", "text": "nanoGPT build-from-scratch → KV cache → PagedAttention (vLLM) → Batching" }
+              { "label": "Path", "text": "nanoGPT build-from-scratch → KV cache → Batching" }
             ]
           }
         ]
@@ -78,10 +77,9 @@
   },
   "wall": {
     "hero": {
-      "title": "What I live by,",
-      "titleRest": "and who I'm trying to live up to.",
-      "image": { "key": "site/wall/kittyhawk", "widths": [800, 1280, 1600, 2396], "avif": true, "width": 2396, "height": 1348, "alt": "The 1902 Wright glider held up on a sand dune" },
-      "phone": { "key": "site/wall/kittyhawk-m", "widths": [480, 750, 1080], "avif": true, "width": 1080, "height": 2160 }
+      "title": "What is it like to work with Atharv?",
+      "lede": "What I live by.",
+      "photo": "b2fe1d9f"
     },
     "tiles": [
       {
@@ -126,8 +124,8 @@
         "n": "05", "title": "Repeat until convergence.", "fig": "plot"
       },
       {
-        "kind": "image", "id": "starship", "rights": "check", "word": "accelerate",
-        "image": { "key": "site/wall/starship", "widths": [480, 800, 1200], "width": 1200, "height": 1444, "alt": "A Super Heavy booster coming down beside its launch tower, about to be caught by the tower's arms" }
+        "kind": "image", "id": "starship", "rights": "check",
+        "image": { "key": "site/wall/starship", "widths": [480, 800, 1067], "width": 1067, "height": 1600, "alt": "A Super Heavy booster climbing on its engines against a teal sky, with the words “accelerate, anon”" }
       },
       {
         "kind": "belief", "n": "06", "title": "\"I'll make it work, I'm insane.\"", "fig": "vault", "dark": true
@@ -138,12 +136,8 @@
       },
       {
         "kind": "belief", "n": "07", "title": "The third time, I build the thing that does it.", "fig": "terminal"
-      },
-      {
-        "kind": "people", "title": "who I'm trying to live up to",
-        "names": ["Richard Feynman", "Alan Turing", "Aaron Swartz", "the Wright brothers", "Steve Jobs", "Elon Musk", "the people who carried a rocket on a bicycle at Thumba"]
       }
     ],
-    "credits": "Sojourner: NASA/JPL, Mars Pathfinder, 1997, public domain (PIA01120) · opening photo and Wright glider, 1902: NASA (GPN-2002-000125), public domain · the bombe: wartime photograph, public domain · Andromeda: David Dayag, CC BY-SA 4.0 · Super Heavy booster return, Starship flight 5, 13 Oct 2024: Steve Jurvetson, CC BY 2.0"
+    "credits": "Wright glider, 1902: NASA (GPN-2002-000125), public domain · Sojourner: NASA/JPL, Mars Pathfinder, 1997, public domain (PIA01120) · the bombe: wartime photograph, public domain · Andromeda: David Dayag, CC BY-SA 4.0"
   }
 }

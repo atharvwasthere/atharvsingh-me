@@ -55,7 +55,6 @@ const rightsCheck = '<!-- rights: check -->';
             <img src={wallSrc(t.image)} srcset={wallSrcset(t.image)} sizes={tileSizes(t.span)} width={t.image.width} height={t.image.height} alt={t.image.alt} loading="lazy" decoding="async" />
             {t.note && <span class="wl-note">{t.note}</span>}
             {t.quote && <blockquote>{t.quote.text}<cite>{t.quote.cite}</cite></blockquote>}
-            {t.word && <div class="wl-v" aria-hidden="true">{[...t.word].map((c) => <span>{c}</span>)}</div>}
             {t.caption && <figcaption>{t.caption}</figcaption>}
           </figure>
         );
@@ -80,12 +79,6 @@ const rightsCheck = '<!-- rights: check -->';
             </div>
           </article>
         );
-      return (
-        <section class:list={['wl-t wl-ppl', t.span]} aria-labelledby="wl-ppl-h">
-          <h2 id="wl-ppl-h">{t.title}</h2>
-          <ul>{t.names.map((n) => <li>{n}</li>)}</ul>
-        </section>
-      );
     })
   }
 </section>

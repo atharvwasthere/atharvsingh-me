@@ -88,12 +88,6 @@ if (existsSync(wall)) {
     encode(src, 'null', full, avif);
     if (statSync(`${full}.webp`).size > statSync(src).size) cpSync(src, `${full}.webp`);
   }
-  // the hero is composed by tools/media/compose-hero.py: a 16:9 frame, and a 1:2 one for phones; it is the page's LCP, so AVIF too
-  const hero = join(root, 'handoff/wall/hero');
-  if (existsSync(hero)) {
-    for (const w of [800, 1280, 1600, 2396]) encode(join(hero, 'kittyhawk.png'), `scale=${w}:-2:flags=lanczos`, join(out, `kittyhawk-${w}`), true);
-    for (const w of [480, 750, 1080]) encode(join(hero, 'kittyhawk-m.png'), `scale=${w}:-2:flags=lanczos`, join(out, `kittyhawk-m-${w}`), true);
-  } else console.log('handoff/wall/hero not found: run tools/media/compose-hero.py for the /working-with-me hero.');
   console.log(`wall: ${names.length} pictures`);
 } else console.log('handoff/wall not found: the /working-with-me wall pictures stay missing.');
 

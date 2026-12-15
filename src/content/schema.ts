@@ -71,20 +71,20 @@ const wallTile = z.discriminatedUnion('kind', [
     /** "check": a crop of Atharv's moodboard whose rights are not cleared yet. */
     rights: z.enum(['check', 'public domain']),
     note: z.string().optional(), caption: z.string().optional(),
-    quote: z.object({ text: z.string(), cite: z.string() }).optional(), word: z.string().optional(),
+    quote: z.object({ text: z.string(), cite: z.string() }).optional(),
   }),
   z.object({
     kind: z.literal('convergence'), span, sanskrit: z.string(), english: z.string(), code: z.string(),
     n: z.string(), title: z.string(), fig: hairlineFig, ...reason,
   }),
-  z.object({ kind: z.literal('people'), span, title: z.string(), names: z.array(z.string()).min(1) }),
 ]);
 
 export const howIWorkSchema = z.object({
-  home: z.object({ questions: z.array(z.string()).length(3), cta: link, photo: photoId }),
+  home: z.object({ questions: z.array(z.string()).length(3), cta: link }),
   wall: z.object({
-    hero: z.object({ title: z.string(), titleRest: z.string(), image: wallImage, phone: wallImage.omit({ alt: true }) }),
+    hero: z.object({ title: z.string(), lede: z.string(), photo: photoId }),
     tiles: z.array(wallTile).min(1),
+    credits: z.string(),
   }),
   page: z.object({
     title: z.string(), lede: z.string(),
@@ -107,17 +107,15 @@ export const projectsSchema = z.object({
     link: orTbc(link),
   })),
   buildsMore: z.string(), shelfLede: z.string(),
-  tools: z.array(z.object({ name: z.string(), paras: z.array(z.string()) })),
   earlier: z.array(z.object({ name: z.string(), what: z.string(), href: url, label: z.string() })),
 });
 
 export const writingSchema = z.object({
   posts: z.array(z.object({ title: z.string(), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), href: url })),
-  series: z.object({ name: z.string(), papers: z.array(z.string()), next: z.array(z.string()), progress: orTbc(z.string()) }),
+  series: z.object({ name: z.string(), papers: z.array(z.string()), next: z.array(z.string()) }),
 });
 
 export const papersSchema = z.object({
-  note: orTbc(z.string()).optional(),
   papers: z.array(z.object({ title: z.string(), venue: z.string(), url, status: z.enum(['done', 'now', 'next']) })),
 });
 
@@ -130,7 +128,7 @@ export const filmsSchema = z.object({ lede: z.string(), credit: z.string(), feat
 
 const clusterPhoto = z.object({ id: photoId, sizes: z.string().optional() });
 export const curiositiesSchema = z.object({
-  clusters: z.array(z.object({ main: clusterPhoto, detail: clusterPhoto.optional(), when: z.string(), caption: z.string() })),
+  clusters: z.array(z.object({ main: clusterPhoto, detail: clusterPhoto.optional(), when: z.string() })),
 });
 
 export const quotesSchema = z.object({
@@ -144,7 +142,6 @@ export const quotesSchema = z.object({
 const dayString = z.string().regex(/^[a-z]{24}$/);
 export const scheduleSchema = z.object({
   confirmed: z.boolean(),
-  source: z.string().optional(),
   categories: z.array(z.object({ code: z.string().length(1), key: z.string(), name: z.string(), doing: z.string() })),
   days: z.record(z.string(), dayString),
   dayTypes: z.record(z.enum(['weekday', 'saturday', 'sunday']), z.object({ day: z.string(), label: z.string() })),

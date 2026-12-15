@@ -1,22 +1,21 @@
-/* /working-with-me: the Earth hero and the "what I live by" wall (handoff/wall). */
+/* /working-with-me: the title and the How to Fly picture, then the "what I live by" wall (handoff/wall). */
 @font-face{font-family:'Damselfly';src:url(../../assets/fonts/Damselfly-Regular.woff2) format('woff2');font-display:optional}
 @font-face{font-family:'Geist Mono';src:url(../../assets/fonts/GeistMono-subset.woff2) format('woff2');font-display:optional}
 .wh,.wl,.wl-credits{--wl-night:#120E0B;--mono:'Geist Mono',ui-monospace,monospace;--pen-note:'Damselfly','Segoe Print','Bradley Hand',cursive;--wl-pen:#2337C6}
 
-/* the hero: Earth through the Orion window, the title in the black on its left */
-/* the room fills the screen under the sub-page bar: 73 px tall, 53 px at 640 px and below */
-.wh{position:relative;height:calc(100svh - 73px);min-height:560px;overflow:hidden;background:var(--wl-night);color:var(--n-ink)}
-.wh-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 100%}
-.wh::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgb(18 14 11 / 0) 90%,var(--wl-night) 100%)}
-.wh-t{position:absolute;z-index:2;left:clamp(20px,6vw,96px);right:clamp(20px,6vw,96px);top:clamp(32px,9vh,112px)}
-.wh h1{font:400 clamp(2.4rem,1rem + 4vw,5.4rem)/.95 var(--serif);letter-spacing:-.03em;max-width:10ch;color:var(--ink)}
-.wh h1 span{color:var(--ink-2)}
+/* the hero: the title on paper, the picture on its right; its foot darkens into the wall */
+.wh{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--gap);align-items:center;min-height:calc(100svh - 73px);box-sizing:border-box;padding:clamp(40px,5vw,80px) clamp(20px,6vw,96px) clamp(110px,12vw,180px);background:var(--paper);color:var(--ink)}
+.wh::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(80px,9vw,140px);pointer-events:none;background:linear-gradient(180deg,rgb(18 14 11 / 0),var(--wl-night))}
+.wh h1{font:400 clamp(2.6rem,1rem + 5vw,5.8rem)/.94 var(--serif);letter-spacing:-.04em;max-width:15ch}
+.wh-lede{margin-top:20px;font:400 1.1875rem/1.45 var(--serif);max-width:46ch;color:var(--ink-2)}
+.wh-fig{width:clamp(160px,19vw,290px)}
+.wh-fig img{display:block;width:100%;height:auto}
 
 /* the wall: edge to edge, no gutters, a 1 px black outline per tile, like a pinned board */
 .wl{content-visibility:auto;contain-intrinsic-size:auto 3500px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);grid-auto-flow:dense;background:#000;border-top:1px solid #000}
 .wl-t{position:relative;overflow:hidden;min-height:300px;margin:0;outline:1px solid #000}
 .wl-t.w2{grid-column:span 2}.wl-t.w3{grid-column:span 3}.wl-t.h2{grid-row:span 2}
-.wl-n,.wl dt,.wl figcaption,.wl cite,.wl-ppl h2,.wl-credits{font-family:var(--mono);letter-spacing:.06em;text-transform:lowercase}
+.wl-n,.wl dt,.wl figcaption,.wl cite,.wl-credits{font-family:var(--mono);letter-spacing:.06em;text-transform:lowercase}
 .wl-n{font-size:11px;line-height:1.3;color:var(--ink-3)}
 /* a note renders, and so fetches its pen font, only once it nears the screen; positioned, so skipping it moves nothing */
 .wl-note{content-visibility:auto;contain-intrinsic-size:auto 300px 34px;position:absolute;z-index:3;font:400 30px/1 var(--pen-note);color:#C9D3FF;transform:rotate(-5deg);text-shadow:0 1px 10px rgb(0 0 0 / 50%)}
@@ -27,14 +26,12 @@
 .wl-wright .wl-note{right:22px;top:18px;color:var(--wl-pen);text-shadow:none}
 .wl-sojourner img{object-position:42% 40%}
 .wl-sojourner .wl-note{left:20px;top:20px;color:var(--ink);text-shadow:none}
-.wl-thumba .wl-note{left:18px;top:20px;color:var(--wl-pen);text-shadow:0 0 12px rgb(255 255 255 / 80%)}
+.wl-thumba .wl-note{left:18px;top:20px;color:var(--wl-pen);text-shadow:0 0 2px #fff,0 0 5px #fff,0 0 12px rgb(255 255 255 / 90%)}
 .wl-bombe .wl-note{right:16px;top:18px}
 .wl-andromeda img{filter:brightness(.55)}
 .wl-andromeda blockquote{position:absolute;inset:auto 22px 22px;z-index:2;margin:0;font:400 clamp(1.4rem,1rem + 1vw,2rem)/1.15 var(--serif);letter-spacing:-.01em;color:#fff}
 .wl-andromeda cite{display:block;margin-top:10px;font-size:11px;line-height:1;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:rgb(255 255 255 / 75%)}
 .wl-starship{background:#0B0A0E}
-.wl-starship img{filter:brightness(.8) saturate(.9)}
-.wl-v{position:absolute;left:22px;right:22px;bottom:22px;z-index:2;display:flex;justify-content:space-between;font:400 clamp(1.4rem,1rem + 1vw,2rem)/1 var(--serif);color:#fff;text-shadow:0 1px 10px rgb(0 0 0 / 55%)}
 
 /* 00: the wallpaper */
 .wl-fafo{display:grid;grid-template-columns:1.1fr .9fr;background:#0B0908;color:var(--n-ink)}
@@ -73,21 +70,16 @@
 .wl-gita .wl-fig{max-width:300px;margin:10px auto 0}
 .wl-gita dl{margin-top:12px}
 
-/* who I'm trying to live up to */
-.wl-ppl{grid-column:1/-1;padding:26px;background:var(--paper);color:var(--ink)}
-.wl-ppl h2{margin-bottom:16px;font-size:12px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
-.wl-ppl ul{margin:0;padding:0;list-style:none;font:400 clamp(1.4rem,1rem + .8vw,1.8rem)/1.35 var(--serif);letter-spacing:-.01em}
-.wl-ppl ul{columns:2 320px;column-gap:48px}
-.wl-ppl li{break-inside:avoid;padding:4px 0;border-bottom:1px solid var(--rule)}
 
 .wl-credits{margin:0;padding:40px clamp(20px,6vw,96px) 60px;background:var(--wl-night);color:var(--n-2);font-size:13px;line-height:1.5;text-transform:none}
 
 @media (max-width:1100px){.wl{grid-template-columns:repeat(2,minmax(0,1fr))}.wl-t.w3,.wl-b:nth-last-child(2){grid-column:span 2}}
 @media (max-width:900px){.wl-fafo{grid-template-columns:1fr}}
 @media (max-width:640px){
- .wh{height:calc(100svh - 53px)}
- .wh-img{object-position:50% 100%}
- .wh h1{font-size:clamp(2.6rem,1.2rem + 5.4vw,7rem);max-width:13ch}
+ .wh{grid-template-columns:minmax(0,1fr);row-gap:24px;align-content:center;min-height:calc(100svh - 53px)}
+ .wh h1{font-size:clamp(2.1rem,9.4vw,2.6rem)}
+ .wh-lede{font-size:1.0625rem}
+ .wh-fig{width:46%}
  .wl{grid-template-columns:minmax(0,1fr)}
  .wl-t.w2,.wl-t.w3,.wl-b:nth-last-child(2){grid-column:auto}.wl-t.h2{grid-row:auto}
  .wl-img{min-height:340px}

@@ -1,7 +1,7 @@
 import type { HowIWork } from '@/content/schema';
 import { mediaUrl } from '@/shared/media';
 
-export type WallImage = Pick<HowIWork['wall']['hero']['image'], 'key' | 'widths' | 'width' | 'avif'>;
+export type WallImage = Pick<Extract<HowIWork['wall']['tiles'][number], { kind: 'image' }>['image'], 'key' | 'widths' | 'width' | 'avif'>;
 export type WallTile = HowIWork['wall']['tiles'][number];
 
 export const wallSrcset = (im: WallImage, ext: 'webp' | 'avif' = 'webp'): string =>
