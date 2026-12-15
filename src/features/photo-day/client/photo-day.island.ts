@@ -44,11 +44,19 @@ export const mount = (root: HTMLElement) => {
   const C: Card[] = $$('.pd-c', root)
     .map((el) => {
       const img = $<HTMLImageElement>('img', el)!, m = Number(el.dataset.m);
-      return { el, m, k: Math.floor(rel(m) / 60) + Math.random(), d: Math.random(), ar: Number(img.getAttribute('width')) / Number(img.getAttribute('height')), w: 0, h: 0, sp: 1, s: 0, x: 0, rot: 0 };
+      return { el, m, k: Math.floor(rel(m) / 60) + Math.random(), d: Math.random(), ar: Number(img.getAttribute('width')) / Number(img.getAttribute('height')), w: 0, h: 0, sp: 1, s: 0, x: 0, rot: (Math.random() - 0.5) * 10 };
     })
     .sort((a, b) => a.k - b.k);
 
   const L = { W: 0, H: 0, intro: 0, gap: 0 };
+  // the slot draws replay from one seed per visit, so a resize re-lays the same day instead of a new one
+  const seed = (Math.random() * 2 ** 32) >>> 0;
+  const prng = (a: number) => () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 
   // centre of card c at scroll s inside the field
   const centre = (c: Card, s: number) => L.H / 2 + (c.s - s) * c.sp;
@@ -70,7 +78,7 @@ export const mount = (root: HTMLElement) => {
     const rail = W * (phone ? 0.04 : 0.03) + 10;
     const width = (d: number) => (phone ? W * (0.36 + 0.24 * d) : Math.min(W * (0.1 + 0.11 * d), 360));
     C.forEach((c, i) => {
-      c.rot = (Math.random() - 0.5) * 10;
+      const rand = prng(seed + i);
       // size (and with it speed) and then the slot move away from the drawn ones only until a gap opens beside every
       // photo this one will meet on screen; shrinking is the last resort. No two photos ever overlap.
       const sizes = Array.from({ length: 11 }, (_, n) => n / 10).sort((a, b) => Math.abs(a - c.d) - Math.abs(b - c.d));
@@ -97,7 +105,7 @@ export const mount = (root: HTMLElement) => {
         if (open.length || n === tries.length - 1) {
           let best = rail, bestD = -1;
           for (let t = 0; t < 10 && open.length; t++) {
-            const [a, b] = open[Math.floor(Math.random() * open.length)]!, x = a + Math.random() * (b - a);
+            const [a, b] = open[Math.floor(rand() * open.length)]!, x = a + rand() * (b - a);
             const dmin = Math.min(1e9, ...near.concat(C.slice(Math.max(0, i - 3), i)).map((o) => Math.abs(x + c.w / 2 - o.x - o.w / 2)));
             if (dmin > bestD) [bestD, best] = [dmin, x];
           }
