@@ -56,6 +56,10 @@ const menu = (hero: HTMLElement) => {
     const target = e.target as Node;
     if (isOpen() && !nav.contains(target) && target !== btn) set(false);
   });
+  // past 900px the Menu button is hidden, so an open menu would leave the hero copy inert with no way to close it
+  matchMedia('(max-width:900px)').addEventListener('change', (e) => {
+    if (!e.matches && isOpen()) set(false);
+  });
 };
 
 const film = (hero: HTMLElement) => {
@@ -192,6 +196,7 @@ const requestFilm = (sl: HTMLElement, btn: HTMLButtonElement, ms: HTMLElement, s
       });
   };
   how.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     set(false);
     const box = document.createElement('div');
