@@ -83,7 +83,7 @@
       "label": "Designers",
       "text": [
         { "t": "I’m " },
-        { "t": "{design-driven}", "em": true },
+        { "t": "design-driven", "em": true },
         { "t": " and " },
         { "t": "while(I’m\u00a0≠\u00a0designer)", "em": true },
         { "t": " I know my way around design tools & can speak “creatively” with you." }
