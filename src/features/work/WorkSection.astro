@@ -47,6 +47,19 @@ const isTbc = (value: Work['employers'][number]['dates']): value is { tbc: strin
                   </li>
                 ))}
               </ul>
+              {co.homeMore && co.homeMore.length > 0 && (
+                <details class="co-more">
+                  <summary>
+                    <span class="co-more-n">{co.homeMore.length} more</span>
+                    <span class="co-more-f">fewer</span>
+                  </summary>
+                  <ul class="co-pts">
+                    {co.homeMore.map((b) => (
+                      <li>{b.text}</li>
+                    ))}
+                  </ul>
+                </details>
+              )}
             </div>
           </article>
         ))

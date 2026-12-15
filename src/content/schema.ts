@@ -35,13 +35,14 @@ const workItem = z.object({
   key: z.string().regex(/^[a-z0-9-]+$/), featured: z.boolean().optional(), title: z.string(),
   metric: z.string().optional(), detail: z.string(), post: url.optional(),
 });
+const homeBullet = z.object({ text: z.string(), link: link.optional() });
 export const workSchema = z.object({
   home: z.object({ intro: z.string(), links: z.array(link) }),
   employers: z.array(z.object({
     id: z.string(), name: z.string(), logo: z.enum(['powerplay']).optional(), when: z.string(),
     role: z.string(), dates: orTbc(z.string()), pageRole: orTbc(z.string()),
     what: z.string().optional(), pageWhat: z.string(),
-    homeBullets: z.array(z.object({ text: z.string(), link: link.optional() })),
+    homeBullets: z.array(homeBullet), homeMore: z.array(homeBullet).optional(),
     items: z.array(workItem),
   })),
   page: z.object({

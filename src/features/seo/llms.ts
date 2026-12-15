@@ -38,7 +38,7 @@ const employers = (detail: boolean) =>
       '',
       ...(detail
         ? e.items.map((i) => `- [${i.title}](${url(`/work/#${i.key}`)})${i.metric ? ` (${i.metric})` : ''}: ${i.detail}`)
-        : e.homeBullets.map((b) => `- ${b.text}`)),
+        : [...e.homeBullets, ...(e.homeMore ?? [])].map((b) => `- ${b.text}`)),
       '',
     ]),
   ).trimEnd();

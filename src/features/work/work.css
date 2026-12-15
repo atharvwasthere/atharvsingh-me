@@ -36,3 +36,14 @@
 .co-role{font:400 1.0625rem/1.3 var(--serif);color:var(--ink)}
 .co-pts a{color:var(--ink);text-underline-offset:3px;white-space:nowrap}
 .wk-go{margin-top:clamp(24px,3vw,40px);display:flex;flex-wrap:wrap;gap:12px 32px}
+/* the rest of each company's lines: in the HTML for search and find-in-page, opened by a plain summary */
+.co-more{margin-top:12px}
+.co-more summary{display:inline-block;cursor:pointer;list-style:none;font:600 .875rem/1.3 var(--sans);color:var(--ink);text-decoration:underline 1px color-mix(in srgb,var(--ink) 40%,transparent);text-underline-offset:.22em;text-decoration-skip-ink:auto}
+.co-more summary::-webkit-details-marker{display:none}
+.co-more summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+.co-more summary:is(:hover,:focus-visible){text-decoration-color:var(--ink)}
+.co-more-f,.co-more[open] .co-more-n{display:none}
+.co-more[open] .co-more-f{display:inline}
+.co-more .co-pts{margin-top:12px}
+@media (prefers-reduced-motion:no-preference){.co-more[open] .co-pts{animation:co-in 150ms cubic-bezier(.23,1,.32,1)}}
+@keyframes co-in{from{opacity:0}}

@@ -15,15 +15,19 @@
       "role": "Full Stack & Applied AI Engineer",
       "dates": "Since 23 Jun 2026",
       "pageRole": "Full Stack & Applied AI Engineer",
-      "what": "Series B construction-tech company, backed by Accel and Surge. Procurement and cash-flow infrastructure on top of project-management software.",
+      "what": "Procurement and payments software for construction companies. Series B, backed by Accel and Surge.",
       "pageWhat": "Series B construction-tech company (backed by Accel and Surge). Procurement and cash-flow infrastructure on top of project-management software.",
       "homeBullets": [
-        {
-          "text": "The Drive bulk download service: many files as one zip, built to fan out and scale.",
-          "link": { "label": "Write-up", "href": "https://blogs.atharvsingh.me/blog/how-i-designed-a-bulk-download-system-that-could-actually-scale" }
-        },
-        { "text": "Backend workflows, exports and reports." },
-        { "text": "Production debugging and ownership." }
+        {"text": "I own the bulk download service, which turns a project's files into one zip. It's about 3× faster (13.8 GB: ~463 s → 152 s) and designed to handle about 2 TB per job.", "link": {"label": "write-up", "href": "https://blogs.atharvsingh.me/blog/how-i-designed-a-bulk-download-system-that-could-actually-scale"}},
+        {"text": "Rebuilt the report exports. Our biggest customer's attendance report never finished; now it completes in one pass. All 38 reports stream, with 92% less memory per row."},
+        {"text": "Co-built a Sentry skill that reproduces a crash before fixing it. 7 engineers, 30 PRs, 25 merged fixes, and 88% of the crashes it took on were fixed by the first fix."},
+        {"text": "Pick up 30–35 business-requirement tickets a sprint; their turnaround went from about 7 days to 2."}
+      ],
+      "homeMore": [
+        {"text": "Made the end-to-end tests run in parallel, one tenant per worker: 1,611 tests ~4× faster, full suite 137 → 70 min in local benchmarks."},
+        {"text": "Built a test SDK that AI can write against. AI attempts at a benchmark test went from 0 of 13 passing to 10 of 13, and one test shrank from 162 lines to 15."},
+        {"text": "Found a ClickHouse export doing the same scan on every page, and cut the number of scans 10×."},
+        {"text": "Closed an external security-audit finding: uploaded PDFs now render with scripting off."}
       ],
       "items": [
         {
@@ -71,13 +75,16 @@
       "role": "Internship",
       "dates": "19 Nov 2025 – 31 May 2026",
       "pageRole": "SDE Intern",
+      "what": "AI startup backed by South Park Commons: an AI UGC ads builder and competitor tracker.",
       "pageWhat": "Internship. 239 branches, 1,614 commits (his retrospective).",
       "homeBullets": [
-        { "text": "A credit ledger." },
-        { "text": "Vertex AI batch inference." },
-        { "text": "Facebook Ad Library caching and leader election." },
-        { "text": "Billing systems." },
-        { "text": "Go-based job processing and scheduling." }
+        {"text": "Built a caching layer for the Facebook Ad Library: 75% lower API cost. Database-first leader election cut the race window from 500–700 ms to ~5 ms."},
+        {"text": "Put 50K ad videos through Gemini as batch jobs instead of one job per video: 5 hours to under 25 minutes, about half the cost."},
+        {"text": "Built the credit ledger (reserve, commit, release) so nothing double-charges, and moved billing from dollars to credits with the audit history intact."}
+      ],
+      "homeMore": [
+        {"text": "Billing page from 4 s to under 1 s."},
+        {"text": "Production bugs fixed in under 30 minutes, from report to deploy."}
       ],
       "items": [
         {
