@@ -21,10 +21,12 @@
   "knowsAbout": ["Go", "Python", "AWS", "GCP", "Backend systems"],
   "alumniOf": "VIT",
   "interests": [
-    "Reading classic CS research papers",
-    "Writing on the blog",
-    "Rabbit holes about startups and finance",
-    "Finance geek, not a pro: reads about markets and invests"
+    "How things work under the hood",
+    "Food, cooking and finding good places to eat",
+    "Stories I keep coming back to",
+    "Places, photographs and little discoveries",
+    "Music, night drives and solo time",
+    "Random rabbit holes"
   ],
   "personas": [
     {
