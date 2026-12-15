@@ -60,6 +60,8 @@
 .wl dl{display:grid;gap:8px;margin:auto 0 0;font-size:14px;line-height:1.45}
 .wl dt{margin-bottom:3px;font-size:10.5px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .wl dd{margin:0;color:var(--ink-2)}
+.wl-line{margin-top:auto;font:400 1.0625rem/1.45 var(--serif);color:var(--ink-2);text-wrap:pretty}
+.wl .wl-dk .wl-line{color:var(--n-ink)}
 
 /* 05: the Gita and gradient descent */
 .wl-gita{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;padding:26px;background:var(--bright);color:var(--ink);

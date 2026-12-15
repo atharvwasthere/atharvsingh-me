@@ -17,7 +17,7 @@ const rightsCheck = '<!-- rights: check -->';
         return (
           <article class:list={['wl-t wl-fafo', t.span]}>
             <div class="wl-say">
-              <p class="wl-n">{t.n}</p>
+              <p class="wl-n">{t.kicker}</p>
               <h2>{t.title}</h2>
               <p>{t.text}</p>
             </div>
@@ -37,9 +37,9 @@ const rightsCheck = '<!-- rights: check -->';
       if (t.kind === 'belief')
         return (
           <article class:list={['wl-t wl-b', t.span, t.dark && 'wl-dk']}>
-            <p class="wl-n">{t.n}</p>
             <h2>{t.title}</h2>
             <div class="wl-fig" data-fig={t.fig} aria-hidden="true" />
+            {t.line && <p class="wl-line">{t.line}</p>}
             {t.because && (
               <dl>
                 <div><dt>because</dt><dd>{t.because}</dd></div>
@@ -67,7 +67,6 @@ const rightsCheck = '<!-- rights: check -->';
               <pre>{t.code}</pre>
             </div>
             <div>
-              <p class="wl-n">{t.n}</p>
               <h2>{t.title}</h2>
               <div class="wl-fig" data-fig={t.fig} aria-hidden="true" />
               {t.because && (

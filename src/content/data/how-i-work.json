@@ -83,7 +83,7 @@
     },
     "tiles": [
       {
-        "kind": "fafo", "span": "w3", "n": "00 · in five words", "title": "I fuck around and find out.", "photo": "d1577e56",
+        "kind": "fafo", "span": "w3", "kicker": "in five words", "title": "I fuck around and find out.", "photo": "d1577e56",
         "text": "It's my wallpaper, and the honest version of how I learn: try the thing, see what breaks, then go read why. The printout on top is the paper I read afterwards."
       },
       {
@@ -91,28 +91,28 @@
         "image": { "key": "site/wall/stamp", "widths": [480, 600, 726], "avif": true, "width": 726, "height": 896, "alt": "Atharv, engraved as a postage stamp, postmarked Bengaluru, December 2026" }
       },
       {
-        "kind": "belief", "n": "01", "title": "First, what's the actual problem?", "fig": "query"
+        "kind": "belief", "title": "First, what's the actual problem?", "fig": "query"
       },
       {
         "kind": "image", "id": "wright", "span": "w2", "rights": "check", "note": "it flew first, then they agreed", "caption": "the wright glider",
         "image": { "key": "site/wall/wright", "widths": [480, 800, 1280, 2396], "width": 2396, "height": 1052, "alt": "A biplane glider held up on a sand dune" }
       },
       {
-        "kind": "belief", "n": "02", "title": "I build the dumb version first.", "fig": "format"
+        "kind": "belief", "title": "I build the dumb version first.", "fig": "format"
       },
       {
         "kind": "image", "id": "andromeda", "rights": "check", "quote": { "text": "Do not go gentle into that good night.", "cite": "Dylan Thomas" },
         "image": { "key": "site/wall/andromeda", "widths": [480, 800, 1000], "width": 1000, "height": 1212, "alt": "The Andromeda galaxy" }
       },
       {
-        "kind": "belief", "n": "03", "title": "I care where the milliseconds go.", "fig": "slow", "dark": true
+        "kind": "belief", "title": "I care where the milliseconds go.", "fig": "slow", "dark": true
       },
       {
         "kind": "image", "id": "sojourner", "span": "w2", "rights": "public domain", "note": "one rock at a time", "caption": "sojourner, mars, 1997 · how I start on anything new",
         "image": { "key": "site/wall/sojourner", "widths": [480, 800, 1400], "width": 1400, "height": 700, "alt": "A small six-wheeled rover among rocks on a rust-coloured plain" }
       },
       {
-        "kind": "belief", "n": "04", "title": "I'll disagree once, clearly. Then I build the other design well.", "fig": "branches"
+        "kind": "belief", "title": "I'll disagree once, clearly. Then I build the other design well.", "fig": "branches"
       },
       {
         "kind": "image", "id": "thumba", "rights": "check", "note": "start with what you have", "caption": "thumba, a rocket on a bicycle",
@@ -121,21 +121,22 @@
       {
         "kind": "convergence", "span": "w2", "sanskrit": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।", "english": "Your right is to the work, never to its fruit.",
         "code": "repeat until convergence {\n  θⱼ := θⱼ − α ∂J/∂θⱼ\n}",
-        "n": "05", "title": "Repeat until convergence.", "fig": "plot"
+        "title": "Repeat until convergence.", "fig": "plot"
       },
       {
         "kind": "image", "id": "starship", "rights": "check",
         "image": { "key": "site/wall/starship", "widths": [480, 800, 1067], "width": 1067, "height": 1600, "alt": "A Super Heavy booster climbing on its engines against a teal sky, with the words “accelerate, anon”" }
       },
       {
-        "kind": "belief", "n": "06", "title": "\"I'll make it work, I'm insane.\"", "fig": "vault", "dark": true
+        "kind": "belief", "title": "\"I'll make it work, I'm insane.\"", "fig": "vault", "dark": true,
+        "line": "To be insanely hopeful even after all that, you call it madness, I call it strength."
       },
       {
         "kind": "image", "id": "bombe", "rights": "check", "note": "patience, as a machine", "caption": "the bombe",
         "image": { "key": "site/wall/bombe", "widths": [480, 757], "width": 757, "height": 840, "alt": "The front of a Bombe codebreaking machine, rows of drums" }
       },
       {
-        "kind": "belief", "n": "07", "title": "The third time, I build the thing that does it.", "fig": "terminal"
+        "kind": "belief", "title": "The third time, I build the thing that does it.", "fig": "terminal"
       }
     ]
   }
