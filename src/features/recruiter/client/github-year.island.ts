@@ -1,4 +1,4 @@
-// The year fills in, day by day, every time the strip scrolls into view.
+// The year fills in, day by day, the first time the strip scrolls into view.
 // The hover notes load on the first hover or tap; events that land while they load are replayed once they mount.
 const EASE = 'cubic-bezier(.23,1,.32,1)';
 
@@ -7,8 +7,10 @@ export const mount = (box: HTMLElement): void => {
   const rects = [...box.querySelectorAll('rect[data-n]')];
   const stagger = Math.min(4, 1200 / rects.length);
   new IntersectionObserver(
-    ([e]) => {
-      if (!e?.isIntersecting || still.matches) return;
+    ([e], seen) => {
+      if (!e?.isIntersecting) return;
+      seen.disconnect();
+      if (still.matches) return;
       rects.forEach((r, i) => r.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: i * stagger, easing: EASE, fill: 'backwards' }));
     },
     { threshold: 0.4 },
