@@ -79,8 +79,16 @@
  .wh h1{font-size:clamp(2.1rem,9.4vw,2.6rem)}
  .wh-lede{font-size:1.0625rem}
  .wh-fig{width:46%}
- .wl{grid-template-columns:minmax(0,1fr)}
- .wl-t.w2,.wl-t.w3,.wl-b:nth-last-child(2){grid-column:auto}.wl-t.h2{grid-row:auto}
- .wl-img{min-height:340px}
+ /* text runs full width; pictures and the stamp pair up side by side (dense flow pulls the next one up beside them) */
+ .wl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wl-t,.wl-t.w2,.wl-t.w3,.wl-b:nth-last-child(2){grid-column:span 2}.wl-t.h2{grid-row:auto}
+ .wl-t.wl-img,.wl-t.wl-stamp{grid-column:span 1;min-height:260px}
+ .wl-t.wl-bombe{grid-column:span 2}
+ .wl-stamp{padding:16px}
+ .wl-b,.wl-gita{min-height:0}
+ .wl-b .wl-fig{max-width:200px}
+ .wl-note{font-size:22px;line-height:1.1;max-width:calc(100% - 28px)}
+ .wl-img figcaption{left:10px;right:10px;bottom:10px;font-size:11px}
+ .wl-andromeda blockquote{inset:auto 12px 12px;font-size:1.15rem}
  .wl-gita{grid-template-columns:1fr}
 }
