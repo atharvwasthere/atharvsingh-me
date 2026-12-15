@@ -332,7 +332,8 @@ const run = (root: HTMLElement, P: Input) => {
     pp.hidden = true;
   };
   const toggle = () => {
-    if (ended) return;
+    // the still (reduced motion, or autoplay refused) starts only from its own play button
+    if (ended || !play.hidden) return;
     if (video.paused) void video.play();
     else video.pause();
   };
