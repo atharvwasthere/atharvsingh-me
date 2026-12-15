@@ -1,6 +1,6 @@
 import { $$ } from '@/shared/dom';
 
-// A tap pins a spine's card open; arrow keys move along the spines; Escape unpins.
+// A tap pins a spine's card open; arrow keys move along the spines; Escape or a tap off the shelf unpins.
 export const mount = (shelf: HTMLElement) => {
   const spines = $$<HTMLButtonElement>('.qsh-sp', shelf);
   const pin = (spine: HTMLButtonElement | null) => {
@@ -9,6 +9,11 @@ export const mount = (shelf: HTMLElement) => {
       s.setAttribute('aria-expanded', String(s === spine));
     }
   };
+
+  // a pinned card sits over the page, so a tap anywhere off the shelf lets it go
+  document.addEventListener('pointerdown', (e) => {
+    if (!shelf.contains(e.target as Node)) pin(null);
+  });
 
   spines.forEach((spine, i) => {
     spine.addEventListener('click', () => pin(spine.getAttribute('aria-expanded') === 'true' ? null : spine));
