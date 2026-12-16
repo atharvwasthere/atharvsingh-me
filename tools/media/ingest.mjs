@@ -1,6 +1,7 @@
 // Turns the photo library into the site's AVIF + WebP ladders under .media/photos/<id>/<hash>/ (the R2 layout).
 // `node tools/media/ingest.mjs [--only id,id]` processes locally; `--force` re-encodes existing hashes (the hash ignores encoder settings); `--upload` pushes ingest.json's files to R2
-// and then fills the registry. Needs ffmpeg, cwebp, webpmux, avifenc, avifdec and swiftc.
+// and then fills the registry. Uploads skip every file already on R2: listed in .media/photos/uploaded.json, or answering 200 on the CDN (paths carry the
+// content hash, so a path that exists is byte-for-byte the same file); `--upload --all` sends everything again and rebuilds that list. Needs ffmpeg, cwebp, webpmux, avifenc, avifdec and swiftc.
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -12,9 +13,11 @@ const run = promisify(execFile);
 const root = process.cwd();
 const photosDir = join(root, '.media/photos');
 const ingestFile = join(photosDir, 'ingest.json');
+const uploadedFile = join(photosDir, 'uploaded.json');
 const registryFile = join(root, 'src/content/photos/registry.json');
 const library = process.env.PHOTO_LIBRARY ?? join(homedir(), 'Downloads/photo-library');
 const BUCKET = 'portfolio-assets';
+const CDN = 'https://cdn.atharvsingh.me';
 const WIDTHS = [480, 700, 1000, 1600, 2400];
 const CRISP_COOL =
   "curves=all='0/0 0.25/0.215 0.75/0.785 1/1',colorbalance=bs=0.04:bm=0.015:rh=-0.02,eq=saturation=1.04";
@@ -73,9 +76,22 @@ const readCsv = (text) => {
 const upload = async () => {
   if (!existsSync(ingestFile)) throw new Error('.media/photos/ingest.json not found: run media:ingest first.');
   const entries = JSON.parse(readFileSync(ingestFile, 'utf8'));
-  const jobs = entries.flatMap((e) =>
+  const all = entries.flatMap((e) =>
     readdirSync(join(root, '.media', e.key, e.hash)).map((name) => ({ path: `${e.key}/${e.hash}/${name}`, name })),
   );
+  // what is already on R2; a path names its content (key/hash/file), so a listed path never needs sending again
+  const done = new Set(!flag('--all') && existsSync(uploadedFile) ? JSON.parse(readFileSync(uploadedFile, 'utf8')) : []);
+  const save = () => writeFileSync(uploadedFile, `${JSON.stringify([...done].sort(), null, 2)}\n`);
+  // anything not on the list yet: ask the CDN first, so files uploaded before the list existed are not sent again
+  const unknown = all.filter((j) => !done.has(j.path));
+  if (!flag('--all'))
+    await pool(unknown, 16, async ({ path }) => {
+      const res = await fetch(`${CDN}/${path}`, { method: 'HEAD' }).catch(() => null);
+      if (res?.ok) done.add(path);
+    });
+  save();
+  const jobs = all.filter((j) => !done.has(j.path));
+  console.log(`${all.length - jobs.length} already on R2, ${jobs.length} to send.`);
   const failed = [];
   await pool(jobs, 6, async ({ path }) => {
     const type = path.endsWith('.avif') ? 'image/avif' : 'image/webp';
@@ -85,6 +101,8 @@ const upload = async () => {
         ['-y', 'wrangler@4', 'r2', 'object', 'put', `${BUCKET}/${path}`, '--file', join(root, '.media', path), '--content-type', type, '--cache-control', 'public, max-age=31536000, immutable', '--remote'],
         { env: { ...process.env, WRANGLER_HIDE_BANNER: 'true' } },
       );
+      done.add(path);
+      save(); // after every file, so an interrupted run resumes where it stopped
       console.log(`uploaded ${path}`);
     } catch (error) {
       failed.push(path);
@@ -101,7 +119,8 @@ const upload = async () => {
     return { id, key: e.key, hash: e.hash, widths: e.widths, ...rest, width: e.width, height: e.height, colour: e.colour, luminance: e.luminance };
   });
   writeFileSync(registryFile, `${JSON.stringify(registry, null, 2)}\n`);
-  console.log(`uploaded ${jobs.length} files; registry.json updated for ${entries.length} photos.`);
+  save();
+  console.log(`uploaded ${jobs.length} files (${all.length - jobs.length} skipped); registry.json updated for ${entries.length} photos.`);
 };
 
 if (flag('--upload')) {
