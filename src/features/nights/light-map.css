@@ -2,5 +2,8 @@
 .lt-field li{margin:0;animation:lt-in .3s cubic-bezier(.23,1,.32,1)}
 /* sized to the photo itself, so a tall one capped at 80svh leaves no bands of its placeholder colour beside it */
 .lt-field img{display:block;width:auto;max-width:100%;height:auto;max-height:80svh}
+/* only the photo picked for your time fades out at its edges into the dark; the rest of After work keeps its frames */
+.lt-field img{--fade:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);
+ -webkit-mask-image:var(--fade);-webkit-mask-composite:source-in;mask-image:var(--fade);mask-composite:intersect}
 @keyframes lt-in{from{opacity:0}}
 .lt[hidden]{display:none}

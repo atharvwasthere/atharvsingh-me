@@ -1,8 +1,5 @@
 .nights{background:var(--night);color:var(--n-ink);padding:clamp(56px,7vw,112px) 0 clamp(72px,8vw,128px)}
 .nights :focus-visible{outline-color:var(--n-ink)}
-/* every photo here fades out at its edges, so it sits in the dark with no frame */
-.nights img{--fade:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);
- -webkit-mask-image:var(--fade);-webkit-mask-composite:source-in;mask-image:var(--fade);mask-composite:intersect}
 .ni-open{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end}
 .ni-slab{grid-column:2/5}
 .ni-slab img{width:100%;aspect-ratio:443/788}
