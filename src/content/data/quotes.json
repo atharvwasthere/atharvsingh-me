@@ -10,7 +10,8 @@
       "id": "feelings",
       "group": "keep",
       "line": "I just have a lot of feelings.",
-      "still": "7d9c0f89"
+      "still": "7d9c0f89",
+      "lineInStill": true
     },
     {
       "id": "martian",
@@ -42,7 +43,8 @@
       "line": "If you have chemistry, you only need one other thing. — What’s that? — Timing. — But timing’s a bitch.",
       "source": "How I Met Your Mother",
       "still": "x-96561983",
-      "credit": "@scenesofhimym"
+      "credit": "@scenesofhimym",
+      "lineInStill": true
     },
     {
       "id": "just-do",

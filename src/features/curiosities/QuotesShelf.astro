@@ -30,7 +30,13 @@ const groups = quotes.groups.map((group) => ({
                 aria-controls={`qsh-c${q.i}`}
               />
               <span class="qsh-card" id={`qsh-c${q.i}`} role="note">
-                <span class="sr">“{q.line}”</span>
+                {q.lineInStill ? (
+                  <span class="sr">“{q.line}”</span>
+                ) : (
+                  <span class="qsh-q">
+                    “{q.line}”{q.source && <cite>{q.source}</cite>}
+                  </span>
+                )}
                 {q.credit && <span class="qsh-cr">via {q.credit}</span>}
                 {q.still && <Photo id={q.still} where={`home/quotes/${q.id}`} sizes="(max-width:700px) 60vw, 330px" />}
               </span>

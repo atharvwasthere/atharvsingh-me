@@ -137,6 +137,8 @@ export const quotesSchema = z.object({
   quotes: z.array(z.object({
     id: z.string(), group: z.string(), line: z.string().min(1), source: z.string().optional(),
     still: photoId.optional(), credit: z.string().optional(),
+    /** the still already shows the line (subtitles), so the card doesn't print it again */
+    lineInStill: z.boolean().optional(),
   })),
 });
 
