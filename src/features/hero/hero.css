@@ -32,7 +32,10 @@
 .hero-nav{position:absolute;right:4%;top:5.2%;display:flex;gap:1.7cqw;font:700 max(18.7px,1.3cqw)/1.2 'Satoshi',sans-serif}
 .hero-nav a{color:var(--h-nav);text-decoration:none;padding:.5em 0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
 .hero-nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.hero-nav .rec{font-weight:700}
+/* the recruiter's way in: the one solid thing on the film, top right */
+.hire{position:absolute;right:4%;top:calc(5.2% + max(18.7px,1.3cqw) * 1.2 + 1.6em);display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#FBF8F1;color:#1E140D;font:700 max(16px,1.05cqw)/1 'Satoshi',sans-serif;text-decoration:none;box-shadow:0 2px 14px rgba(0,0,0,.28);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.hire:active{transform:scale(.97)}
+.hire:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .hero-copy{position:absolute;left:15%;top:26%;width:43%;color:var(--h-ink)}
 .who{border:0;margin:0;padding:0;min-width:0}
 .who legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -78,6 +81,7 @@
  .sig{left:12px;top:10px;width:58px}
  .hero-nav{display:none}
  .hero-nav.open{display:flex;flex-direction:column;gap:2px;top:68px;right:16px;padding:10px 16px;border-radius:12px;background:rgba(20,26,22,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+ .hire{right:95px;top:18px;min-height:38px;padding:0 12px;font-size:13px}
  .menu-btn{display:block;position:absolute;right:16px;top:18px;font:600 15px 'Satoshi',sans-serif;color:#fff;background:rgba(20,26,22,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
  .hero-copy{left:0;right:0;width:auto;top:14%;padding-inline:16px}
  .who-row{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:16px;scrollbar-width:none;gap:22px;
