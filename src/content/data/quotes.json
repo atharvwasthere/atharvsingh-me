@@ -3,10 +3,6 @@
     {
       "id": "keep",
       "label": "Lines worth keeping"
-    },
-    {
-      "id": "said",
-      "label": "Said to me"
     }
   ],
   "quotes": [
@@ -53,12 +49,6 @@
       "group": "keep",
       "line": "What is it you truly desire?",
       "source": "Lucifer"
-    },
-    {
-      "id": "therapist",
-      "group": "said",
-      "line": "smart to tu hai / therapist banja",
-      "still": "f7195a8b"
     }
   ]
 }
