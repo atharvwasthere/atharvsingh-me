@@ -1,5 +1,6 @@
 /* One night photo, picked by the visitor's clock; the block stays hidden when no photo is near their hour. */
 .lt-field li{margin:0;animation:lt-in .3s cubic-bezier(.23,1,.32,1)}
-.lt-field img{display:block;width:100%;height:auto;max-height:80svh;object-fit:contain;background:none}
+/* sized to the photo itself, so a tall one capped at 80svh leaves no bands of its placeholder colour beside it */
+.lt-field img{display:block;width:auto;max-width:100%;height:auto;max-height:80svh}
 @keyframes lt-in{from{opacity:0}}
 .lt[hidden]{display:none}
