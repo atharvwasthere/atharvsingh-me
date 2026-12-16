@@ -2242,5 +2242,99 @@
     "height": 4096,
     "colour": "#2c2a2a",
     "luminance": 0.165
+  },
+  {
+    "id": "q-mars",
+    "key": "photos/q-mars",
+    "hash": "ef9fe04456",
+    "widths": [
+      480,
+      700,
+      1000
+    ],
+    "alt": "Sojourner, the small Mars Pathfinder rover, among rocks on the rust-coloured plain of Mars, 1997",
+    "sections": [
+      "Quotes"
+    ],
+    "width": 1400,
+    "height": 700,
+    "colour": "#9f7d57",
+    "luminance": 0.509
+  },
+  {
+    "id": "q-ship",
+    "key": "photos/q-ship",
+    "hash": "c9a8bbd05b",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
+    "alt": "A beige Macintosh 128K from 1984 with its keyboard and mouse, in a dark museum case",
+    "sections": [
+      "Quotes"
+    ],
+    "width": 1920,
+    "height": 1771,
+    "colour": "#635648",
+    "luminance": 0.343
+  },
+  {
+    "id": "q-passion",
+    "key": "photos/q-passion",
+    "hash": "129759d4e1",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
+    "alt": "Wollman Rink in Central Park under snow, a few skaters below the Manhattan skyline",
+    "sections": [
+      "Quotes"
+    ],
+    "width": 1920,
+    "height": 1275,
+    "colour": "#888f9c",
+    "luminance": 0.559
+  },
+  {
+    "id": "q-just-do",
+    "key": "photos/q-just-do",
+    "hash": "ec38d5c100",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
+    "alt": "An F/A-18F jet launching off an aircraft carrier's deck in full afterburner",
+    "sections": [
+      "Quotes"
+    ],
+    "width": 1920,
+    "height": 1371,
+    "colour": "#838b8f",
+    "luminance": 0.54
+  },
+  {
+    "id": "q-desire",
+    "key": "photos/q-desire",
+    "hash": "1b828c176a",
+    "widths": [
+      480,
+      700,
+      1000,
+      1600
+    ],
+    "alt": "The 110 freeway glowing red with light trails into downtown Los Angeles at night",
+    "sections": [
+      "Quotes"
+    ],
+    "width": 1920,
+    "height": 1169,
+    "colour": "#433223",
+    "luminance": 0.205
   }
 ]

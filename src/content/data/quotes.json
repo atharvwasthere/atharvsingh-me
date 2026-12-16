@@ -16,19 +16,25 @@
       "id": "martian",
       "group": "keep",
       "line": "I’m gonna have to science the shit out of this.",
-      "source": "The Martian"
+      "source": "The Martian",
+      "still": "q-mars",
+      "credit": "NASA/JPL · public domain"
     },
     {
       "id": "passion",
       "group": "keep",
       "line": "The Greeks didn’t write obituaries. They only asked one question after a man died: ‘Did he have passion?’",
-      "source": "Serendipity"
+      "source": "Serendipity",
+      "still": "q-passion",
+      "credit": "Jorge Láscar · CC BY 2.0"
     },
     {
       "id": "ship",
       "group": "keep",
       "line": "Real artists ship.",
-      "source": "Steve Jobs"
+      "source": "Steve Jobs",
+      "still": "q-ship",
+      "credit": "Sailko · CC BY 3.0"
     },
     {
       "id": "timing",
@@ -42,13 +48,17 @@
       "id": "just-do",
       "group": "keep",
       "line": "Don’t think. Just do.",
-      "source": "Top Gun: Maverick"
+      "source": "Top Gun: Maverick",
+      "still": "q-just-do",
+      "credit": "U.S. Navy · public domain"
     },
     {
       "id": "desire",
       "group": "keep",
       "line": "What is it you truly desire?",
-      "source": "Lucifer"
+      "source": "Lucifer",
+      "still": "q-desire",
+      "credit": "Ron Reiring · CC BY-SA 2.0"
     }
   ]
 }
