@@ -17,11 +17,22 @@
       "still": "7d9c0f89"
     },
     {
-      "id": "stella",
+      "id": "martian",
       "group": "keep",
-      "line": "I don’t want Stella back, okay?",
-      "source": "How I Met Your Mother",
-      "still": "f-528ef19f_f1_t1.2s"
+      "line": "I’m gonna have to science the shit out of this.",
+      "source": "The Martian"
+    },
+    {
+      "id": "passion",
+      "group": "keep",
+      "line": "The Greeks didn’t write obituaries. They only asked one question after a man died: ‘Did he have passion?’",
+      "source": "Serendipity"
+    },
+    {
+      "id": "ship",
+      "group": "keep",
+      "line": "Real artists ship.",
+      "source": "Steve Jobs"
     },
     {
       "id": "timing",
@@ -30,6 +41,18 @@
       "source": "How I Met Your Mother",
       "still": "x-96561983",
       "credit": "@scenesofhimym"
+    },
+    {
+      "id": "just-do",
+      "group": "keep",
+      "line": "Don’t think. Just do.",
+      "source": "Top Gun: Maverick"
+    },
+    {
+      "id": "desire",
+      "group": "keep",
+      "line": "What is it you truly desire?",
+      "source": "Lucifer"
     },
     {
       "id": "therapist",
