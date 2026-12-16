@@ -1,0 +1,45 @@
+---
+import { work } from '@/content';
+
+interface Props {
+  /** the work item this case tells; its detail and write-up come from work.json */
+  item: string;
+  id: string;
+  class?: string;
+  at?: string;
+  title?: string;
+  before?: string;
+  after?: string;
+  x?: string;
+  /** one line on the product, where the case doesn't open with it */
+  ctx?: string;
+  'data-v'?: string;
+}
+const { item: key, id, class: cls, at, title, before, after, x, ctx, ...rest } = Astro.props;
+const employer = work.employers.find((e) => e.items.some((i) => i.key === key));
+const item = employer?.items.find((i) => i.key === key);
+if (!employer || !item) throw new Error(`Case: no work item "${key}"`);
+---
+
+<article class:list={['cs', cls]} id={id} aria-labelledby={`${id}-h`} {...rest}>
+  <header class="cs-h">
+    <p class="cs-at">{at ?? employer.name}</p>
+    <h3 id={`${id}-h`}>{title ?? item.title}</h3>
+    <p class:list={['cs-num', { 'cs-num-m': !before }]}>
+      {before ? <Fragment><s>{before}</s> <span aria-hidden="true">→</span> <b>{after}</b></Fragment> : <b>{after ?? item.metric}</b>}
+      {x && <span class="cs-x">{x}</span>}
+    </p>
+  </header>
+  {ctx && <p class="cs-biz">{ctx}</p>}
+  <p class="cs-did">{item.detail}</p>
+  <slot name="own" />
+  {
+    Astro.slots.has('default') && (
+      <details class="cs-dg">
+        <summary>See it drawn</summary>
+        <slot />
+      </details>
+    )
+  }
+  {item.post && <p class="cs-post"><a href={item.post}>The full write-up<span class="ext" aria-hidden="true">↗</span></a></p>}
+</article>

@@ -1,12 +1,24 @@
 ---
+import Case from './Case.astro';
 import CaseVertex from './CaseVertex.astro';
 import CaseBulkDownload from './CaseBulkDownload.astro';
 import CaseAdLibrary from './CaseAdLibrary.astro';
+import type { Work } from '@/content/schema';
+
+interface Props {
+  cases: Work['page']['cases'];
+}
+const { cases } = Astro.props;
+// the three that come with a drawing; every other case is its text and number
+const drawn: Record<string, typeof CaseVertex> = { 'bulk-download': CaseBulkDownload, 'fb-cache': CaseAdLibrary, vertex: CaseVertex };
 ---
 
 <section class="rw-sec cases" id="cases" aria-labelledby="cs-h" data-island="case-steppers" data-on="visible">
-  <h2 id="cs-h">Three cases, drawn</h2>
-  <CaseVertex />
-  <CaseBulkDownload />
-  <CaseAdLibrary />
+  <h2 id="cs-h">Cases</h2>
+  {
+    cases.map((key) => {
+      const Drawn = drawn[key];
+      return Drawn ? <Drawn /> : <Case item={key} id={`case-${key}`} />;
+    })
+  }
 </section>

@@ -1,7 +1,11 @@
-<article class="cs cs-bd" id="case-bulk-download" aria-labelledby="cs-bd-h">
- <header class="cs-h"><p class="cs-at">Powerplay · Bulk download service, owner</p><h3 id="cs-bd-h">From a disk to a stream to a fan-out</h3>
-  <p class="cs-num"><s>~463 s</s> <span aria-hidden="true">→</span> <b>152 s</b> <span class="cs-x">50 files, 13.8 GB</span></p></header>
- <p class="cs-ctx">I inherited a weak first pass. It changed in three stages; each stage below keeps its numbers where they happened.</p>
+---
+import Case from './Case.astro';
+import { work } from '@/content';
+---
+
+<Case item="bulk-download" id="case-bulk-download" class="cs-bd" at="Powerplay · Bulk download service, owner" title="From a disk to a stream to a fan-out" before="~463 s" after="152 s" x="50 files, 13.8 GB" ctx={work.employers.find((e) => e.id === 'powerplay')?.what}>
+ <p class="cs-foot" slot="own">The two-table design that shipped is my lead’s; I added the conditional write and the counters.</p>
+ <p class="cs-ctx">It changed in three stages; each stage below keeps its numbers where they happened.</p>
  <form class="cs-ctl" autocomplete="off"><fieldset class="seg"><legend class="sr">Stage</legend><label><input type="radio" name="bdv" value="1"><span>1 · One Lambda, /tmp</span></label><label><input type="radio" name="bdv" value="2"><span>2 · Streamed</span></label><label><input type="radio" name="bdv" value="3" checked><span>3 · Fanned out</span></label></fieldset></form>
  <div class="bd" data-v="3">
   <div class="bd-st" data-st="1"><div class="bd-flow"><span class="bd-n">S3 objects</span><svg class="cs-arr" viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24m-5-4 5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="bd-n bd-fn">one Lambda</span><svg class="cs-arr" viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24m-5-4 5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="bd-n bd-disk">/tmp<small>capped at 10 GB</small></span><svg class="cs-arr" viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24m-5-4 5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="bd-n">zip → S3</span></div>
@@ -20,5 +24,4 @@
    </div>
    <p class="bd-say">Two atomic counters on the job row: every terminal outcome, and successes. The worker whose ADD comes back with total = chunk count collapses the job. A conditional per-chunk write turns an SQS redelivery into a no-op.</p></div>
  </div>
- <p class="cs-foot">The two-table design that shipped is my lead’s; I added the conditional write and the counters.</p>
-</article>
+</Case>

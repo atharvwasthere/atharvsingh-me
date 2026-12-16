@@ -40,13 +40,17 @@ export const workSchema = z.object({
   home: z.object({ intro: z.string(), links: z.array(link) }),
   employers: z.array(z.object({
     id: z.string(), name: z.string(), logo: z.enum(['powerplay']).optional(), when: z.string(),
-    role: z.string(), dates: orTbc(z.string()), pageRole: orTbc(z.string()),
+    role: z.string(), dates: orTbc(z.string()), brief: z.string(), pageRole: orTbc(z.string()),
     what: z.string().optional(), pageWhat: z.string(),
     homeBullets: z.array(homeBullet), homeMore: z.array(homeBullet).optional(),
     items: z.array(workItem),
   })),
   page: z.object({
+    headline: z.string(), seeking: z.string(),
     numbers: z.array(z.object({ value: z.string(), label: z.string() })).length(3),
+    stack: z.array(z.string()),
+    /** /work's cases, in order: item keys; Experience leaves these out */
+    cases: z.array(z.string()),
     results: z.array(z.object({ what: z.string(), where: z.string(), before: z.string().optional(), after: z.string(), context: z.string() })),
     skills: z.array(z.object({ label: z.string(), items: z.array(z.string()) })),
     skillsNote: orTbc(z.string()).optional(),

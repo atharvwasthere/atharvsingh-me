@@ -4,11 +4,12 @@ import type { Work } from '@/content/schema';
 
 interface Props {
   employers: Work['employers'];
+  skip: string[];
 }
-const { employers } = Astro.props;
+const { employers, skip } = Astro.props;
 ---
 
 <section class="rw-sec" aria-labelledby="x-h">
   <h2 id="x-h">Experience</h2>
-  {employers.map((e) => <Employer employer={e} />)}
+  {employers.map((e) => <Employer employer={e} skip={skip} />)}
 </section>

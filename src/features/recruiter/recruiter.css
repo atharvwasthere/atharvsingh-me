@@ -1,21 +1,42 @@
 .pg-work{background:var(--bright)}
 .pg-work .bar{background:var(--bright)}
 .rw{padding-bottom:clamp(64px,7vw,104px)}
-.rw-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding-top:clamp(32px,4.5vw,72px);align-items:start}
-.rw-id{grid-column:1/9;grid-row:1}
-.rw-id h1{margin-top:14px;font-variation-settings:'ELSH' 25}
-.rw-role{margin-top:18px;font:400 clamp(1.25rem,1.1rem + .7vw,1.7rem)/1.3 var(--serif)}
-.rw-sum{margin-top:12px;color:var(--ink-2);max-width:56ch}
-.rw-ph{grid-column:10/13;grid-row:1/3}
-.rw-ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.rw-links{grid-column:1/9;grid-row:2;margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;font-weight:700}
+.rw-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding-top:clamp(28px,3.4vw,56px);align-items:start}
+.rw-top>*{grid-column:1/-1}
+.rw-top h1{font-size:clamp(2.5rem,1.6rem + 3.4vw,4.6rem);font-variation-settings:'ELSH' 25}
+/* phones: a small square face beside the name; the box is fixed so nothing shifts as it loads */
+.rw-me{display:flex;align-items:center;gap:14px}
+.rw-ph{flex:none;width:64px;height:64px}
+.rw-ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px}
+/* desktop: the text takes columns 1–8, a 4:5 portrait sits in 10–12 beside its four rows, the numbers run full width below */
+@media (min-width:900px){
+ .rw-me{display:contents}
+ /* the photo's extra height falls under the links row, so the text keeps its own spacing */
+ .rw-top{grid-template-rows:auto auto auto 1fr}
+ .rw-links{align-self:start}
+ .rw-top h1{grid-column:1/9;grid-row:1}
+ .rw-head{grid-column:1/9;grid-row:2}
+ .rw-want{grid-column:1/9;grid-row:3}
+ .rw-links{grid-column:1/9;grid-row:4}
+ .rw-ph{grid-column:10/13;grid-row:1/span 4;align-self:start;justify-self:end;width:min(100%,280px);height:auto;aspect-ratio:4/5}
+ .rw-ph img{border-radius:12px}
+}
+.rw-head{grid-column:1/10;margin-top:14px;font:400 clamp(1.3rem,1.05rem + 1vw,1.95rem)/1.25 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.rw-want{margin-top:12px;font:600 1.0625rem/1.4 var(--sans);color:var(--ink-2)}
+.rw-links{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;font-weight:700}
 .rw-links a{display:inline-flex;align-items:center;min-height:44px}
 .rw-links .tbc{font-weight:500}
-.rw-nums{margin-top:clamp(36px,4.5vw,64px)}
-.rw-nums ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
-.rw-nums li{padding:18px 20px 20px 0;border-bottom:1px solid var(--rule)}
-.rw-nums b{display:block;font:900 clamp(1.9rem,1.2rem + 2.4vw,3.4rem)/1 var(--sans);letter-spacing:-.04em}
+.rw-links .rw-cv{background:var(--ink);border-color:var(--ink);color:var(--bright);text-decoration:none}
+.rw-nums{margin-top:clamp(24px,2.6vw,36px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);border-top:2px solid var(--ink)}
+.rw-nums li{padding:14px 0 16px;border-bottom:1px solid var(--rule)}
+.rw-nums b{display:block;font:900 clamp(1.6rem,1.1rem + 1.6vw,2.7rem)/1 var(--sans);letter-spacing:-.04em}
 .rw-nums span{display:block;margin-top:8px;font-size:.9375rem;color:var(--ink-2)}
+.rw-facts{margin-top:clamp(18px,2vw,28px);display:grid;grid-template-columns:5fr 4fr 3fr;gap:16px var(--gap)}
+.rw-facts dt{font:700 .8125rem/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+.rw-facts dd{margin-top:6px;font-size:.9375rem;line-height:1.45}
+.rw-facts dd span{display:block;color:var(--ink-2)}
+.rw-facts .re{font-size:.9375rem}
+.rw-print{margin-top:clamp(40px,4vw,64px)}
 .rw-sec{margin-top:clamp(48px,5.5vw,88px)}
 .rw-sec>h2{font:700 .8125rem/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
 .rw-sec>h2 small{font-weight:500;letter-spacing:0;text-transform:none;margin-left:10px;font-size:.875rem}
@@ -67,17 +88,21 @@
  .rw-split>h2{margin-bottom:12px}
 }
 @media (max-width:640px){
- .rw-top{grid-template-columns:minmax(0,1fr) 30%;column-gap:14px;align-items:start}
- .rw-id{grid-column:1}
- .rw-ph{grid-column:2;grid-row:1;margin-top:34px}
- .rw-ph{grid-row:1}
- .rw-links{grid-column:1/-1;grid-row:2;gap:2px 16px;margin-top:12px}
- .rw-role{font-size:1.125rem}
- .rw-sum{font-size:.9375rem}
- .rw-nums ul{grid-template-columns:1fr}
- .rw-nums li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:baseline;gap:12px;padding:12px 0}
- .rw-nums b{font-size:1.6rem}
- .rw-nums span{margin-top:0;font-size:.875rem}
+ .rw-top{padding-top:20px}
+ .rw-top h1{font-size:2.5rem}
+ .rw-head{grid-column:1/-1;margin-top:8px;font-size:1.1875rem}
+ .rw-want{margin-top:8px;font-size:.9375rem}
+ .rw-links{margin-top:10px;gap:0 14px;font-size:.9375rem}
+ .rw-links .rw-cv{padding:0 14px}
+ .rw-nums{grid-template-columns:1fr;margin-top:14px}
+ .rw-nums li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:baseline;gap:12px;padding:8px 0}
+ .rw-nums b{font-size:1.125rem}
+ .rw-nums span{margin-top:0;font-size:.8125rem;line-height:1.3}
+ .rw-facts{grid-template-columns:1fr;gap:10px;margin-top:14px}
+ .rw-facts dt{font-size:.6875rem}
+ .rw-facts dd{margin-top:2px;font-size:.875rem;line-height:1.4}
+ .rw-facts dd+dd{margin-top:4px}
+ .rw-facts .re{font-size:.875rem}
  .res thead{display:none}
  .res tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:7px 0;border-bottom:1px solid var(--rule)}
  .res td{border:0;padding:0}
@@ -93,14 +118,17 @@
 @media print{
  @page{margin:16mm 16mm 18mm;@bottom-left{content:"Atharv Singh · atharvsingh.me/work";font:8pt sans-serif;color:#777}@bottom-right{content:counter(page) " / " counter(pages);font:8pt sans-serif;color:#777}}
  .pg-work{background:#fff;color:#000;font-size:11pt;line-height:1.5}
- .rw-ph,#print,.rw-more,.rw-nums,.gh-box,.gh-head a,.rw-links li:has(>a[href$=".pdf"]),.rw-links li:has(#print){display:none!important}
+ .rw-ph,#print,.rw-more,.rw-nums,.cs-dg,.cs-post,.gh-box,.gh-head a,.rw-links li:has(>a[href$=".pdf"]),.rw-links li:has(#print){display:none!important}
  .pg-work *{color:#000!important}
  /* the PDF keeps links clickable: they read as quiet underlines, and the contact row spells out each address */
  .rw a{text-decoration:underline;text-decoration-thickness:.5pt;text-underline-offset:2pt}
  .rw-top{padding-top:0;display:block}
- .rw-id h1{font-size:30pt}
- .rw-role{max-width:none;margin-top:4pt}
- .rw-sum{max-width:60ch;font-size:11pt}
+ .rw-top h1{font-size:30pt}
+ .rw-head{max-width:none;margin-top:4pt;font-size:14pt}
+ .rw-want{margin-top:4pt;font-size:11pt}
+ .rw-facts{display:block;margin-top:12pt}
+ .rw-facts>div+div{margin-top:8pt}
+ .rw-facts dd{font-size:10.5pt}
  .rw-links{margin-top:10pt;gap:0 16pt;font-weight:400;font-size:9.5pt}
  .rw-links a{min-height:0}
  .rw-links a[data-p]{font-size:0}
@@ -143,8 +171,17 @@
 .cs-num{grid-column:8/13;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font:900 clamp(1.5rem,1.1rem + 1.4vw,2.4rem)/1 var(--sans);letter-spacing:-.035em;justify-content:flex-end;text-align:right}
 .cs-num s{font-weight:500;font-size:.6em;color:var(--ink-3);text-decoration-color:var(--orange)}
 .cs-num>span[aria-hidden]{font-weight:400;font-size:.6em;color:var(--orange)}
+/* a case with no before → after shows its metric line, smaller */
+.cs-num-m{font-size:clamp(1.1rem,.95rem + .6vw,1.5rem);letter-spacing:-.02em}
 .cs-x{flex-basis:100%;font:400 .9375rem/1.3 var(--serif);letter-spacing:0;color:var(--accent)}
 .cs-ctx{margin-top:12px;max-width:64ch;color:var(--ink-2)}
+.cs-biz{margin-top:14px;max-width:70ch;font-size:.9375rem;color:var(--ink-3)}
+.cs-did{margin-top:8px;max-width:72ch;font-size:1.0625rem;line-height:1.55}
+.cs-post{margin-top:12px}
+.cs-post a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.cs-dg>summary{display:flex;align-items:center;min-height:44px;margin-top:10px;font-weight:700;cursor:pointer}
+/* the drawing comes after the words: open on desktop, folded on phones (no ::details-content → folded everywhere) */
+@supports selector(::details-content){@media (min-width:641px){.cs-dg>summary{display:none}.cs-dg::details-content{content-visibility:visible}}}
 .cs-ctl{margin-top:16px}
 .cs-cap{margin-top:14px;max-width:70ch;font:400 1.125rem/1.45 var(--serif);min-height:4.4em}
 .cs-foot{margin-top:12px;font-size:.9375rem;color:var(--ink-2);max-width:78ch}
@@ -295,7 +332,9 @@
  .al-a2 em{display:none}
 }
 @media print{
- .cases{display:none}
+ .cs{break-inside:avoid}
+ .cs-h h3{font-size:16pt}
+ .cs-num{font-size:12pt}
 }
 .re .co-n{display:inline-flex;font-weight:700}
 .re .co-logo{height:1em}

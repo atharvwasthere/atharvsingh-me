@@ -1,7 +1,8 @@
-<article class="cs cs-vx" id="case-vertex" aria-labelledby="cs-vx-h">
- <header class="cs-h"><p class="cs-at">SurgeGrowth · Vertex AI batch pipeline</p><h3 id="cs-vx-h">Thirteen thousand jobs became one</h3>
-  <p class="cs-num"><s>5–6 h</s> <span aria-hidden="true">→</span> <b>14–24 min</b> <span class="cs-x">at about 50% of the cost</span></p></header>
- <p class="cs-ctx">The product analysed competitor ad videos from spreadsheets users uploaded. One row, one video in GCS.</p>
+---
+import Case from './Case.astro';
+---
+
+<Case item="vertex" id="case-vertex" class="cs-vx" at="SurgeGrowth · Vertex AI batch pipeline" title="Thirteen thousand jobs became one" before="5–6 h" after="14–24 min" x="at about 50% of the cost" ctx="The product analysed competitor ad videos from spreadsheets users uploaded. One row, one video in GCS.">
  <div class="cs-ctl"><ol class="cs-steps" aria-label="Steps"><li><button type="button" class="cs-step" data-s="1" aria-pressed="true"><span class="cs-sn">1</span>Before</button></li><li><button type="button" class="cs-step" data-s="2" aria-pressed="false"><span class="cs-sn">2</span>Serialise</button></li><li><button type="button" class="cs-step" data-s="3" aria-pressed="false"><span class="cs-sn">3</span>Submit once</button></li><li><button type="button" class="cs-step" data-s="4" aria-pressed="false"><span class="cs-sn">4</span>Poll</button></li><li><button type="button" class="cs-step" data-s="5" aria-pressed="false"><span class="cs-sn">5</span>Re-map</button></li></ol></div>
  <div class="vx" data-s="1">
   <div class="vx-lane vx-b" data-on="1">
@@ -26,4 +27,4 @@
  </div>
  <p class="cs-cap" id="vx-cap" aria-live="polite">Every row was its own Vertex job: 13K rows meant 13K jobs, queued against a quota of about 25–30 concurrent jobs shared by every sheet, workspace and user. A big sheet took 5–6 hours.</p>
  <script is:inline type="application/json" id="vx-caps">["Every row was its own Vertex job: 13K rows meant 13K jobs, queued against a quota of about 25\u201330 concurrent jobs shared by every sheet, workspace and user. A big sheet took 5\u20136 hours.", "All the rows go into one JSONL file, each line carrying its row ID, uploaded to GCS.", "One Batch Prediction job. Vertex parallelises inside it, outside the concurrent-job quota. The Batch API takes up to 200K rows.", "Vertex has no webhooks. On submit the sheet job is marked \u201cpartial success\u201d; a poller runs every 10 minutes, finds those jobs and GETs their status.", "On completion the poller downloads the output JSONL. Output order isn\u2019t guaranteed, so each response is matched back to its row by ID before the database is updated."]</script>
-</article>
+</Case>

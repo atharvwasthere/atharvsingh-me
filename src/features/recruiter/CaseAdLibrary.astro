@@ -1,6 +1,9 @@
-<article class="cs cs-al" id="case-fb-cache" data-v="app" aria-labelledby="cs-al-h">
- <header class="cs-h"><p class="cs-at">SurgeGrowth · Facebook Ad Library cache + leader election</p><h3 id="cs-al-h">Closing the race window</h3>
-  <p class="cs-num"><s>500–700 ms</s> <span aria-hidden="true">→</span> <b>~5 ms</b> <span class="cs-x">40% cache hits · ~75% lower cost</span></p></header>
+---
+import Case from './Case.astro';
+import { work } from '@/content';
+---
+
+<Case item="fb-cache" id="case-fb-cache" class="cs-al" data-v="app" at="SurgeGrowth · Facebook Ad Library cache + leader election" title="Closing the race window" before="500–700 ms" after="~5 ms" x="40% cache hits · ~75% lower cost" ctx={work.employers.find((e) => e.id === 'surgegrowth')?.what}>
  <p class="cs-ctx">Two requests for the same Ad Library page arrive close together. Only one should do the fetch; the other should piggyback on it.</p>
  <form class="cs-ctl" autocomplete="off"><fieldset class="seg"><legend class="sr">Where the check lives</legend><label><input type="radio" name="alv" value="app" checked><span>Check in the app</span></label><label><input type="radio" name="alv" value="db"><span>Unique index in the DB</span></label></fieldset></form>
  <div class="al" role="img" aria-labelledby="al-say">
@@ -13,4 +16,4 @@
  </div>
  <p class="cs-cap" id="al-say"><span class="for-app">The check and the write are separate steps, 500–700 ms apart. Anything that lands in between sees nothing pending and fetches too.</span><span class="for-db">A unique partial index on page ID + pending status makes the insert itself the check. The second insert hits ON CONFLICT / IntegrityError and waits for the first. The window shrinks to about 5 ms.</span></p>
  <p class="cs-foot">Around it: a TTL strategy, piggyback execution and fire-and-forget async caching. Where A and B sit on the axis is illustrative; the window sizes are the measured ones.</p>
-</article>
+</Case>

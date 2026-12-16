@@ -5,12 +5,16 @@ import type { Work } from '@/content/schema';
 
 interface Props {
   employer: Work['employers'][number];
+  /** item keys the cases above already tell */
+  skip: string[];
 }
-const { employer: e } = Astro.props;
+const { employer: e, skip } = Astro.props;
 // "Since 23 Jun 2026" reads "since …" mid-line
 const dates = typeof e.dates === 'string' ? e.dates.replace(/^Since /, 'since ') : null;
-const featured = e.items.filter((i) => i.featured);
-const rest = e.items.filter((i) => !i.featured);
+const items = e.items.filter((i) => !skip.includes(i.key));
+// with every featured item told as a case, the rest are the list
+const featured = items.some((i) => i.featured) ? items.filter((i) => i.featured) : items;
+const rest = items.filter((i) => !featured.includes(i));
 ---
 
 <article class="rx">
