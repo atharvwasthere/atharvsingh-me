@@ -8,10 +8,8 @@ interface Props {
   site: Site;
 }
 const { site } = Astro.props;
-// ?v=3: the clean (no watermark) film replaced files first served as immutable
-const poster = (name: string) => `${mediaUrl(`video/${name}.webp`)}?v=3`;
-const wide = [800, 1280, 1920].map((w) => `${poster(`poster-${w}`)} ${w}w`).join(', ');
-const phone = [480, 640, 960].map((w) => `${poster(`poster-m-${w}`)} ${w}w`).join(', ');
+const sketch = (w: number) => mediaUrl(`video/poster-sketch-${w}.webp`);
+const wide = [800, 1280, 1920].map((w) => `${sketch(w)} ${w}w`).join(', ');
 const nav = [
   { label: 'Work', href: '#work' },
   { label: 'Projects', href: '/projects/' },
@@ -28,24 +26,19 @@ const nav = [
   aria-label="Introduction"
   data-island="hero"
   data-on="load"
-  data-media={mediaUrl('video/')}
 >
   <div class="hero-film">
-    <picture>
-      <source media="(max-width:900px)" srcset={phone} sizes="90vh" />
-      <img
-        src={poster('poster-1280')}
-        srcset={wide}
-        sizes="100vw"
-        width="1920"
-        height="1080"
-        alt=""
-        fetchpriority="high"
-        decoding="async"
-        onload="this.classList.add('in')"
-      />
-    </picture>
-    <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+    <img
+      src={sketch(1280)}
+      srcset={wide}
+      sizes="(max-width:900px) 105vh, 100vw"
+      width="1920"
+      height="1080"
+      alt=""
+      fetchpriority="high"
+      decoding="async"
+      onload="this.classList.add('in')"
+    />
   </div>
   <div class="hero-ui">
     <a class="sig" href="/" aria-label={`${site.person.name}, home`}><Signature /></a>
@@ -108,10 +101,6 @@ const nav = [
       </div>
     </div>
   </div>
-  <button class="vt" type="button" aria-pressed="false" aria-label="Pause background video">
-    <svg class="pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"></path></svg>
-    <svg class="play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"></path></svg>
-  </button>
 </section>
 <script is:inline>
   (function () {

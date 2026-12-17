@@ -1,25 +1,14 @@
 ---
 import { mediaUrl } from '@/shared/media';
 
-const set = (prefix: string, widths: number[]) =>
-  widths.map((w) => `${mediaUrl(`video/${prefix}-${w}.webp`)}?v=3 ${w}w`).join(', ');
+const sketch = (w: number) => mediaUrl(`video/poster-sketch-${w}.webp`);
 ---
 
 <link
   rel="preload"
   as="image"
-  media="(min-width:901px)"
-  href={`${mediaUrl('video/poster-1280.webp')}?v=3`}
-  imagesrcset={set('poster', [800, 1280, 1920])}
-  imagesizes="100vw"
-  fetchpriority="high"
-/>
-<link
-  rel="preload"
-  as="image"
-  media="(max-width:900px)"
-  href={`${mediaUrl('video/poster-m-640.webp')}?v=3`}
-  imagesrcset={set('poster-m', [480, 640, 960])}
-  imagesizes="90vh"
+  href={sketch(1280)}
+  imagesrcset={[800, 1280, 1920].map((w) => `${sketch(w)} ${w}w`).join(', ')}
+  imagesizes="(max-width:900px) 105vh, 100vw"
   fetchpriority="high"
 />

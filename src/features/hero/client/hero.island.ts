@@ -1,10 +1,5 @@
-import { $, $$, reducedMotion, saveData } from '@/shared/dom';
+import { $, $$ } from '@/shared/dom';
 import { loadTimings } from '@/shared/timing';
-
-const TYPES = [
-  ['webm', 'video/webm'],
-  ['mp4', 'video/mp4'],
-] as const;
 
 const personas = (hero: HTMLElement) => {
   const row = $('.who-row', hero);
@@ -60,71 +55,6 @@ const menu = (hero: HTMLElement) => {
   matchMedia('(max-width:900px)').addEventListener('change', (e) => {
     if (!e.matches && isOpen()) set(false);
   });
-};
-
-const film = (hero: HTMLElement) => {
-  const video = $<HTMLVideoElement>('video', hero);
-  const btn = $<HTMLButtonElement>('.vt', hero);
-  if (!video || !btn) return;
-  const base = hero.dataset.media ?? '';
-  let paused = false;
-  let started = false;
-  let visible = true;
-
-  // every play path goes through here, so reduced motion and Save-Data can never be bypassed
-  const play = () => {
-    if (paused || !started || !visible || reducedMotion.matches || saveData()) return;
-    void video.play().catch(() => undefined);
-  };
-  const attach = () => {
-    if (started || reducedMotion.matches || saveData()) return;
-    started = true;
-    const size = innerWidth <= 900 ? 'm' : innerWidth < 1200 ? '720' : '1080';
-    for (const [ext, type] of TYPES) {
-      const source = document.createElement('source');
-      source.src = `${base}gg-${size}.${ext}?v=3`;
-      source.type = type;
-      video.appendChild(source);
-    }
-    video.load();
-    hero.classList.add('has-video');
-    play();
-  };
-  const detach = () => {
-    video.pause();
-    video.replaceChildren();
-    video.removeAttribute('src');
-    video.load();
-    started = false;
-    hero.classList.remove('is-playing', 'has-video');
-  };
-
-  video.addEventListener('playing', () => hero.classList.add('is-playing'));
-  btn.addEventListener('click', () => {
-    paused = !video.paused;
-    if (paused) video.pause();
-    else play();
-    btn.setAttribute('aria-pressed', String(paused));
-    btn.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
-  });
-  reducedMotion.addEventListener('change', () => (reducedMotion.matches ? detach() : attach()));
-  new IntersectionObserver(
-    (entries) => {
-      visible = entries.some((e) => e.isIntersecting);
-      if (!started) return;
-      if (visible) play();
-      else video.pause();
-    },
-    { threshold: 0.05 },
-  ).observe(hero);
-
-  // the video waits only for the poster, so the two never compete for bandwidth
-  const poster = $<HTMLImageElement>('img', hero);
-  if (!poster || poster.complete) attach();
-  else {
-    poster.addEventListener('load', attach, { once: true });
-    addEventListener('load', attach, { once: true });
-  }
 };
 
 const slowNote = (hero: HTMLElement) => {
@@ -238,6 +168,5 @@ const requestFilm = (sl: HTMLElement, btn: HTMLButtonElement, ms: HTMLElement, s
 export const mount = (hero: HTMLElement) => {
   personas(hero);
   menu(hero);
-  film(hero);
   slowNote(hero);
 };

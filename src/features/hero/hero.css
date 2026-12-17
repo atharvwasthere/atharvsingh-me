@@ -1,41 +1,30 @@
-/* r5 shared hero. Settled: Golden Gate film, white Autography A top-left, nav top-right, five personas over the film, a statement intro (no giant name).
-   Readability rule (measured over 12 frames of the loop, see tools/contrast.py): everything sitting on the sky is LARGE text
-   (>= 24px regular or >= 18.66px bold), so 3:1 applies; nav sits on the dark canopy where white passes 4.5:1.
-   Treatments: data-hero="walnut" (Geist Serif + dark walnut), "grotesk" (Cabinet/Satoshi + pine ink), "white" (white over a soft sky scrim). */
-.hero{--h-ink:#2A1B11;--h-ink-ui:#2A1B11;--h-mark:#FFFFFF;--h-nav:#FFFFFF;--h-accent:#C2452D;
+/* r6 shared hero: a still pencil drawing of the Golden Gate (red towers) sits on the page's own cream; ink A top-left, ink nav top-right,
+   five personas centred in the empty paper above the drawing (on phones, above it). No film: the 1080p film shook.
+   Treatments: data-hero="walnut" (Geist Serif + dark walnut). */
+.hero{--h-ink:#2A1B11;--h-ink-ui:#2A1B11;--h-mark:#2A1B11;--h-nav:#2A1B11;--h-accent:#C2452D;
  --h-stmt:400 clamp(1.55rem,2.02cqw,2.5rem)/1.17 'Geist Serif',Georgia,serif;--h-stmt-ls:-.01em;--h-tab:700 clamp(18.7px,1.3cqw,22.4px)/1.2 'Satoshi',system-ui,sans-serif;
- position:relative;container-type:inline-size;color:var(--h-ink);isolation:isolate;background:#6A98B5}
-/* persona accents, sampled from the film: bridge orange, bay blue, pine, hill ochre, bark */
+ position:relative;container-type:inline-size;color:var(--h-ink);isolation:isolate;background:var(--paper)}
+/* persona accents: bridge orange, bay blue, pine, hill ochre, bark */
 .hero{--a-anyone:#C2452D;--a-recruiters:#1C4A6B;--a-pm:#3F6328;--a-finance:#9A6B22;--a-designers:#7A3A2A}
 .hero:has(#for-anyone:checked){--h-accent:var(--a-anyone)}.hero:has(#for-recruiters:checked){--h-accent:var(--a-recruiters)}
 .hero:has(#for-pm:checked){--h-accent:var(--a-pm)}.hero:has(#for-finance:checked){--h-accent:var(--a-finance)}.hero:has(#for-designers:checked){--h-accent:var(--a-designers)}
 .hero-film{position:relative;aspect-ratio:16/9;overflow:hidden}
-/* desktop: a window a little taller than 16:9 still ends on the film, not a strip of page */
+/* desktop: a window a little taller than 16:9 still ends on the drawing, not a strip of page */
 @media (min-width:1200px){.hero-film{min-height:min(100svh,62.5vw)}}
-.hero-film picture{display:contents}
-.hero-film img,.hero-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--h-pos,50% 50%)}
-.hero-film video{opacity:0;transition:opacity 400ms cubic-bezier(.23,1,.32,1)}
-/* a 32px copy of the poster, blurred, paints with the CSS; the sharp poster fades in over it */
-.hero-film::before{content:"";position:absolute;inset:-48px;background:url(data:image/webp;base64,UklGRggBAABXRUJQVlA4IPwAAABwBgCdASogABIAPrVIoUunI6MhsBgIAOAWiWQAsRts1oBpgaTtpQiP4+SghtXLcvEBhhLECsRZjNtR5gAA/vffWchi9UcW2LuSX+kjlrJxitG70xlT8oaQk8tC4a5QykdolZfOaM3ds7mscE3tLSZZs1UAY59dOaBtWC9SMdjto9tXj2rkpI/NMhioeX/mOuN+qiTUt7srFA6NBxzaxIRVx4Tia5dSn4Y9Tfw6MZsrDcKwU6uZYrqdq25kbDfHPcwQdqLVym5eY7ZXw3l+j3NlE1atFHURuObVRTQarQzlu4ofwUidoppAk9wOtHCc0fArvVO1+tZ1AMtAAAA=) var(--h-pos,50% 50%)/cover;filter:blur(28px)}
-@media (max-width:900px){.hero-film::before{background-image:url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBACdASoQABIAPrVKnkmnJCKhMAgA4BaJZACdMoRwACh5fXKeHEiJHIAA8ojx98U018qgZW2yxivwUM6pbs5aqX1LDiE11eU7ev4S0/Nd0nmHl6cLFcp1GLnOqSvIoDwuvZXaJ80/0MLnbRPbYbflx8PxdwybfT2aeGnPeYK1skgAAAA=)}}
+.hero-film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--h-pos,50% 50%)}
 @media (scripting:enabled){.hero-film img:not(.in){opacity:0}.hero-film img{transition:opacity 400ms cubic-bezier(.23,1,.32,1)}}
-.hero.is-playing .hero-film video{opacity:1}
-.hero-film::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-/* white treatment: a soft, shapeless scrim over the sky only (no card) */
 .hero-ui{position:absolute;inset:0;z-index:2;pointer-events:none}
-/* a soft shade under the nav only: the canopy has bright gaps that dip white text under 3:1 on some frames */
-.hero-ui::before{content:"";position:absolute;right:0;top:0;width:52%;height:22%;background:radial-gradient(60% 70% at 78% 30%,rgba(12,22,16,.34),rgba(12,22,16,0) 75%);pointer-events:none}
 .hero-ui>*{pointer-events:auto}
-.sig{position:absolute;left:4.2%;top:4.6%;width:5.6cqw;color:var(--h-mark);display:block;padding:4px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.25))}
+.sig{position:absolute;left:4.2%;top:4.6%;width:5.6cqw;color:var(--h-mark);display:block;padding:4px}
 .sig-svg{display:block;width:100%;height:auto}
-.sig:focus-visible,.hero-nav a:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:2px}
+.sig:focus-visible,.hero-nav a:focus-visible{outline:2px solid var(--h-ink);outline-offset:4px;border-radius:2px}
 .hero-nav{position:absolute;right:4%;top:5.2%;display:flex;gap:1.7cqw;font:700 max(18.7px,1.3cqw)/1.2 'Satoshi',sans-serif}
-.hero-nav a{color:var(--h-nav);text-decoration:none;padding:.5em 0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.hero-nav a{color:var(--h-nav);text-decoration:none;padding:.5em 0}
 .hero-nav a:hover{text-decoration:underline;text-underline-offset:5px}
-/* the recruiter's way in: the one solid thing on the film, top right */
-.hire{position:absolute;right:4%;top:calc(5.2% + max(18.7px,1.3cqw) * 1.2 + 1.6em);display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#FBF8F1;color:#1E140D;font:700 max(16px,1.05cqw)/1 'Satoshi',sans-serif;text-decoration:none;box-shadow:0 2px 14px rgba(0,0,0,.28);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+/* the recruiter's way in: the one solid thing in the hero, top right */
+.hire{position:absolute;right:4%;top:calc(5.2% + max(18.7px,1.3cqw) * 1.2 + 1.6em);display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#2A1B11;color:#FBF8F1;font:700 max(16px,1.05cqw)/1 'Satoshi',sans-serif;text-decoration:none;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
 .hire:active{transform:scale(.97)}
-.hire:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hire:focus-visible{outline:2px solid var(--h-ink);outline-offset:3px}
 .hero-copy{position:absolute;left:15%;top:26%;width:43%;color:var(--h-ink)}
 .who{border:0;margin:0;padding:0;min-width:0}
 .who legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -58,12 +47,8 @@
 .cta-t{border-bottom:3px solid var(--h-accent);padding-bottom:3px}
 .cta:hover .cta-t{border-bottom-width:4px}
 .cta:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-.vt{position:absolute;z-index:3;right:1.4cqw;bottom:1.4cqw;width:40px;height:40px;border-radius:50%;border:0;background:rgba(245,243,238,.88);color:#111;display:none;place-items:center;cursor:pointer}
-.vt svg{width:12px;height:12px}.hero.has-video .vt{display:grid}
-.vt:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.vt .play{display:none}.vt[aria-pressed=true] .play{display:block}.vt[aria-pressed=true] .pause{display:none}
 .menu-btn{display:none}
-/* laptop/tablet: a taller crop keeps the same sky behind larger-than-proportional text */
+/* laptop/tablet: a taller window, so the drawing keeps its height under larger-than-proportional text */
 @media (min-width:901px) and (max-width:1199px){
  .hero-film{aspect-ratio:4/3;max-height:calc(100svh - 0px)}
  .hero{--h-pos:28% 50%}
@@ -72,18 +57,26 @@
  .hero-nav{gap:2.4cqw}
  .intro p{max-width:25ch}
 }
-/* phone: the film goes tall and shifts right so sky sits behind the text and the main tower stays at the edge.
-   A + menu on top, personas as ONE swipeable row, statement over the sky. */
+/* desktop: the drawing lives in the bottom half, so the words take the empty paper above it, centred */
+@media (min-width:901px){
+ .hero-copy{left:50%;top:21%;width:min(72%,980px);transform:translateX(-50%);text-align:center}
+ .who-row{justify-content:center}
+ .intro p{max-width:34ch;margin-inline:auto;text-wrap:balance;font-size:clamp(1.7rem,2.3cqw,2.9rem)}
+ .intro .cta{justify-content:center}
+}
+/* phone: the hero goes tall; the drawing sits in the bottom 58%, cropped to the near tower, and the words take the paper above.
+   A + menu on top, personas as ONE swipeable row. */
 @media (max-width:900px){
  .hero-copy{max-width:560px}
  .hero-film{aspect-ratio:auto;height:min(100svh,1000px);min-height:640px}
- .hero{--h-pos:48% 50%}
+ .hero{--h-pos:22% 100%}
+ .hero-film img{top:auto;height:58%;-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}
  .sig{left:12px;top:10px;width:58px}
  .hero-nav{display:none}
  .hero-nav.open{display:flex;flex-direction:column;gap:2px;top:68px;right:16px;padding:10px 16px;border-radius:12px;background:rgba(20,26,22,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
  .hire{right:95px;top:18px;min-height:38px;padding:0 12px;font-size:13px}
- .menu-btn{display:block;position:absolute;right:16px;top:18px;font:600 15px 'Satoshi',sans-serif;color:#fff;background:rgba(20,26,22,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
- .hero-copy{left:0;right:0;width:auto;top:14%;padding-inline:16px}
+ .menu-btn{display:block;position:absolute;right:16px;top:18px;font:600 15px 'Satoshi',sans-serif;color:#fff;background:#2A1B11;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
+ .hero-copy{left:0;right:0;width:auto;top:11%;padding-inline:16px}
  .who-row{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:16px;scrollbar-width:none;gap:22px;
   margin-inline:-16px;padding-inline:16px 48px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
  .who-row::-webkit-scrollbar{display:none}
@@ -92,9 +85,8 @@
  .intros{margin-top:18px}
  .intro p{font-size:1.55rem;max-width:17ch}
  .cta{font-size:1.17rem;margin-top:16px}
- .vt{right:16px;bottom:16px}
 }
-@media (min-width:600px) and (max-width:900px){.hero-copy{left:4%;top:16%}.intro p{font-size:2rem;max-width:20ch}.sig{left:4%;width:72px}
+@media (min-width:600px) and (max-width:900px){.hero-copy{left:4%;top:11%}.intro p{font-size:2rem;max-width:20ch}.sig{left:4%;width:72px}
 }
 /* phone menu: an opaque sheet above everything in the hero; the hero copy steps aside while it is open */
 @media (max-width:900px){.hero-nav.open{z-index:6;background:rgba(18,24,20,.94)}.hero-nav.open a{padding:12px 4px;font-size:18.7px}.hero-nav.open{transform-origin:top right;transition:opacity 180ms cubic-bezier(.23,1,.32,1),transform 180ms cubic-bezier(.23,1,.32,1)}@starting-style{.hero-nav.open{opacity:0;transform:scale(.96)}}.hero-copy{transition:opacity 180ms cubic-bezier(.23,1,.32,1)}.hero.menu-open .hero-copy{opacity:0;pointer-events:none}.menu-btn{z-index:7}
