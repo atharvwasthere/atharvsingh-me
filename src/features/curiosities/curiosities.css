@@ -4,7 +4,7 @@
 .cur-into{grid-column:1/6}
 .cur-into h3{font:700 .8125rem/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
 .cur-into ul{margin-top:14px;font:400 clamp(1.4rem,1.1rem + 1.2vw,2.3rem)/1.15 var(--serif);letter-spacing:-.015em;font-variation-settings:'ELSH' 50}
-.cur-into li{padding:8px 0;border-bottom:1px solid var(--rule)}
+.cur-into li{padding:8px 0;border-bottom:1px solid var(--rule);text-wrap:balance}
 .cur-ph{grid-column:7/13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .cur-ph li:nth-child(even){margin-top:36px}
 .cur-ph img{width:100%;aspect-ratio:3/4;object-fit:cover}
