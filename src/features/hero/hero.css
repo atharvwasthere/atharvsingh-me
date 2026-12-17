@@ -102,7 +102,7 @@
 @media (forced-colors:active){.who label:has(:checked) span{text-decoration:underline}
 }
 
-/* r9 "slow": hover, focus or tap draws a pen note; leaving keeps it 700ms so the pointer can reach "how?" */
+/* r9 "slow": hovering anywhere on the line, focus or tap draws a pen note; leaving keeps it 700ms so the pointer can reach "how?" */
 :root{--pen:#2337C6}
 .sl{position:relative;white-space:nowrap}
 .sl-b{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;letter-spacing:inherit}
@@ -117,9 +117,9 @@
 .sl-how:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
 .intro[data-for="anyone"] .cta{margin-top:clamp(64px,6vw,84px)}
 @media (hover:hover) and (pointer:fine){
- .sl:not(.is-shut):hover path{stroke-dashoffset:0;transition:stroke-dashoffset 320ms cubic-bezier(.23,1,.32,1)}
- .sl:not(.is-shut):hover .sl-t{opacity:1;transition:opacity 200ms cubic-bezier(.23,1,.32,1) 120ms}
- .sl:not(.is-shut):hover .sl-how{opacity:1;visibility:visible;transition:opacity 200ms cubic-bezier(.23,1,.32,1) 200ms,visibility 0s}
+ .intro p:hover>.sl:not(.is-shut) path{stroke-dashoffset:0;transition:stroke-dashoffset 320ms cubic-bezier(.23,1,.32,1)}
+ .intro p:hover>.sl:not(.is-shut) .sl-t{opacity:1;transition:opacity 200ms cubic-bezier(.23,1,.32,1) 120ms}
+ .intro p:hover>.sl:not(.is-shut) .sl-how{opacity:1;visibility:visible;transition:opacity 200ms cubic-bezier(.23,1,.32,1) 200ms,visibility 0s}
 }
 .sl.is-open path,.sl:not(.is-shut):has(:focus-visible) path{stroke-dashoffset:0;transition:stroke-dashoffset 320ms cubic-bezier(.23,1,.32,1)}
 .sl.is-open .sl-t,.sl:not(.is-shut):has(:focus-visible) .sl-t{opacity:1;transition:opacity 200ms cubic-bezier(.23,1,.32,1) 120ms}
@@ -129,7 +129,7 @@
  .sl-n path{stroke-dashoffset:0}
  .sl-n svg{opacity:0;transition:opacity 160ms ease-out 700ms}
  .sl.is-open svg,.sl:not(.is-shut):has(:focus-visible) svg{opacity:1;transition:opacity 200ms ease-out}}
-@media (prefers-reduced-motion:reduce) and (hover:hover) and (pointer:fine){.sl:not(.is-shut):hover svg{opacity:1;transition:opacity 200ms ease-out}}
+@media (prefers-reduced-motion:reduce) and (hover:hover) and (pointer:fine){.intro p:hover>.sl:not(.is-shut) svg{opacity:1;transition:opacity 200ms ease-out}}
 .film{position:fixed;inset:0;z-index:100;background:#0E0D10;animation:film-in 240ms cubic-bezier(.23,1,.32,1)}
 .film.out,.film.land{pointer-events:none}
 .film.land{background:none}

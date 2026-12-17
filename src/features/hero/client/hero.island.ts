@@ -131,7 +131,8 @@ const slowNote = (hero: HTMLElement) => {
   const sl = $('.sl', hero);
   const btn = $<HTMLButtonElement>('.sl-b', hero);
   const ms = $('[data-ms]', hero);
-  if (!sl || !btn || !ms) return;
+  const line = sl?.closest('p');
+  if (!sl || !line || !btn || !ms) return;
   const fill = () => {
     const { total } = loadTimings();
     if (total) ms.textContent = String(Math.round(total));
@@ -144,18 +145,18 @@ const slowNote = (hero: HTMLElement) => {
   };
   fill();
   const unshut = () => sl.classList.remove('is-shut');
-  sl.addEventListener('pointerenter', () => {
+  line.addEventListener('pointerenter', () => {
     unshut();
     fill();
   });
   sl.addEventListener('focusin', fill);
   btn.addEventListener('click', () => set(!sl.classList.contains('is-open')));
-  sl.addEventListener('pointerleave', unshut);
+  line.addEventListener('pointerleave', unshut);
   sl.addEventListener('focusout', (e) => {
     if (!sl.contains(e.relatedTarget as Node | null)) unshut();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && sl.matches('.is-open, :hover, :focus-within')) set(false);
+    if (e.key === 'Escape' && (sl.matches('.is-open, :focus-within') || line.matches(':hover'))) set(false);
   });
   document.addEventListener('click', (e) => {
     if (sl.classList.contains('is-open') && !sl.contains(e.target as Node)) set(false);
