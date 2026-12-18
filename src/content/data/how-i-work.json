@@ -87,14 +87,14 @@
         "text": "It's my wallpaper, and the honest version of how I learn: try the thing, see what breaks, then go read why. The printout on top is the paper I read afterwards."
       },
       {
-        "kind": "stamp", "note": "the one this is about",
+        "kind": "stamp",
         "image": { "key": "site/wall/stamp", "widths": [480, 600, 726], "avif": true, "width": 726, "height": 896, "alt": "Atharv, engraved as a postage stamp, postmarked Bengaluru, December 2026" }
       },
       {
         "kind": "belief", "title": "First, what's the actual problem?", "fig": "query"
       },
       {
-        "kind": "image", "id": "wright", "span": "w2", "rights": "check", "note": "it flew first, then they agreed", "caption": "the wright glider",
+        "kind": "image", "id": "wright", "span": "w2", "rights": "check", "caption": "the wright glider",
         "image": { "key": "site/wall/wright", "widths": [480, 800, 1280, 2396], "width": 2396, "height": 1052, "alt": "A biplane glider held up on a sand dune" }
       },
       {
@@ -108,20 +108,19 @@
         "kind": "belief", "title": "I care where the milliseconds go.", "fig": "slow", "dark": true
       },
       {
-        "kind": "image", "id": "sojourner", "span": "w2", "rights": "public domain", "note": "one rock at a time", "caption": "sojourner, mars, 1997 · how I start on anything new",
+        "kind": "image", "id": "sojourner", "span": "w2", "rights": "public domain", "caption": "sojourner, mars, 1997",
         "image": { "key": "site/wall/sojourner", "widths": [480, 800, 1400], "width": 1400, "height": 700, "alt": "A small six-wheeled rover among rocks on a rust-coloured plain" }
       },
       {
         "kind": "belief", "title": "I'll disagree once, clearly. Then I build the other design well.", "fig": "branches"
       },
       {
-        "kind": "image", "id": "thumba", "rights": "check", "note": "start with what you have", "caption": "thumba, a rocket on a bicycle",
+        "kind": "image", "id": "thumba", "rights": "check", "caption": "thumba, a rocket on a bicycle",
         "image": { "key": "site/wall/thumba", "widths": [428], "width": 428, "height": 776, "alt": "Two men walking a rocket section on a bicycle down a palm-lined road" }
       },
       {
         "kind": "convergence", "span": "w2", "sanskrit": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।", "english": "Your right is to the work, never to its fruit.",
-        "code": "repeat until convergence {\n  θⱼ := θⱼ − α ∂J/∂θⱼ\n}",
-        "title": "Repeat until convergence.", "fig": "plot"
+        "code": "repeat until convergence {\n  θⱼ := θⱼ − α ∂J/∂θⱼ\n}", "fig": "plot"
       },
       {
         "kind": "image", "id": "starship", "rights": "check",
@@ -132,7 +131,7 @@
         "line": "To be insanely hopeful even after all that, you call it madness, I call it strength."
       },
       {
-        "kind": "image", "id": "bombe", "rights": "check", "note": "patience, as a machine", "caption": "the bombe",
+        "kind": "image", "id": "bombe", "rights": "check", "caption": "the bombe",
         "image": { "key": "site/wall/bombe", "widths": [480, 757], "width": 757, "height": 840, "alt": "The front of a Bombe codebreaking machine, rows of drums" }
       },
       {

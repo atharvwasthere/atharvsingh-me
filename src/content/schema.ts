@@ -69,7 +69,7 @@ const reason = { because: z.string().optional(), so: z.string().optional() };
 const hairlineFig = z.enum(['query', 'format', 'slow', 'branches', 'plot', 'vault', 'terminal']);
 const wallTile = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('fafo'), span, kicker: z.string(), title: z.string(), text: z.string(), photo: photoId }),
-  z.object({ kind: z.literal('stamp'), span, note: z.string(), image: wallImage }),
+  z.object({ kind: z.literal('stamp'), span, note: z.string().optional(), image: wallImage }),
   z.object({ kind: z.literal('belief'), span, title: z.string(), fig: hairlineFig, dark: z.boolean().optional(), line: z.string().optional(), ...reason }),
   z.object({
     kind: z.literal('image'), id: z.string().regex(/^[a-z0-9-]+$/), span, image: wallImage,
@@ -80,7 +80,7 @@ const wallTile = z.discriminatedUnion('kind', [
   }),
   z.object({
     kind: z.literal('convergence'), span, sanskrit: z.string(), english: z.string(), code: z.string(),
-    title: z.string(), fig: hairlineFig, ...reason,
+    title: z.string().optional(), fig: hairlineFig, ...reason,
   }),
 ]);
 

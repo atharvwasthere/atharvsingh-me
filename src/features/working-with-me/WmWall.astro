@@ -31,7 +31,7 @@ const rightsCheck = '<!-- rights: check -->';
               {t.image.avif && <source type="image/avif" srcset={wallSrcset(t.image, 'avif')} sizes="330px" />}
               <img src={wallSrc(t.image)} srcset={wallSrcset(t.image)} sizes="330px" width={t.image.width} height={t.image.height} alt={t.image.alt} loading="lazy" decoding="async" />
             </picture>
-            <span class="wl-note" aria-hidden="true">{t.note}</span>
+            {t.note && <span class="wl-note" aria-hidden="true">{t.note}</span>}
           </figure>
         );
       if (t.kind === 'belief')
@@ -67,7 +67,7 @@ const rightsCheck = '<!-- rights: check -->';
               <pre>{t.code}</pre>
             </div>
             <div>
-              <h2>{t.title}</h2>
+              {t.title && <h2>{t.title}</h2>}
               <div class="wl-fig" data-fig={t.fig} aria-hidden="true" />
               {t.because && (
                 <dl>
