@@ -69,7 +69,7 @@ const isTbc = (value: Work['employers'][number]['dates']): value is { tbc: strin
       {
         work.home.links.map((l) => (
           <a class="go" href={l.href}>
-            {l.label}{l.href === '/work/' && <span aria-hidden="true">→</span>}
+            {l.label}
           </a>
         ))
       }

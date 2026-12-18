@@ -18,7 +18,7 @@ const labels = ['Email', 'LinkedIn', 'Resume'];
   <li><a href={links.blog}>{blog.name}{arrows && <span class="ext" aria-hidden="true">↗</span>}</a></li>
   {
     pending.map((value, i) => (
-      <li>{isTbc(value) ? <Tbc text={value.tbc} /> : <a href={i === 0 ? `mailto:${value}` : i === 2 ? mediaUrl(value) : value}>{labels[i]}</a>}</li>
+      <li>{isTbc(value) ? <Tbc text={value.tbc} /> : <a href={i === 0 ? `mailto:${value}` : i === 2 ? mediaUrl(value) : value}>{labels[i]}{arrows && i === 1 && <span class="ext" aria-hidden="true">↗</span>}</a>}</li>
     ))
   }
 </ul>

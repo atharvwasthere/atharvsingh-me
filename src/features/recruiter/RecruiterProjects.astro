@@ -14,7 +14,7 @@ const { builds } = Astro.props;
     <ul class="rp">
       {
         builds.map((b) => (
-          <li><b>{b.name}</b> <span>{b.what}</span> {'tbc' in b.link ? <Tbc text={b.link.tbc} /> : <a href={b.link.href}>{b.link.label}</a>}</li>
+          <li><b>{b.name}</b> <span>{b.what}</span> {'tbc' in b.link ? <Tbc text={b.link.tbc} /> : <a href={b.link.href}>{b.link.label}<span class="ext" aria-hidden="true">↗</span></a>}</li>
         ))
       }
     </ul>

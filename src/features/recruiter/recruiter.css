@@ -24,7 +24,7 @@
 .rw-head{grid-column:1/10;margin-top:14px;font:400 clamp(1.3rem,1.05rem + 1vw,1.95rem)/1.25 var(--serif);letter-spacing:-.01em;text-wrap:balance}
 .rw-want{margin-top:12px;font:600 1.0625rem/1.4 var(--sans);color:var(--ink-2)}
 .rw-links{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;font-weight:700}
-.rw-links a{display:inline-flex;align-items:center;min-height:44px}
+.rw-links a:not(.btn){display:inline-block;padding-block:11px}
 .rw-links .tbc{font-weight:500}
 .rw-links .rw-cv{background:var(--ink);border-color:var(--ink);color:var(--bright);text-decoration:none}
 .rw-nums{margin-top:clamp(24px,2.6vw,36px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);border-top:2px solid var(--ink)}
@@ -130,7 +130,7 @@
  .rw-facts>div+div{margin-top:8pt}
  .rw-facts dd{font-size:10.5pt}
  .rw-links{margin-top:10pt;gap:0 16pt;font-weight:400;font-size:9.5pt}
- .rw-links a{min-height:0}
+ .rw-links a{min-height:0;padding-block:0}
  .rw-links a[data-p]{font-size:0}
  .rw-links a[data-p]::after{content:attr(data-p);font-size:9.5pt}
  .gh{margin-top:14pt}

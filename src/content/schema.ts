@@ -26,7 +26,7 @@ export const siteSchema = z.object({
     id: z.enum(['anyone', 'recruiters', 'pm', 'finance', 'designers']),
     label: z.string(),
     text: z.array(z.object({ t: z.string(), em: z.boolean().optional(), note: z.literal('load').optional() })),
-    cta: z.object({ label: z.string(), href, arrow: z.literal('→').optional() }),
+    cta: z.object({ label: z.string(), href }),
   })).length(5),
   seo: z.object({ home: seoEntry, work: seoEntry, workingWithMe: seoEntry, projects: seoEntry, photos: seoEntry, notFound: seoEntry }),
 });

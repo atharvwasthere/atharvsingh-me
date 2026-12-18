@@ -65,7 +65,7 @@
         { "t": "became a product feature", "em": true },
         { "t": "." }
       ],
-      "cta": { "label": "What working with me is like", "href": "/working-with-me/", "arrow": "→" }
+      "cta": { "label": "What working with me is like", "href": "/working-with-me/" }
     },
     {
       "id": "finance",

@@ -34,8 +34,8 @@ const months = (d: string) =>
   <ul class="rw-links">
     <li>{typeof resume === 'string' ? <a class="btn rw-cv" href={mediaUrl(resume)}>Download resume</a> : <Tbc text={resume.tbc} />}</li>
     <li>{typeof email === 'string' ? <a href={`mailto:${email}`} data-p={email}>Email</a> : <Tbc text={email.tbc} />}</li>
-    <li>{typeof linkedin === 'string' ? <a href={linkedin} data-p={bare(linkedin)}>LinkedIn</a> : <Tbc text={linkedin.tbc} />}</li>
-    <li><a href={links.github} data-p={bare(links.github)}>GitHub</a></li>
+    <li>{typeof linkedin === 'string' ? <a href={linkedin} data-p={bare(linkedin)}>LinkedIn<span class="ext" aria-hidden="true">↗</span></a> : <Tbc text={linkedin.tbc} />}</li>
+    <li><a href={links.github} data-p={bare(links.github)}>GitHub<span class="ext" aria-hidden="true">↗</span></a></li>
   </ul>
   <ul class="rw-nums" aria-label="Three numbers">{page.numbers.map((n) => <li><b>{n.value}</b><span>{n.label}</span></li>)}</ul>
   <dl class="rw-facts">

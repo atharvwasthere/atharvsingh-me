@@ -23,7 +23,7 @@ const nav = [
   <header class="pd-top">
     <a class="pd-sig" href="/" aria-label={`${site.person.name}, home`}><Signature /></a>
     <nav aria-label="Main">
-      {nav.map((n) => <a class:list={[n.home && 'home']} href={n.href}>{n.label}</a>)}
+      {nav.map((n) => <a class:list={[n.home && 'home']} href={n.href}>{n.label}{n.href.startsWith('http') && <span class="ext" aria-hidden="true">↗</span>}</a>)}
     </nav>
   </header>
   <main id="main">
