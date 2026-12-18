@@ -31,6 +31,34 @@
 .cl-d{position:absolute;right:0;bottom:0;width:44%;box-shadow:0 0 0 5px var(--paper-2)}
 .cl-d img{width:100%;aspect-ratio:3/4;object-fit:cover}
 .cl-5 .cl-m,.cl-4 .cl-m{padding:0}
+/* the big photo and its inset swap places, hold about 4 s, and swap back; transforms only, each cluster out of step */
+/* --m*: the big photo onto the inset's box (from its top-left), --d*: the inset onto the big photo's box (from its bottom-right) */
+.cl-m{--mx:71.79%;--my:57.05%;--ms:.5641;--dx:-50%;--dy:-23.86%;--ds:1.7727}
+.cl-4 .cl-m{--mx:56%;--my:56%;--ms:.44;--dx:0%;--dy:0%;--ds:2.2727}
+.cl-2 .cl-m{--d:2.4s}.cl-3 .cl-m{--d:4.9s}.cl-4 .cl-m{--d:7.3s}
+@media (prefers-reduced-motion:no-preference){
+ :is(.cl-m:has(.cl-d)>img,.cl-m:has(.cl-d)>picture>img){position:relative;transform-origin:0 0;animation:cl-big 9.8s cubic-bezier(.23,1,.32,1) var(--d,0s) infinite}
+ .cl-d{transform-origin:100% 100%;animation:cl-small 9.8s cubic-bezier(.23,1,.32,1) var(--d,0s) infinite}
+}
+/* hold 4 s, swap .9 s, hold 4 s, swap back .9 s; the ring and the stacking flip at mid-swap, not tweened */
+@keyframes cl-big{
+ 0%,40.8%{transform:none;z-index:0;box-shadow:none}
+ 45.4%{z-index:0;box-shadow:none}
+ 45.5%{z-index:2;box-shadow:0 0 0 calc(5px / var(--ms)) var(--paper-2)}
+ 50%,90.8%{transform:translate(var(--mx),var(--my)) scale(var(--ms));z-index:2;box-shadow:0 0 0 calc(5px / var(--ms)) var(--paper-2)}
+ 95.4%{z-index:2;box-shadow:0 0 0 calc(5px / var(--ms)) var(--paper-2)}
+ 95.5%,100%{z-index:0;box-shadow:none}
+ 100%{transform:none}
+}
+@keyframes cl-small{
+ 0%,40.8%{transform:none;box-shadow:0 0 0 5px var(--paper-2)}
+ 45.4%{box-shadow:0 0 0 5px var(--paper-2)}
+ 45.5%{box-shadow:none}
+ 50%,90.8%{transform:translate(var(--dx),var(--dy)) scale(var(--ds));box-shadow:none}
+ 95.4%{box-shadow:none}
+ 95.5%,100%{box-shadow:0 0 0 5px var(--paper-2)}
+ 100%{transform:none}
+}
 .cur-into{grid-column:1/5}
 .cl figcaption{margin-top:10px}
 .hf{margin-top:clamp(56px,7vw,104px)}
