@@ -5,6 +5,23 @@
 .cur-into h3{font:700 .8125rem/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
 .cur-into ul{margin-top:14px;font:400 clamp(1.4rem,1.1rem + 1.2vw,2.3rem)/1.15 var(--serif);letter-spacing:-.015em;font-variation-settings:'ELSH' 50}
 .cur-into li{padding:8px 0;border-bottom:1px solid var(--rule);text-wrap:balance}
+.in .mi-b{text-align:left;text-wrap:balance;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+.in .mi-b:focus-visible{outline-color:var(--pen)}
+/* the pen note writes itself under its line, over the next rows; hover, focus or a tap (pen-notes island) shows it */
+.in .pn{left:.1em;top:calc(100% - 4px);width:max-content;max-width:min(19em,100%);white-space:normal;padding:2px 6px;border-radius:2px;background:var(--paper-2);color:var(--pen);font:400 clamp(1.35rem,1.05rem + .8vw,1.75rem)/1.05 var(--hand);letter-spacing:0;transform:translateY(6px) rotate(-2deg)}
+.in .pn::after{left:1.2em}
+.in .pn svg{display:inline-block;vertical-align:-.2em;width:1.35em;height:1em;margin-right:.2em;overflow:visible}
+.in .pn path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 280ms cubic-bezier(.23,1,.32,1) 60ms}
+.cur .in .mi-b:focus-visible+.pn,.cur .in.on .pn{transform:rotate(-2deg)}
+.cur .in .mi-b:focus-visible+.pn path,.cur .in.on .pn path{stroke-dashoffset:0}
+@media (hover:hover) and (pointer:fine){
+ .cur .in:hover .pn{transform:rotate(-2deg)}
+ .cur .in:hover .pn path{stroke-dashoffset:0}
+}
+@media (prefers-reduced-motion:reduce){
+ .in .pn{transform:rotate(-2deg)}
+ .in .pn path{stroke-dashoffset:0;transition:none}
+}
 .cur-ph{grid-column:7/13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .cur-ph li:nth-child(even){margin-top:36px}
 .cur-ph img{width:100%;aspect-ratio:3/4;object-fit:cover}

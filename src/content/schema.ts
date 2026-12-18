@@ -21,7 +21,8 @@ export const siteSchema = z.object({
   blog: z.object({ name: z.string(), tagline: z.string() }),
   knowsAbout: z.array(z.string()),
   alumniOf: z.string(),
-  interests: z.array(z.string()),
+  /** five, in order: CuriositiesSection draws one doodle per position */
+  interests: z.array(z.object({ label: z.string(), note: z.string() })).length(5),
   personas: z.array(z.object({
     id: z.enum(['anyone', 'recruiters', 'pm', 'finance', 'designers']),
     label: z.string(),

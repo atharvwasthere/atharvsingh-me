@@ -6,12 +6,20 @@ import Photo from '@/features/photos/Photo.astro';
 import type { Curiosities, Films, Quotes } from '@/content/schema';
 
 interface Props {
-  interests: string[];
+  interests: { label: string; note: string }[];
   curiosities: Curiosities;
   films: Films;
   quotes: Quotes;
 }
 const { interests, curiosities, films, quotes } = Astro.props;
+// pen doodles, one per interest in order: a cog, a steaming bowl, a camera, two notes, a spiral
+const doodles = [
+  ['M20 9.5a5.5 5.5 0 1 1-.1 0', 'M20 3.5v3', 'M20 23.5v3', 'M8.5 15h3', 'M28.5 15h3', 'M20 13.4a1.6 1.6 0 1 1-.1 0'],
+  ['M7 16h26c-1 6-6 10-13 10S8 22 7 16z', 'M15 12c-2-2 2-4 0-7', 'M21 12c-2-2 2-4 0-7'],
+  ['M8 11.5h6l2-3h8l2 3h6v13H8z', 'M20 13.5a4.5 4.5 0 1 1-.1 0'],
+  ['M12 23.5a3 2.4 0 1 0 6 0a3 2.4 0 1 0-6 0', 'M18 23.5V7l10-2.5v15', 'M22 19.5a3 2.4 0 1 0 6 0a3 2.4 0 1 0-6 0'],
+  ['M20 15c1-1 2 0 2 1s-1.5 2.5-3 2.5-3.5-2-3.5-3.5 2-4.5 4.5-4.5 5.5 2.5 5.5 5-3 7-6.5 7-8-3.5-8-7.5'],
+];
 ---
 
 <section class="ch cur" id="curiosities" aria-labelledby="cur-h">
@@ -20,8 +28,22 @@ const { interests, curiosities, films, quotes } = Astro.props;
     <div class="cur-in">
       <div class="cur-into">
         <h3>What I’m into right now</h3>
-        <ul>
-          {interests.map((interest) => <li>{interest}</li>)}
+        <ul data-island="pen-notes">
+          {
+            interests.map((it, i) => (
+              <li class="mi in">
+                <button type="button" class="mi-b" aria-describedby={`in-n${i}`}>
+                  {it.label}
+                </button>
+                <span class="pn" id={`in-n${i}`}>
+                  <svg viewBox="0 0 40 30" aria-hidden="true">
+                    {doodles[i]?.map((d) => <path d={d} pathLength="1" />)}
+                  </svg>
+                  {it.note}
+                </span>
+              </li>
+            ))
+          }
         </ul>
       </div>
       <ul class="cur-ph" aria-label="Things I have photographed">

@@ -21,12 +21,11 @@
   "knowsAbout": ["Go", "Python", "AWS", "GCP", "Backend systems"],
   "alumniOf": "VIT",
   "interests": [
-    "How things work under the hood",
-    "Food, cooking and finding good places to eat",
-    "Stories I keep coming back to",
-    "Places, photographs and little discoveries",
-    "Music, night drives and solo time",
-    "Random rabbit holes"
+    { "label": "How things work under the hood", "note": "right now: how an LLM actually serves a token. KV cache, PagedAttention, from zero ML." },
+    { "label": "Food, cooking and finding good places to eat", "note": "cook a lot, eat out more. always hunting the next good place." },
+    { "label": "Places, photographs and little discoveries", "note": "cafés, night streets, odd little details. most of them end up on /photos." },
+    { "label": "Music, night drives and solo time", "note": "a movie alone, or music and a long ride at night." },
+    { "label": "Random rabbit holes", "note": "how to know a query is fast before it ever runs in prod." }
   ],
   "personas": [
     {
