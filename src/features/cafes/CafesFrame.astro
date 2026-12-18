@@ -24,19 +24,21 @@ const tile = (i: number) => {
 ---
 
 <section class="ch cf" id="cafes" aria-labelledby="cafes-h">
-  <h2 id="cafes-h" class="cf-t wrap">Cafe-hopping</h2>
   <div class="cf-run">
     <div class="cf-stage">
-      <ul class="cf-grid">
-        <li class="cf-c"><Photo id={centre} where="home/cafes/centre" sizes="100vw" /></li>
-        {
-          ring.map((id, i) => (
-            <li class="cf-r" style={tile(i)}>
-              <Photo id={id} where="home/cafes/ring" sizes="(orientation:portrait) 19vw, 18vw" />
-            </li>
-          ))
-        }
-      </ul>
+      <h2 id="cafes-h" class="cf-t wrap">Cafe-hopping</h2>
+      <div class="cf-area">
+        <ul class="cf-grid">
+          <li class="cf-c"><Photo id={centre} where="home/cafes/centre" sizes="100vw" /></li>
+          {
+            ring.map((id, i) => (
+              <li class="cf-r" style={tile(i)}>
+                <Photo id={id} where="home/cafes/ring" sizes="(orientation:portrait) 19vw, 18vw" />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </div>
 </section>
