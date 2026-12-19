@@ -27,3 +27,19 @@
  .lg-row>p,.lg-row>ul{margin-top:10px}
 }
 @media (prefers-reduced-motion:reduce){.hl::before{animation:none}}
+/* print: black on white, one sheet at A4 and Letter; the mark becomes a plain underline */
+@media print{
+ .pg-wm{color:#000}
+ .lg{max-width:none;padding:0}
+ .lg-head{padding:0 0 10pt}
+ .pg .lg-head h1{margin-top:4pt;font-size:26pt}
+ .lg-eye,.lg-row>p,.lg-weight{color:#000}
+ .lg-row{grid-template-columns:repeat(12,minmax(0,1fr));padding-block:6pt;border-top-color:#000;break-inside:avoid}
+ .lg-row h2{grid-column:1/8;font-size:14pt}
+ .lg-row>p,.lg-row>ul{grid-column:9/13;margin-top:0;font-size:9.5pt;line-height:1.35}
+ .hl::before{display:none}
+ .hl{text-decoration:underline 1pt;text-underline-offset:.14em}
+ .lg-links{gap:0 10pt}
+ .lg-links a{padding:0;font-size:9.5pt}
+ .lg-weight{margin-top:10pt;font-size:8pt}
+}
