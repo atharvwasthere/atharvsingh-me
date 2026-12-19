@@ -33,24 +33,26 @@ const split = (stance: string, mark: string) => {
       ledger.rows.map((r, i) => {
         const [before, after] = split(r.stance, r.mark);
         return (
-          <div class="lg-row" style={`--i:${i}`}>
-            <h2 data-island={r.photo ? 'pen-notes' : undefined}>
+          <div class="lg-row" style={`--i:${i}`} data-island={r.photo ? 'ledger-photo' : undefined}>
+            <h2>
               {before}
               {r.photo ? (
-                <span class="mi">
-                  <button type="button" class="mi-b">
-                    <span class="hl">{r.mark}</span>
-                  </button>
-                  <span class="lg-pop" aria-hidden="true">
-                    <Photo id={r.photo} where="working-with-me/ledger" sizes="240px" />
-                  </span>
-                </span>
+                <button type="button" class="lg-open" aria-expanded="false" aria-controls={`lg-fig-${i}`}>
+                  <span class="hl">{r.mark}</span>
+                </button>
               ) : (
                 <span class="hl">{r.mark}</span>
               )}
               {after}
             </h2>
             <p>{r.text}</p>
+            {
+              r.photo && (
+                <figure class="lg-fig" id={`lg-fig-${i}`} hidden>
+                  <Photo id={r.photo} where="working-with-me/ledger" sizes="(max-width:719px) 100vw, 360px" />
+                </figure>
+              )
+            }
           </div>
         );
       })
