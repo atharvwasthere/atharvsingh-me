@@ -29,7 +29,7 @@
   ],
   "credo": {
     "sanskrit": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।",
-    "english": "Your right is to the work, never to its fruit.",
+    "english": "Your right is to the work,\nnever to its fruit.",
     "code": "repeat until convergence {\n  θⱼ := θⱼ − α ∂J/∂θⱼ\n}",
     "line": "",
     "images": []
@@ -39,7 +39,7 @@
       "id": "anyone",
       "label": "For anyone",
       "text": [
-        { "t": "Hi, I’m Atharv. I build " },
+        { "t": "Hi, I’m Atharv.\nI build " },
         { "t": "backend systems", "em": true },
         { "t": " in Bangalore, read " },
         { "t": "old CS papers", "em": true },

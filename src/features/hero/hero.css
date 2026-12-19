@@ -41,7 +41,7 @@
 .intros{display:grid;margin-top:1.1cqw}
 .intro{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(5px);transition:opacity 140ms ease,transform 0s 140ms,visibility 0s 140ms}
 .hero:has(#for-anyone:checked) [data-for=anyone],.hero:has(#for-recruiters:checked) [data-for=recruiters],.hero:has(#for-pm:checked) [data-for=pm],.hero:has(#for-finance:checked) [data-for=finance],.hero:has(#for-designers:checked) [data-for=designers]{visibility:visible;opacity:1;transform:none;transition:opacity 240ms cubic-bezier(.23,1,.32,1) 60ms,transform 240ms cubic-bezier(.23,1,.32,1) 60ms,visibility 0s}
-.intro p{font:var(--h-stmt);letter-spacing:var(--h-stmt-ls);text-wrap:pretty;max-width:27ch}
+.intro p{white-space:pre-line;font:var(--h-stmt);letter-spacing:var(--h-stmt-ls);text-wrap:pretty;max-width:27ch}
 .intro em{font-style:normal}
 .cta{display:inline-flex;gap:.35em;margin-top:1cqw;font:700 clamp(1.17rem,1.3cqw,1.4rem)/1.3 'Satoshi',sans-serif;color:var(--h-ink-ui);text-decoration:none}
 .cta-t{border-bottom:3px solid var(--h-accent);padding-bottom:3px}

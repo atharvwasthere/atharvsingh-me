@@ -1,6 +1,6 @@
 {
   "home": {
-    "intro": "Started UI-first. Fell in love with scaling. Now solving distributed backend problems.",
+    "intro": "Started UI-first.\nFell in love with scaling.\nNow solving distributed backend problems.",
     "links": [
       { "label": "The 60-second version", "href": "/work/" },
       { "label": "Projects and side builds", "href": "/projects/" }
@@ -101,8 +101,8 @@
     }
   ],
   "page": {
-    "headline": "I build full systems for AI products. And when something breaks, I’m the one who figures out why.",
-    "seeking": "Backend & Applied AI engineer · Bengaluru · open to SDE-1 and founding engineer roles at early-stage startups",
+    "headline": "I build full systems for AI products.\nAnd when something breaks, I’m the one who figures out why.",
+    "seeking": "Backend & Applied AI engineer · Bengaluru\nOpen to SDE-1 and founding engineer roles at early-stage startups",
     "numbers": [
       { "value": "5 h → under 25 min", "label": "50K ad videos through Gemini as batch jobs" },
       { "value": "75% lower API cost", "label": "Facebook Ad Library caching layer" },

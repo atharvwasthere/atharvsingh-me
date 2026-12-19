@@ -4,6 +4,7 @@
 .wr-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end}
 .wr-head h2{grid-column:1/7;font:400 clamp(3.6rem,9vw,8.6rem)/.85 var(--serif);letter-spacing:-.045em}
 .wr-lede{grid-column:7/13;font:400 1.1875rem/1.45 var(--serif)}
+.wr-tag{display:block}
 .wr-list{margin-top:clamp(36px,4.5vw,64px);border-bottom:1px solid rgba(247,240,228,.4)}
 .wr-list a{display:grid;grid-template-columns:minmax(0,1fr) 9rem;gap:24px;align-items:baseline;padding:18px 0;border-top:1px solid rgba(247,240,228,.4);text-decoration:none}
 .wr-t{font:400 clamp(1.45rem,1rem + 2vw,2.9rem)/1.08 var(--serif);letter-spacing:-.02em;font-variation-settings:'ELSH' 0}
