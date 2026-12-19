@@ -1,21 +1,44 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SubBar from '@/features/site/SubBar.astro';
-import WmHero from '@/features/working-with-me/WmHero.astro';
-import WmWall from '@/features/working-with-me/WmWall.astro';
+import ContactLinks from '@/features/site/ContactLinks.astro';
 import '@/styles/pages-shared.css';
 import '@/features/working-with-me/working-with-me.css';
-import '@/features/working-with-me/wall.css';
 import { howIWork, site } from '@/content';
 import { workingWithMeGraph } from '@/features/seo/jsonld';
 
-const { wall } = howIWork;
+const { ledger, page } = howIWork;
+const split = (stance: string, mark: string) => {
+  const i = stance.indexOf(mark);
+  return [stance.slice(0, i), stance.slice(i + mark.length)];
+};
 ---
 
 <BaseLayout {...site.seo.workingWithMe} path="/working-with-me/" jsonld={workingWithMeGraph()} bodyClass="pg pg-wm" footer="working-with-me">
   <SubBar current="working-with-me" />
-  <main id="main" class="wm">
-    <WmHero hero={wall.hero} />
-    <WmWall wall={wall} />
+  <main id="main" class="lg">
+    <header class="lg-head">
+      <p class="lg-eye">{ledger.eyebrow}</p>
+      <h1>{page.title}</h1>
+    </header>
+    {
+      ledger.rows.map((r, i) => {
+        const [before, after] = split(r.stance, r.mark);
+        return (
+          <div class="lg-row" style={`--i:${i}`}>
+            <h2>
+              {before}
+              <span class="hl">{r.mark}</span>
+              {after}
+            </h2>
+            <p>{r.text}</p>
+          </div>
+        );
+      })
+    }
+    <div class="lg-row lg-hello">
+      <h2>Say hello</h2>
+      <ContactLinks class="lg-links" arrows />
+    </div>
   </main>
 </BaseLayout>

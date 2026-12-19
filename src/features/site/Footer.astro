@@ -50,6 +50,7 @@ const pics = {
   },
 };
 const pic = pics[page];
+// /working-with-me ends its ledger with Say hello, so its footer leaves the links out
 const built = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date());
 const nav = [
   { id: 'home', label: 'Home', href: '/' },
@@ -62,8 +63,14 @@ const nav = [
 
 <footer class={`ft ft-${page} ft-${pic.side}`} id="contact">
   <div class="wrap ft-top">
-    <p class="ft-k">Say hello</p>
-    <ContactLinks class="ft-links" arrows />
+    {
+      page !== 'working-with-me' && (
+        <>
+          <p class="ft-k">Say hello</p>
+          <ContactLinks class="ft-links" arrows />
+        </>
+      )
+    }
     <nav class="ft-nav" aria-label="Footer">
       {nav.map((n) => (
         <a href={n.href}>{n.label}</a>

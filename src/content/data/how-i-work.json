@@ -75,68 +75,16 @@
       }
     ]
   },
-  "wall": {
-    "hero": {
-      "title": "What is it like to work with Atharv?",
-      "lede": "What I live by.",
-      "photo": "b2fe1d9f"
-    },
-    "tiles": [
-      {
-        "kind": "fafo", "span": "w3", "kicker": "in five words", "title": "I fuck around and find out.", "photo": "d1577e56",
-        "text": "It's my wallpaper, and the honest version of how I learn: try the thing, see what breaks, then go read why. The printout on top is the paper I read afterwards."
-      },
-      {
-        "kind": "stamp",
-        "image": { "key": "site/wall/stamp", "widths": [480, 600, 726], "avif": true, "width": 726, "height": 896, "alt": "Atharv, engraved as a postage stamp, postmarked Bengaluru, December 2026" }
-      },
-      {
-        "kind": "belief", "title": "First, what's the actual problem?", "fig": "query"
-      },
-      {
-        "kind": "image", "id": "wright", "span": "w2", "rights": "check", "caption": "the wright glider",
-        "image": { "key": "site/wall/wright", "widths": [480, 800, 1280, 2396], "width": 2396, "height": 1052, "alt": "A biplane glider held up on a sand dune" }
-      },
-      {
-        "kind": "belief", "title": "I build the dumb version first.", "fig": "format"
-      },
-      {
-        "kind": "image", "id": "andromeda", "rights": "check", "quote": { "text": "Do not go gentle into that good night.", "cite": "Dylan Thomas" },
-        "image": { "key": "site/wall/andromeda", "widths": [480, 800, 1000], "width": 1000, "height": 1212, "alt": "The Andromeda galaxy" }
-      },
-      {
-        "kind": "belief", "title": "I care where the milliseconds go.", "fig": "slow", "dark": true
-      },
-      {
-        "kind": "image", "id": "sojourner", "span": "w2", "rights": "public domain", "caption": "sojourner, mars, 1997",
-        "image": { "key": "site/wall/sojourner", "widths": [480, 800, 1400], "width": 1400, "height": 700, "alt": "A small six-wheeled rover among rocks on a rust-coloured plain" }
-      },
-      {
-        "kind": "belief", "title": "I'll disagree once, clearly. Then I build the other design well.", "fig": "branches"
-      },
-      {
-        "kind": "image", "id": "thumba", "rights": "check", "caption": "thumba, a rocket on a bicycle",
-        "image": { "key": "site/wall/thumba", "widths": [428], "width": 428, "height": 776, "alt": "Two men walking a rocket section on a bicycle down a palm-lined road" }
-      },
-      {
-        "kind": "convergence", "span": "w2", "sanskrit": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।", "english": "Your right is to the work, never to its fruit.",
-        "code": "repeat until convergence {\n  θⱼ := θⱼ − α ∂J/∂θⱼ\n}", "fig": "plot"
-      },
-      {
-        "kind": "image", "id": "starship", "rights": "check",
-        "image": { "key": "site/wall/starship", "widths": [480, 800, 1067], "width": 1067, "height": 1600, "alt": "A Super Heavy booster climbing on its engines against a teal sky, with the words “accelerate, anon”" }
-      },
-      {
-        "kind": "belief", "title": "\"I'll make it work, I'm insane.\"", "fig": "vault", "dark": true,
-        "line": "To be insanely hopeful even after all that, you call it madness, I call it strength."
-      },
-      {
-        "kind": "image", "id": "bombe", "rights": "check", "caption": "the bombe",
-        "image": { "key": "site/wall/bombe", "widths": [480, 757], "width": 757, "height": 840, "alt": "The front of a Bombe codebreaking machine, rows of drums" }
-      },
-      {
-        "kind": "belief", "title": "The third time, I build the thing that does it.", "fig": "terminal"
-      }
+  "ledger": {
+    "eyebrow": "Working with me",
+    "rows": [
+      { "stance": "I fuck around and find out.", "mark": "find out", "text": "It's my wallpaper, and the honest version of how I learn: try the thing, see what breaks, then go read why. The printout on top is the paper I read afterwards." },
+      { "stance": "First, what's the actual problem?", "mark": "actual problem", "text": "I ask what's really being asked before I write code." },
+      { "stance": "I build the dumb version first.", "mark": "dumb version", "text": "Then I let it break somewhere specific and fix that." },
+      { "stance": "I care where the milliseconds go.", "mark": "milliseconds", "text": "I measure before I change anything." },
+      { "stance": "I'll disagree once, clearly. Then I build the other design well.", "mark": "once", "text": "I make my case once. If the call goes the other way, I build it properly." },
+      { "stance": "I'll make it work, I'm insane.", "mark": "make it work", "text": "When something I built breaks, I pick up the call." },
+      { "stance": "The third time, I build the thing that does it.", "mark": "third time", "text": "If I'm doing something by hand a third time, I automate it." }
     ]
   }
 }

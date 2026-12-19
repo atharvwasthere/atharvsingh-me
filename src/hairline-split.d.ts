@@ -2,8 +2,3 @@
 declare module '@lucasmarkes/hairline?plug' {
   export * from '@lucasmarkes/hairline';
 }
-
-// The /working-with-me wall's seven figures get their own copy the same way.
-declare module '@lucasmarkes/hairline?wall' {
-  export * from '@lucasmarkes/hairline';
-}

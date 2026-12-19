@@ -13,7 +13,7 @@ const assets = readdirSync(join(DIR, '_astro')).filter((f) => f.endsWith('.js'))
 const gz = (s) => gzipSync(s).length;
 const ON_CLICK = [];
 // Chunks an island fetches only once the visitor scrolls near what they draw: left out of first load, held to their own budget.
-const ON_SCROLL = { 'wall-figures': 17 };
+const ON_SCROLL = {};
 const later = (file) => Object.keys(ON_SCROLL).some((name) => file.startsWith(`${name}.`));
 
 // The entry's dynamic imports are the island loader (one per island type), so the entry follows static imports only.

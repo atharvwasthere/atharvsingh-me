@@ -59,37 +59,8 @@ export const workSchema = z.object({
   }),
 });
 
-/** A /working-with-me wall picture on the media origin: `<key>-<width>.webp` (and `.avif` when avif) for every listed width. */
-const wallImage = z.object({
-  key: z.string().regex(/^site\/wall\/[a-z0-9-]+$/), widths: z.array(z.number().int().positive()).min(1), avif: z.literal(true).optional(),
-  width: z.number().int().positive(), height: z.number().int().positive(), alt: z.string().min(1),
-});
-const span = z.enum(['w2', 'w3', 'h2']).optional();
-const reason = { because: z.string().optional(), so: z.string().optional() };
-const hairlineFig = z.enum(['query', 'format', 'slow', 'branches', 'plot', 'vault', 'terminal']);
-const wallTile = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('fafo'), span, kicker: z.string(), title: z.string(), text: z.string(), photo: photoId }),
-  z.object({ kind: z.literal('stamp'), span, note: z.string().optional(), image: wallImage }),
-  z.object({ kind: z.literal('belief'), span, title: z.string(), fig: hairlineFig, dark: z.boolean().optional(), line: z.string().optional(), ...reason }),
-  z.object({
-    kind: z.literal('image'), id: z.string().regex(/^[a-z0-9-]+$/), span, image: wallImage,
-    /** "check": a crop of Atharv's moodboard whose rights are not cleared yet. */
-    rights: z.enum(['check', 'public domain']),
-    note: z.string().optional(), caption: z.string().optional(),
-    quote: z.object({ text: z.string(), cite: z.string() }).optional(),
-  }),
-  z.object({
-    kind: z.literal('convergence'), span, sanskrit: z.string(), english: z.string(), code: z.string(),
-    title: z.string().optional(), fig: hairlineFig, ...reason,
-  }),
-]);
-
 export const howIWorkSchema = z.object({
   home: z.object({ questions: z.array(z.string()).length(3), cta: link }),
-  wall: z.object({
-    hero: z.object({ title: z.string(), lede: z.string(), photo: photoId }),
-    tiles: z.array(wallTile).min(1),
-  }),
   page: z.object({
     title: z.string(), lede: z.string(),
     groups: z.array(z.object({
@@ -99,6 +70,11 @@ export const howIWorkSchema = z.object({
         records: z.array(z.object({ label: z.string(), text: z.string() })),
       })),
     })),
+  }),
+  /** /working-with-me: one row per stance; `mark` is the phrase in the stance that carries the highlighter. */
+  ledger: z.object({
+    eyebrow: z.string(),
+    rows: z.array(z.object({ stance: z.string(), mark: z.string(), text: z.string() }).refine((r) => r.stance.includes(r.mark), 'mark must appear in stance')).min(1),
   }),
 });
 
