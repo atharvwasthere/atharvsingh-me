@@ -1,5 +1,6 @@
 ---
 import { work } from '@/content';
+import { glue } from '@/shared/glue';
 
 interface Props {
   /** the work item this case tells; its detail and write-up come from work.json */
@@ -30,9 +31,12 @@ if (!employer || !item) throw new Error(`Case: no work item "${key}"`);
       {x && <span class="cs-x">{x}</span>}
     </p>
   </header>
-  {ctx && <p class="cs-biz">{ctx}</p>}
-  <p class="cs-did">{item.detail}</p>
-  <slot name="own" />
+  <details class="cs-how">
+    <summary>How I built it</summary>
+    {ctx && <p class="cs-biz">{ctx}</p>}
+    <p class="cs-did">{glue(item.detail)}</p>
+    <slot name="own" />
+  </details>
   {
     Astro.slots.has('default') && (
       <details class="cs-dg">

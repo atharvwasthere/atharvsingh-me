@@ -1,5 +1,6 @@
 ---
 import Tbc from '@/shared/Tbc.astro';
+import { glue } from '@/shared/glue';
 import BuildsRide from './BuildsRide.astro';
 import type { Projects } from '@/content/schema';
 
@@ -19,7 +20,10 @@ const { builds, more } = Astro.props;
           <h3>{b.name}</h3>
           <p class="pe-what">{b.what}</p>
           {b.facts.length > 0 && (
-            <ul>{b.facts.map((f) => <li>{f.text}{f.link && <a href={f.link.href}>{f.link.label}</a>}</li>)}</ul>
+            <details class="pe-how">
+              <summary>How I built it</summary>
+              <ul>{b.facts.map((f) => <li>{glue(f.text)}{f.link && <a href={f.link.href}>{f.link.label}</a>}</li>)}</ul>
+            </details>
           )}
           <p class="pe-l">{'tbc' in b.link ? <Tbc text={b.link.tbc} /> : <a href={b.link.href}>{b.link.label}<span class="ext" aria-hidden="true">↗</span></a>}</p>
         </article>

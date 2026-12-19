@@ -1,6 +1,7 @@
 ---
 import PowerplayLogo from '@/features/site/PowerplayLogo.astro';
 import Tbc from '@/shared/Tbc.astro';
+import { glue } from '@/shared/glue';
 import type { Work } from '@/content/schema';
 
 interface Props {
@@ -20,16 +21,18 @@ const rest = items.filter((i) => !featured.includes(i));
 <article class="rx">
   <header class="rx-h">
     <h3 class="co-n">{e.logo === 'powerplay' && <PowerplayLogo />}<span>{e.name}</span></h3>
-    <p class="rx-role">{typeof e.pageRole === 'string' ? e.pageRole : <Tbc text={e.pageRole.tbc} />}{dates ? ` · ${dates}` : typeof e.dates !== 'string' && <Fragment> <Tbc text={e.dates.tbc} /></Fragment>}</p>
-    <p class="rx-what">{e.pageWhat}</p>
+    <p class="rx-role">{typeof e.pageRole === 'string' ? e.pageRole : <Tbc text={e.pageRole.tbc} />}{dates ? ` · ${glue(dates)}` : typeof e.dates !== 'string' && <Fragment> <Tbc text={e.dates.tbc} /></Fragment>}</p>
+    <p class="rx-what">{glue(e.pageWhat)}</p>
   </header>
   <div class="rx-b">
     <ul class="rx-items">
       {
         featured.map((i) => (
           <li id={i.key}>
-            <h4>{i.title}</h4>
-            <p>{i.detail}{i.post && <Fragment> <a href={i.post}>Write-up<span class="ext" aria-hidden="true">↗</span></a></Fragment>}</p>
+            <details class="rx-it">
+              <summary><h4>{glue(i.title)}</h4></summary>
+              <p>{glue(i.detail)}{i.post && <Fragment> <a href={i.post}>Write-up<span class="ext" aria-hidden="true">↗</span></a></Fragment>}</p>
+            </details>
           </li>
         ))
       }
@@ -40,7 +43,7 @@ const rest = items.filter((i) => !featured.includes(i));
           <summary data-print={`Also at ${e.name}`}>{`${rest.length} more at ${e.name}`}</summary>
           <ul>
             {rest.map((i) => (
-              <li id={i.key}><b>{i.title}</b>{i.metric ? ` · ${i.metric}. ${i.detail}` : `. ${i.detail}`}</li>
+              <li id={i.key}><b>{glue(i.title)}</b>{glue(i.metric ? ` · ${i.metric}. ${i.detail}` : `. ${i.detail}`)}</li>
             ))}
           </ul>
         </details>

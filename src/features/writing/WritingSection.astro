@@ -1,5 +1,6 @@
 ---
 import './writing.css';
+import { glue } from '@/shared/glue';
 import type { Site, Writing } from '@/content/schema';
 
 interface Props {
@@ -35,13 +36,13 @@ const pretty = (iso: string) => {
       }
     </ul>
     <div class="wr-series">
-      <div class="wr-s">
-        <h3>{series.name}</h3>
+      <details class="wr-s">
+        <summary><h3>{series.name}</h3></summary>
         <ol>
-          {series.papers.map((paper) => <li>{paper}</li>)}
-          {series.next.map((paper) => <li class="nx">{paper} <span>next</span></li>)}
+          {series.papers.map((paper) => <li>{glue(paper)}</li>)}
+          {series.next.map((paper) => <li class="nx">{glue(paper)} <span>next</span></li>)}
         </ol>
-      </div>
+      </details>
     </div>
     <p class="wr-go">
       <a class="go" href={blogUrl}>All posts on {blog.name}<span class="ext" aria-hidden="true">↗</span></a>

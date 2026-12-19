@@ -1,5 +1,6 @@
 ---
 import Photo from '@/features/photos/Photo.astro';
+import { glue } from '@/shared/glue';
 import type { Projects } from '@/content/schema';
 
 interface Props {
@@ -15,6 +16,6 @@ const { title, photo } = Astro.props;
   </div>
   <figure class="pj-fig">
     <Photo id={photo.id} where="projects/header" sizes="(max-width:640px) 28vw, 21vw" eager />
-    <figcaption>{photo.caption}</figcaption>
+    <figcaption>{glue(photo.caption)}</figcaption>
   </figure>
 </header>

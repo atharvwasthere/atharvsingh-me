@@ -2,6 +2,7 @@
 import './work.css';
 import PowerplayLogo from '@/features/site/PowerplayLogo.astro';
 import Tbc from '@/shared/Tbc.astro';
+import { glue } from '@/shared/glue';
 import type { Work } from '@/content/schema';
 
 interface Props {
@@ -9,6 +10,9 @@ interface Props {
 }
 const { work } = Astro.props;
 const isTbc = (value: Work['employers'][number]['dates']): value is { tbc: string } => typeof value !== 'string';
+// two lines per company up front; the rest wait under "N more"
+const SHOWN = 2;
+const cos = work.employers.map((co) => ({ co, shown: co.homeBullets.slice(0, SHOWN), more: [...co.homeBullets.slice(SHOWN), ...(co.homeMore ?? [])] }));
 ---
 
 <section class="ch work" id="work" aria-labelledby="work-h">
@@ -19,7 +23,7 @@ const isTbc = (value: Work['employers'][number]['dates']): value is { tbc: strin
     </header>
     <div class="cos">
       {
-        work.employers.map((co) => (
+        cos.map(({ co, shown, more }) => (
           <article class="co">
             <header class="co-h">
               <p class="co-when">{co.when}</p>
@@ -28,14 +32,14 @@ const isTbc = (value: Work['employers'][number]['dates']): value is { tbc: strin
                 <span>{co.name}</span>
               </h3>
               <p class="co-role">{co.role}</p>
-              <p class="co-dt">{isTbc(co.dates) ? <Tbc text={co.dates.tbc} /> : co.dates}</p>
+              <p class="co-dt">{isTbc(co.dates) ? <Tbc text={co.dates.tbc} /> : glue(co.dates)}</p>
             </header>
             <div class="co-b">
               {co.what && <p class="co-what">{co.what}</p>}
               <ul class="co-pts">
-                {co.homeBullets.map((b) => (
+                {shown.map((b) => (
                   <li>
-                    {b.text}
+                    {glue(b.text)}
                     {b.link && (
                       <>
                         {' '}
@@ -47,15 +51,25 @@ const isTbc = (value: Work['employers'][number]['dates']): value is { tbc: strin
                   </li>
                 ))}
               </ul>
-              {co.homeMore && co.homeMore.length > 0 && (
+              {more.length > 0 && (
                 <details class="co-more">
                   <summary>
-                    <span class="co-more-n">{co.homeMore.length} more</span>
+                    <span class="co-more-n">{more.length} more</span>
                     <span class="co-more-f">fewer</span>
                   </summary>
                   <ul class="co-pts">
-                    {co.homeMore.map((b) => (
-                      <li>{b.text}</li>
+                    {more.map((b) => (
+                      <li>
+                        {glue(b.text)}
+                        {b.link && (
+                          <>
+                            {' '}
+                            <a href={b.link.href}>
+                              {b.link.label}<span class="ext" aria-hidden="true">↗</span>
+                            </a>
+                          </>
+                        )}
+                      </li>
                     ))}
                   </ul>
                 </details>

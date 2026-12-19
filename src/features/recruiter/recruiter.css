@@ -155,6 +155,8 @@
  .rx-items p:last-child{font-size:11pt;margin-top:4pt}
  /* paper can't open a <details>: its items print as a list under a plain heading */
  details.rx-more>*{display:block}
+ :is(.cs-how,.rx-it,.res-all,.rx-more)::details-content{content-visibility:visible}
+ :is(.cs-how,.res-all)>summary,.rx-it>summary::after{display:none!important}
  .rx-more{margin-top:16pt}
  .rx-more summary{min-height:0;margin-bottom:8pt;font-size:0;list-style:none}
  .rx-more summary::-webkit-details-marker{display:none}
@@ -179,7 +181,15 @@
 .cs-did{margin-top:8px;max-width:72ch;font-size:1.0625rem;line-height:1.55}
 .cs-post{margin-top:12px}
 .cs-post a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
-.cs-dg>summary{display:flex;align-items:center;min-height:44px;margin-top:10px;font-weight:700;cursor:pointer}
+:is(.cs-dg,.cs-how,.res-all)>summary{display:flex;align-items:center;min-height:44px;margin-top:10px;font-weight:700;cursor:pointer}
+.cs-how+.cs-dg>summary{margin-top:0}
+.cs-how~.cs-post{margin-top:0}
+/* each Experience entry opens from its own title */
+.rx-it>summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;list-style:none;cursor:pointer}
+.rx-it>summary::-webkit-details-marker{display:none}
+.rx-it>summary::after{content:'+';font:400 1.25rem/1 var(--sans);color:var(--ink-3)}
+.rx-it[open]>summary::after{content:'–'}
+@media (prefers-reduced-motion:no-preference){:is(.cs-how,.rx-it,.res-all)[open]>:not(summary){animation:bd-in 200ms cubic-bezier(.23,1,.32,1)}}
 /* the drawing comes after the words: open on desktop, folded on phones (no ::details-content → folded everywhere) */
 @supports selector(::details-content){@media (min-width:641px){.cs-dg>summary{display:none}.cs-dg::details-content{content-visibility:visible}}}
 .cs-ctl{margin-top:16px}

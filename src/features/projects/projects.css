@@ -16,6 +16,10 @@
 .pe ul{margin-top:10px;display:grid;gap:5px;font-size:.9375rem;color:var(--ink-2)}
 .pe ul li{display:grid;grid-template-columns:14px 1fr}
 .pe ul li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);margin-top:.6em}
+.pe-how>summary{display:flex;align-items:center;min-height:44px;margin-top:4px;font-weight:700;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.pe-how[open]>ul{animation:pe-in 200ms cubic-bezier(.23,1,.32,1)}}
+@keyframes pe-in{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){@keyframes pe-in{from{opacity:0}}}
 .pe-l{margin-top:10px;font-weight:700}
 .pe-l a{display:inline-flex;align-items:center;min-height:44px}
 .pe-more{margin-top:14px;color:var(--ink-2)}
