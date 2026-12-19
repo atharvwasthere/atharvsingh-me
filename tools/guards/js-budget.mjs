@@ -4,6 +4,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
+import { routeJs } from './route-js.mjs';
 
 const DIR = process.argv[2] ?? 'dist';
 // /projects: 5 KB plus the Hairline drawer, which loads on mount (ARCHITECTURE.md). /404: the same for the plug.
@@ -16,34 +17,18 @@ const ON_CLICK = [];
 const ON_SCROLL = {};
 const later = (file) => Object.keys(ON_SCROLL).some((name) => file.startsWith(`${name}.`));
 
-// The entry's dynamic imports are the island loader (one per island type), so the entry follows static imports only.
-const STATIC = /(?:import|from)\s*["']\.\/([^"']+\.js)["']/g;
-const ANY = /(?:import|from)\s*\(?\s*["'`]\.\/([^"'`]+\.js)["'`]/g;
-const withImports = (file, seen, re = ANY) => {
-  if (seen.has(file) || later(file) || ON_CLICK.some((c) => c.test(file))) return;
-  seen.add(file);
-  const code = readFileSync(join(DIR, '_astro', file), 'utf8');
-  for (const [, dep] of code.matchAll(re)) withImports(dep, seen, re);
-};
-
 let failed = false;
 for (const [route, kb] of Object.entries(BUDGETS)) {
   const page = route.endsWith('.html') ? join(DIR, route) : join(DIR, route, 'index.html');
   if (!existsSync(page)) continue;
   const html = readFileSync(page, 'utf8');
   const inline = [...html.matchAll(/<script(?![^>]*\b(?:src|type="application\/(?:ld\+)?json"))[^>]*>([\s\S]*?)<\/script>/g)];
-  const files = new Set();
-  for (const [, src] of html.matchAll(/<script[^>]*type="module"[^>]*src="\/_astro\/([^"]+)"/g)) withImports(src, files, STATIC);
-  const islands = [...html.matchAll(/data-island="([^"]+)"/g)].map((m) => m[1]);
-  for (const name of new Set(islands)) {
-    const chunk = assets.find((f) => f.startsWith(`${name}.island.`));
-    if (chunk) withImports(chunk, files);
-    else console.log(`  ${route}: no chunk found for island "${name}"`);
-  }
+  const { files, missing } = routeJs(DIR, html, (file) => later(file) || ON_CLICK.some((c) => c.test(file)));
+  for (const name of missing) console.log(`  ${route}: no chunk found for island "${name}"`);
   const bytes = inline.reduce((n, m) => n + gz(m[1]), 0) + [...files].reduce((n, f) => n + gz(readFileSync(join(DIR, '_astro', f))), 0);
   const over = bytes > kb * 1024;
   failed ||= over;
-  console.log(`${over ? 'OVER' : 'ok  '} ${route.padEnd(18)} ${(bytes / 1024).toFixed(2)} KB of ${kb} KB  (${files.size} files)`);
+  console.log(`${over ? 'OVER' : 'ok  '} ${route.padEnd(18)} ${(bytes / 1024).toFixed(2)} KB of ${kb} KB  (${files.length} files)`);
 }
 for (const [name, kb] of Object.entries(ON_SCROLL)) {
   const file = assets.find((f) => f.startsWith(`${name}.`));

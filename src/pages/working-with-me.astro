@@ -49,5 +49,7 @@ const split = (stance: string, mark: string) => {
       <h2>Say hello</h2>
       <ContactLinks class="lg-links" arrows />
     </div>
+    {/* tools/page-weight.ts writes the number at build time */}
+    <p class="lg-weight">This page is __PAGE_KB__ KB of HTML, CSS and JS.</p>
   </main>
 </BaseLayout>
