@@ -1,13 +1,26 @@
 import { $, $$ } from '@/shared/dom';
 import { loadTimings } from '@/shared/timing';
 
+// /working-with-me tints its highlighter with the persona chosen here
+const remember = (id: string) => {
+  try {
+    localStorage.setItem('for', id);
+  } catch {
+    // storage blocked: that page keeps its neutral mark
+  }
+};
+
 const personas = (hero: HTMLElement) => {
   const row = $('.who-row', hero);
+  // a ?for= deep link is checked by the inline script before this runs
+  const linked = $<HTMLInputElement>('.who input:checked', hero);
+  if (linked && new URLSearchParams(location.search).has('for')) remember(linked.value);
   for (const input of $$<HTMLInputElement>('.who input', hero)) {
     input.addEventListener('change', () => {
       const url = new URL(location.href);
       url.searchParams.set('for', input.value);
       history.replaceState(null, '', url);
+      remember(input.value);
     });
     // slide only the persona row; the browser refocuses this input when the tab comes back, so never scroll the page
     input.addEventListener('focus', () => {

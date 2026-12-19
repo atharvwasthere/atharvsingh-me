@@ -15,6 +15,15 @@ const split = (stance: string, mark: string) => {
 ---
 
 <BaseLayout {...site.seo.workingWithMe} path="/working-with-me/" jsonld={workingWithMeGraph()} bodyClass="pg pg-wm" footer="working-with-me">
+  <script is:inline slot="head">
+    // the persona picked on home (or ?for= here) colours the highlighter; content never changes
+    try {
+      const f = new URLSearchParams(location.search).get('for') || localStorage.getItem('for');
+      if (f) document.documentElement.dataset.for = f;
+    } catch {
+      // storage blocked: neutral mark
+    }
+  </script>
   <SubBar current="working-with-me" />
   <main id="main" class="lg">
     <header class="lg-head">

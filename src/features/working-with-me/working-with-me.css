@@ -1,5 +1,10 @@
 /* /working-with-me: a plain ledger. One row per stance: the stance in the display face, its sentence beside it. */
 :root{--mark:#F2D98A}
+:root[data-for="anyone"]{--mark:#D7EDD5}
+:root[data-for="recruiters"]{--mark:#DAE4F5}
+:root[data-for="pm"]{--mark:#F5DAE2}
+:root[data-for="finance"]{--mark:#F5E1B0}
+:root[data-for="designers"]{--mark:#E5DCF5}
 .pg-wm ::selection{background:var(--mark);color:var(--ink)}
 .lg{max-width:1040px;margin-inline:auto;padding:0 var(--g) clamp(48px,7vw,96px)}
 .lg-head{padding-block:clamp(40px,6vw,88px) clamp(28px,4vw,52px)}
