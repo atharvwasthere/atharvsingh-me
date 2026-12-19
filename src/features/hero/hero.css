@@ -89,7 +89,7 @@
 @media (min-width:600px) and (max-width:900px){.hero-copy{left:4%;top:11%}.intro p{font-size:2rem;max-width:20ch}.sig{left:4%;width:72px}
 }
 /* phone menu: an opaque sheet above everything in the hero; the hero copy steps aside while it is open */
-@media (max-width:900px){.hero-nav.open{z-index:6;background:var(--ink)}.hero-nav.open a{padding:12px 4px;font-size:18.7px;color:var(--bright)}.hero-nav.open a:focus-visible{outline-color:var(--bright)}.hero-nav.open{transform-origin:top right;transition:opacity 180ms cubic-bezier(.23,1,.32,1),transform 180ms cubic-bezier(.23,1,.32,1)}@starting-style{.hero-nav.open{opacity:0;transform:scale(.96)}}.hero-copy{transition:opacity 180ms cubic-bezier(.23,1,.32,1)}.hero.menu-open .hero-copy{opacity:0;pointer-events:none}.menu-btn{z-index:7}
+@media (max-width:900px){.hero-nav.open{z-index:6;background:rgba(251,248,241,.55);-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);box-shadow:inset 0 0 0 1px rgba(42,27,17,.12),0 12px 32px rgba(42,27,17,.16)}.hero-nav.open a{padding:12px 4px;font-size:18.7px;color:var(--ink)}.hero-nav.open a:focus-visible{outline-color:var(--ink)}.hero-nav.open{transform-origin:top right;transition:opacity 180ms cubic-bezier(.23,1,.32,1),transform 180ms cubic-bezier(.23,1,.32,1)}@starting-style{.hero-nav.open{opacity:0;transform:scale(.96)}}.hero-copy{transition:opacity 180ms cubic-bezier(.23,1,.32,1)}.hero.menu-open .hero-copy{opacity:.55;pointer-events:none}.menu-btn{z-index:7}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.hero-nav.open{background:var(--bright)}}
 }
 @media (forced-colors:active){.who label:has(:checked) span{text-decoration:underline}
 }
