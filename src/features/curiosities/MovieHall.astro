@@ -29,6 +29,8 @@ const cells: Record<string, [Cell, Cell]> = {
 // where a picture's own title sits, when a cell's crop would cut it at the default centre
 const focus: Record<string, string> = { 'forgetting-sarah-marshall': '0% 50%' };
 const all = [...films.featured, ...films.rest];
+// the board's first band, in rows (desktop, phone); films below it wait under "See all"
+const BAND = [4, 6];
 const missing = all.filter((f) => !cells[f.slug]).map((f) => f.slug);
 if (missing.length) throw new Error(`MovieHall: no cell for ${missing.join(', ')}; place it on the board`);
 const board = all
@@ -39,6 +41,7 @@ const board = all
       film,
       art,
       order: r * 100 + c,
+      later: [r > BAND[0] ? '' : undefined, mr > BAND[1] ? '' : undefined],
       cls: art ? ['hf-t', 'has-p'] : ['hf-t', `hf-${film.tone}`, 'hf-type'],
       style: `--c:${c};--r:${r};--cs:${cs};--rs:${rs};--mc:${mc};--mr:${mr};--mcs:${mcs};--mrs:${mrs}${focus[film.slug] ? `;--op:${focus[film.slug]}` : ''}`,
       sizes: `(max-width:767px) ${Math.round((mcs / 6) * 92)}vw, ${Math.round((cs / 12) * 92)}vw`,
@@ -69,8 +72,8 @@ const board = all
     }
     <ul class="hf-board">
       {
-        board.map(({ film, art, cls, style, sizes, srcset }) => (
-          <li class:list={cls} style={style}>
+        board.map(({ film, art, cls, style, sizes, srcset, later }) => (
+          <li class:list={cls} style={style} data-later-d={later[0]} data-later-m={later[1]}>
             {art ? (
               <img src={mediaUrl(`${art.key}-350.webp`)} srcset={srcset} sizes={sizes} width={art.width} height={art.height} alt={art.alt} loading="lazy" decoding="async" />
             ) : (
