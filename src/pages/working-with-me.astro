@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SubBar from '@/features/site/SubBar.astro';
+import Photo from '@/features/photos/Photo.astro';
 import '@/styles/pages-shared.css';
 import '@/features/working-with-me/working-with-me.css';
 import { howIWork, site } from '@/content';
@@ -33,9 +34,20 @@ const split = (stance: string, mark: string) => {
         const [before, after] = split(r.stance, r.mark);
         return (
           <div class="lg-row" style={`--i:${i}`}>
-            <h2>
+            <h2 data-island={r.photo ? 'pen-notes' : undefined}>
               {before}
-              <span class="hl">{r.mark}</span>
+              {r.photo ? (
+                <span class="mi">
+                  <button type="button" class="mi-b">
+                    <span class="hl">{r.mark}</span>
+                  </button>
+                  <span class="lg-pop" aria-hidden="true">
+                    <Photo id={r.photo} where="working-with-me/ledger" sizes="240px" />
+                  </span>
+                </span>
+              ) : (
+                <span class="hl">{r.mark}</span>
+              )}
               {after}
             </h2>
             <p>{r.text}</p>

@@ -77,7 +77,7 @@
   },
   "ledger": {
     "rows": [
-      { "stance": "I fuck around and find out.", "mark": "find out", "text": "It's my wallpaper, and the honest version of how I learn: try the thing, see what breaks, then go read why. The printout on top is the paper I read afterwards." },
+      { "stance": "I fuck around and find out.", "mark": "find out", "photo": "d1577e56", "text": "It's my wallpaper, and the honest version of how I learn: try the thing, see what breaks, then go read why. The printout on top is the paper I read afterwards." },
       { "stance": "First, what's the actual problem?", "mark": "actual problem", "text": "I ask what's really being asked before I write code." },
       { "stance": "I build the dumb version first.", "mark": "dumb version", "text": "Then I let it break somewhere specific and fix that." },
       { "stance": "I care where the milliseconds go.", "mark": "milliseconds", "text": "I measure before I change anything." },
