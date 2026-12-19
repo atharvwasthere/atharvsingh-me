@@ -76,6 +76,7 @@
     ]
   },
   "ledger": {
+    "photo": "b2fe1d9f",
     "rows": [
       { "stance": "I fuck around and find out.", "mark": "find out", "photo": "d1577e56", "text": "It's my wallpaper, and the honest version of how I learn: try the thing, see what breaks, then go read why. The printout on top is the paper I read afterwards." },
       { "stance": "First, what's the actual problem?", "mark": "actual problem", "text": "I ask what's really being asked before I write code." },

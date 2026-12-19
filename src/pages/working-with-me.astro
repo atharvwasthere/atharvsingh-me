@@ -28,6 +28,9 @@ const split = (stance: string, mark: string) => {
   <main id="main" class="lg">
     <header class="lg-head">
       <h1>{page.title}</h1>
+      <figure class="lg-hero">
+        <Photo id={ledger.photo} where="working-with-me/hero" sizes="(max-width:719px) 46vw, 240px" eager />
+      </figure>
     </header>
     {
       ledger.rows.map((r, i) => {
