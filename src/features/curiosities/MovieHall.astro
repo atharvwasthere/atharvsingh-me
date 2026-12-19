@@ -30,7 +30,7 @@ const cells: Record<string, [Cell, Cell]> = {
 const focus: Record<string, string> = { 'forgetting-sarah-marshall': '0% 50%' };
 const all = [...films.featured, ...films.rest];
 // the board's first band, in rows (desktop, phone); films below it wait under "See all"
-const BAND = [4, 6];
+const BAND = [4, 6] as const;
 const missing = all.filter((f) => !cells[f.slug]).map((f) => f.slug);
 if (missing.length) throw new Error(`MovieHall: no cell for ${missing.join(', ')}; place it on the board`);
 const board = all
