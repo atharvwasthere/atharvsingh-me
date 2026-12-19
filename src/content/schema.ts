@@ -23,6 +23,8 @@ export const siteSchema = z.object({
   alumniOf: z.string(),
   /** five, in order: CuriositiesSection draws one doodle per position */
   interests: z.array(z.object({ label: z.string(), note: z.string() })).length(5),
+  /** the end of home: the Gita verse and the gradient-descent loop; `line` is Atharv's own, rendered only when set */
+  credo: z.object({ sanskrit: z.string(), english: z.string(), code: z.string(), line: z.string(), images: z.array(photoId).optional() }),
   personas: z.array(z.object({
     id: z.enum(['anyone', 'recruiters', 'pm', 'finance', 'designers']),
     label: z.string(),

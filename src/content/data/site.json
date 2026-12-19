@@ -27,6 +27,13 @@
     { "label": "Music, night drives and solo time", "note": "a movie alone, or music and a long ride at night." },
     { "label": "Random rabbit holes", "note": "how to know a query is fast before it ever runs in prod." }
   ],
+  "credo": {
+    "sanskrit": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।",
+    "english": "Your right is to the work, never to its fruit.",
+    "code": "repeat until convergence {\n  θⱼ := θⱼ − α ∂J/∂θⱼ\n}",
+    "line": "",
+    "images": []
+  },
   "personas": [
     {
       "id": "anyone",

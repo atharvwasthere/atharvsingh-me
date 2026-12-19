@@ -1,0 +1,18 @@
+---
+import './credo.css';
+import type { Site } from '@/content/schema';
+
+interface Props {
+  credo: Site['credo'];
+}
+const { credo } = Astro.props;
+---
+
+<section class="cr">
+  <div class="wrap">
+    <p class="cr-sk" lang="sa">{credo.sanskrit}</p>
+    <p class="cr-en">{credo.english}</p>
+    <pre class="cr-code"><code>{credo.code}</code></pre>
+    {credo.line && <p class="cr-line">{credo.line}</p>}
+  </div>
+</section>

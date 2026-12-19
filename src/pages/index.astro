@@ -10,6 +10,7 @@ import WritingSection from '@/features/writing/WritingSection.astro';
 import CafesFrame from '@/features/cafes/CafesFrame.astro';
 import CuriositiesSection from '@/features/curiosities/CuriositiesSection.astro';
 import DayTimeline from '@/features/week/DayTimeline.astro';
+import Credo from '@/features/credo/Credo.astro';
 import { homeGraph } from '@/features/seo/jsonld';
 import { curiosities, films, howIWork, lights, quotes, schedule, site, work, writing } from '@/content';
 ---
@@ -25,5 +26,6 @@ import { curiosities, films, howIWork, lights, quotes, schedule, site, work, wri
     <CafesFrame />
     <CuriositiesSection interests={site.interests} curiosities={curiosities} films={films} quotes={quotes} />
     <DayTimeline schedule={schedule} />
+    <Credo credo={site.credo} />
   </main>
 </BaseLayout>
