@@ -75,7 +75,6 @@ export const howIWorkSchema = z.object({
   }),
   /** /working-with-me: one row per stance; `mark` is the phrase in the stance that carries the highlighter. */
   ledger: z.object({
-    eyebrow: z.string(),
     rows: z.array(z.object({ stance: z.string(), mark: z.string(), text: z.string() }).refine((r) => r.stance.includes(r.mark), 'mark must appear in stance')).min(1),
   }),
 });
