@@ -34,7 +34,7 @@
           {
             "id": "ownership", "short": "Ownership", "q": "What does ownership look like?",
             "records": [
-              { "label": "Bulk download service (owner), Powerplay", "text": "Inherited a weak first pass." }
+              { "label": "Bulk download service, Powerplay", "text": "Inherited a weak first pass." }
             ]
           },
           { "id": "blockers", "short": "Progress and blockers", "q": "How does he communicate progress and blockers?", "records": [] }

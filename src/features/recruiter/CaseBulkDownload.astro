@@ -3,7 +3,7 @@ import Case from './Case.astro';
 import { work } from '@/content';
 ---
 
-<Case item="bulk-download" id="case-bulk-download" class="cs-bd" at="Powerplay · Bulk download service, owner" title="From a disk to a stream to a fan-out" before="~463 s" after="152 s" x="50 files, 13.8 GB" ctx={work.employers.find((e) => e.id === 'powerplay')?.what}>
+<Case item="bulk-download" id="case-bulk-download" class="cs-bd" at="Powerplay · Bulk download service" title="From a disk to a stream to a fan-out" before="~463 s" after="152 s" x="50 files, 13.8 GB" ctx={work.employers.find((e) => e.id === 'powerplay')?.what}>
  <p class="cs-foot" slot="own">The two-table design that shipped is my lead’s; I added the conditional write and the counters.</p>
  <p class="cs-ctx">It changed in three stages; each stage below keeps its numbers where they happened.</p>
  <form class="cs-ctl" autocomplete="off"><fieldset class="seg"><legend class="sr">Stage</legend><label><input type="radio" name="bdv" value="1"><span>1 · One Lambda, /tmp</span></label><label><input type="radio" name="bdv" value="2"><span>2 · Streamed</span></label><label><input type="radio" name="bdv" value="3" checked><span>3 · Fanned out</span></label></fieldset></form>
