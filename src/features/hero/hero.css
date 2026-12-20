@@ -115,13 +115,15 @@
 .sl-x .sl-t{width:auto;white-space:normal}
 /* a new line per sentence or colon, each split into even lines */
 .sl-s{display:block;text-wrap:balance}
-.intro:has(.sl-x) .cta{margin-top:128px}
 @media (min-width:901px){.sl-x .sl-n{left:50%;translate:-50% 0;text-align:center}.sl-x .sl-n svg{margin-inline:auto}
  /* a bold phrase is one thought: on wide screens it never splits across lines */
  .intro em{white-space:nowrap}}
-/* phone: no room to keep the note's space open, so the CTA steps aside while the note is out */
-@media (max-width:900px){.intro:has(.sl-x) .cta{margin-top:16px;transition:opacity 200ms cubic-bezier(.23,1,.32,1)}
- .intro:has(.sl-x.is-open) .cta,.intro:has(.sl-x:not(.is-shut) :focus-visible) .cta{opacity:0;pointer-events:none}}
+/* the CTA keeps its place under the paragraph: while a text note is out, it steps aside and the note takes its place */
+.intro:has(.sl-x) .cta{transition:opacity 200ms cubic-bezier(.23,1,.32,1)}
+.intro:has(.sl-x.is-open) .cta,.intro:has(.sl-x:not(.is-shut) :focus-visible) .cta{opacity:0;pointer-events:none}
+@media (hover:hover) and (pointer:fine){.intro:has(p:hover>.sl-x:not(.is-shut)) .cta{opacity:0;pointer-events:none}}
+/* a text note leaves at once, so it never overlaps the CTA coming back */
+.sl-x .sl-t,.sl-x .sl-n path,.sl-x .sl-n svg{transition-delay:0s}
 .intro[data-for="anyone"] .cta{margin-top:clamp(64px,6vw,84px)}
 @media (hover:hover) and (pointer:fine){
  .intro p:hover>.sl:not(.is-shut) path{stroke-dashoffset:0;transition:stroke-dashoffset 320ms cubic-bezier(.23,1,.32,1)}

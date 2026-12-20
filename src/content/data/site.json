@@ -29,10 +29,7 @@
   ],
   "credo": {
     "sanskrit": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।",
-    "english": "Your right is to the work,\nnever to its fruit.",
-    "code": "repeat until convergence {\n  θⱼ := θⱼ − α ∂J/∂θⱼ\n}",
-    "line": "",
-    "images": []
+    "english": "Your right is to the work,\nnever to its fruit."
   },
   "personas": [
     {

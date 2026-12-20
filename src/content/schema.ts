@@ -23,8 +23,8 @@ export const siteSchema = z.object({
   alumniOf: z.string(),
   /** five, in order: CuriositiesSection draws one doodle per position */
   interests: z.array(z.object({ label: z.string(), note: z.string() })).length(5),
-  /** the Gita verse sits in every footer (English as a pen note); the gradient-descent loop ends home; `line` is Atharv's own, rendered only when set */
-  credo: z.object({ sanskrit: z.string(), english: z.string(), code: z.string(), line: z.string(), images: z.array(photoId).optional() }),
+  /** the Gita verse in every footer: Devanagari, with the English as a pen note */
+  credo: z.object({ sanskrit: z.string(), english: z.string() }),
   personas: z.array(z.object({
     id: z.enum(['anyone', 'recruiters', 'pm', 'finance', 'designers']),
     label: z.string(),
