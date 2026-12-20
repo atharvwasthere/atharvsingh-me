@@ -39,9 +39,9 @@
         { "t": "Hi, I’m Atharv.\nI build " },
         { "t": "backend systems", "em": true },
         { "t": " in Bangalore, read " },
-        { "t": "old CS papers", "em": true },
+        { "t": "old CS papers", "em": true, "key": true },
         { "t": " in cafés, and keep asking why things are " },
-        { "t": "slow", "em": true, "note": "load" },
+        { "t": "slow", "em": true, "note": "load", "key": true },
         { "t": "." }
       ],
       "cta": { "label": "What I’m up to", "href": "#week" }
@@ -50,7 +50,7 @@
       "id": "recruiters",
       "label": "Recruiters",
       "text": [
-        { "t": "Backend", "em": true },
+        { "t": "Backend", "em": true, "key": true },
         { "t": " @ Powerplay\n" },
         { "t": "Distributed systems", "em": true },
         { "t": ", going all\u00a0in on " },
@@ -58,7 +58,7 @@
         { "t": ".\nI " },
         { "t": "own a production service end to end", "em": true, "note": "the bulk download service: a project’s files as one zip. about 3× faster, and the cap went from 10 GB to ~2 TB per job." },
         { "t": " and " },
-        { "t": "cut API costs 75%", "em": true },
+        { "t": "cut API costs 75%", "em": true, "key": "75%" },
         { "t": " with a\u00a0caching layer." }
       ],
       "cta": { "label": "The 60-second version", "href": "/work/" }
@@ -69,8 +69,8 @@
       "text": [
         { "t": "I started out " },
         { "t": "building interfaces", "em": true },
-        { "t": ", so I still notice friction.\nI ask " },
-        { "t": "“what’s the actual problem?”", "em": true, "note": "we moved billing from dollars to credits. partly multi-currency, partly because “10\u00a0credits” reads better to a user than $0.04." },
+        { "t": ", so I still notice friction.\nI ask ", "key": "friction" },
+        { "t": "“what’s the actual problem?”", "em": true, "key": "actual problem", "note": "we moved billing from dollars to credits. partly multi-currency, partly because “10\u00a0credits” reads better to a user than $0.04." },
         { "t": " before\u00a0“how do we build it?”" }
       ],
       "cta": { "label": "What working with me is like", "href": "/working-with-me/" }
@@ -81,7 +81,7 @@
       "text": [
         { "t": "Finance geek, not\u00a0a\u00a0pro.", "em": true },
         { "t": "\nI like figuring out " },
-        { "t": "how a company actually makes money", "em": true, "note": "who pays, what it costs them to serve, why customers stay. the same questions I ask about any product." },
+        { "t": "how a company actually makes money", "em": true, "key": "makes money", "note": "who pays, what it costs them to serve, why customers stay. the same questions I ask about any product." },
         { "t": ", and\u00a0I\u00a0still can’t " },
         { "t": "time a dip", "em": true },
         { "t": "." }
@@ -93,7 +93,7 @@
       "label": "Designers",
       "text": [
         { "t": "I’m " },
-        { "t": "design-driven", "em": true },
+        { "t": "design-driven", "em": true, "key": true },
         { "t": " and " },
         { "t": "while(I’m\u00a0≠\u00a0designer)", "em": true, "note": "I built a skill that throws the ugliest real data at every screen: long Hindi names, thousand-row lists. then I go looking for what breaks." },
         { "t": " I\u00a0know my way around design tools & can speak “creatively” with you." }

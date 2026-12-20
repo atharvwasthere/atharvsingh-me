@@ -21,6 +21,17 @@ const nav = [
 ];
 // the next letter starts where the A's advance ends, in the A drawing's own units
 const sigX = SIG_A_ADVANCE - SIG_VIEW.left;
+// a segment split around its key words, so only they take the key colour
+const parts = (seg: Site['personas'][number]['text'][number]) => {
+  if (!seg.key) return [{ t: seg.t, k: false }];
+  const k = seg.key === true ? seg.t : seg.key;
+  const at = seg.t.indexOf(k);
+  return [
+    { t: seg.t.slice(0, at), k: false },
+    { t: k, k: true },
+    { t: seg.t.slice(at + k.length), k: false },
+  ].filter((x) => x.t);
+};
 ---
 
 <section
@@ -84,19 +95,20 @@ const sigX = SIG_A_ADVANCE - SIG_VIEW.left;
             <div class="intro" data-for={p.id}>
               <p>
                 {p.text.map((seg) => {
-                  if (!seg.note) return seg.em ? <em>{seg.t}</em> : seg.t;
+                  const txt = parts(seg).map((x) => (x.k ? <span class="k">{x.t}</span> : x.t));
+                  if (!seg.note) return seg.em ? <em>{txt}</em> : txt;
                   const load = seg.note === 'load';
                   return (
                     <span class:list={['sl', { 'sl-x': !load }]}>
                       <em>
                         {load ? (
                           <button type="button" class="sl-b" aria-expanded="false" aria-describedby={`sl-t-${p.id}`}>
-                            {seg.t}
+                            {txt}
                           </button>
                         ) : (
                           // a <button> lays out as one block, so a long segment couldn't wrap with the sentence
                           <span class="sl-b" role="button" tabindex="0" aria-expanded="false" aria-describedby={`sl-t-${p.id}`}>
-                            {seg.t}
+                            {txt}
                           </span>
                         )}
                       </em>

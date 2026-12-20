@@ -29,7 +29,9 @@ export const siteSchema = z.object({
     id: z.enum(['anyone', 'recruiters', 'pm', 'finance', 'designers']),
     label: z.string(),
     /** note: 'load' is the live page-load timing; any other text is a pen note under that segment */
-    text: z.array(z.object({ t: z.string(), em: z.boolean().optional(), note: z.string().optional() })),
+    /** key: the persona's key words, coloured; true marks the whole segment, a string marks that part of it */
+    text: z.array(z.object({ t: z.string(), em: z.boolean().optional(), note: z.string().optional(), key: z.union([z.literal(true), z.string()]).optional() })
+      .refine((s) => typeof s.key !== 'string' || s.t.includes(s.key), 'key must appear in t')),
     cta: z.object({ label: z.string(), href }),
   })).length(5),
   seo: z.object({ home: seoEntry, work: seoEntry, workingWithMe: seoEntry, projects: seoEntry, photos: seoEntry, notFound: seoEntry }),
