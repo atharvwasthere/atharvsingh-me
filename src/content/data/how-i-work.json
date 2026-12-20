@@ -85,6 +85,7 @@
       { "stance": "I'll disagree once, clearly. Then I build the other design well.", "mark": "once", "text": "I make my case once. If the call goes the other way, I build it properly." },
       { "stance": "I'll make it work, I'm insane.", "mark": "make it work", "text": "When something I built breaks, I pick up the call." },
       { "stance": "The third time, I build the thing that does it.", "mark": "third time", "text": "If I'm doing something by hand a third time, I automate it." }
-    ]
+    ],
+    "closer": "“The game rewards the player who seeks no reward but the game itself.”"
   }
 }

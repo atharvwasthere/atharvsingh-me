@@ -23,7 +23,7 @@ export const siteSchema = z.object({
   alumniOf: z.string(),
   /** five, in order: CuriositiesSection draws one doodle per position */
   interests: z.array(z.object({ label: z.string(), note: z.string() })).length(5),
-  /** the end of home: the Gita verse and the gradient-descent loop; `line` is Atharv's own, rendered only when set */
+  /** the Gita verse sits in every footer (English as a pen note); the gradient-descent loop ends home; `line` is Atharv's own, rendered only when set */
   credo: z.object({ sanskrit: z.string(), english: z.string(), code: z.string(), line: z.string(), images: z.array(photoId).optional() }),
   personas: z.array(z.object({
     id: z.enum(['anyone', 'recruiters', 'pm', 'finance', 'designers']),
@@ -79,6 +79,8 @@ export const howIWorkSchema = z.object({
     /** beside the title */
     photo: photoId,
     rows: z.array(z.object({ stance: z.string(), mark: z.string(), text: z.string(), photo: photoId.optional() }).refine((r) => r.stance.includes(r.mark), 'mark must appear in stance')).min(1),
+    /** the last thing on the page, big and alone above the footer; its quotation marks are part of the text */
+    closer: z.string(),
   }),
 });
 

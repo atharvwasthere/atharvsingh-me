@@ -60,7 +60,7 @@ const nav = [
 ].filter((n) => n.id !== page);
 ---
 
-<footer class={`ft ft-${page} ft-${pic.side}`} id="contact">
+<footer class={`ft ft-${page} ft-${pic.side}`} id="contact" data-island="pen-notes">
   <div class="wrap ft-top">
     <p class="ft-k">Say hello</p>
     <ContactLinks class="ft-links" arrows />
@@ -69,6 +69,7 @@ const nav = [
         <a href={n.href}>{n.label}</a>
       ))}
     </nav>
+    <p class="ft-gita"><span class="mi"><button type="button" class="mi-b" lang="sa">{site.credo.sanskrit}</button><span class="pn">{site.credo.english}</span></span></p>
   </div>
   <div class="ft-band">
     <picture>
@@ -77,7 +78,7 @@ const nav = [
     </picture>
     <div class="ft-say">
       <h2 class="ft-h">{pic.head}</h2>
-      <p class="ft-meta" data-island="pen-notes">{person.name} · Built in <span class="mi"><button type="button" class="mi-b">Bengaluru</button><span class="pn" data-blr></span></span>. <span class="mi"><button type="button" class="mi-b">Still being added to.</button><span class="pn">last added {built}</span></span></p>
+      <p class="ft-meta">{person.name} · Built in <span class="mi"><button type="button" class="mi-b">Bengaluru</button><span class="pn" data-blr></span></span>. <span class="mi"><button type="button" class="mi-b">Still being added to.</button><span class="pn">last added {built}</span></span></p>
     </div>
   </div>
 </footer>

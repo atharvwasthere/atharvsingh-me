@@ -29,6 +29,9 @@
 .lg-row:has(.lg-fig)>p{grid-row:1/span 2}
 .lg-fig{grid-row:2}
 @keyframes lg-in{from{opacity:0;transform:translateY(-8px)}}
+/* the closer: one line, big and centred, with room above it before the footer */
+.lg-close{margin:0;padding-block:clamp(96px,12vw,176px) clamp(24px,4vw,56px);text-align:center}
+.lg-close p{max-width:20ch;margin-inline:auto;font:400 clamp(2.1rem,1.3rem + 3vw,3.75rem)/1.08 var(--serif);letter-spacing:-.025em;text-wrap:balance;hanging-punctuation:first last}
 @media (max-width:719px){
  .lg-head,.lg-row{grid-template-columns:1fr}
  .lg-head h1{grid-column:1}

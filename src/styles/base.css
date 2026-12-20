@@ -96,10 +96,16 @@ h1,h2,h3,h4{text-wrap:balance}
 .pn:empty{display:none}
 .pn::after{content:"";position:absolute;left:50%;bottom:100%;width:1.5px;height:10px;background:currentColor;transform:rotate(-18deg);transform-origin:bottom}
 .mi-b:focus-visible+.pn,.mi.on .pn{opacity:1;transform:translate(-50%,0) rotate(-3deg);transition-duration:.2s}
+/* the Gita line: small, in Devanagari; its English is the pen note, hung from the left so it stays on screen */
+.ft-gita{margin-top:20px;font:400 1rem/1.6 'Noto Serif Devanagari','Kohinoor Devanagari',var(--serif);color:color-mix(in srgb,var(--ft-ink) 82%,transparent)}
+.ft-gita .pn{left:0;width:max-content;white-space:pre-line;line-height:1.05;transform:translate(0,6px) rotate(-2deg)}
+.ft-gita .pn::after{left:1.2em}
+.ft-gita .mi-b:focus-visible+.pn,.ft-gita .mi.on .pn{transform:translate(0,0) rotate(-2deg)}
 .ft-links a span{transition:transform .2s cubic-bezier(.23,1,.32,1),opacity .2s cubic-bezier(.23,1,.32,1)}
 .ft-links a:focus-visible span{transform:translate(.12em,-.62em);opacity:1}
 @media (hover:hover) and (pointer:fine){
  .mi:hover .pn{opacity:1;transform:translate(-50%,0) rotate(-3deg);transition-duration:.2s}
+ .ft-gita .mi:hover .pn{transform:translate(0,0) rotate(-2deg)}
  .ft-links a:hover span{transform:translate(.12em,-.62em);opacity:1}
 }
 .ft picture img{display:block;width:100%;height:100%;object-fit:cover}
@@ -127,6 +133,8 @@ h1,h2,h3,h4{text-wrap:balance}
  .ft-say,.ft-r .ft-say,.ft-l .ft-say{--ft-pen:#F2A65A;position:static;max-width:none;text-align:left;color:inherit;padding:28px var(--g) 8px}
  .ft-r .ft-say .ft-h{margin-left:0}
  .ft-links a{font-size:2.5rem}
+ /* the picture's words follow straight on, so the verse keeps room for its two-line note */
+ .ft-gita{margin-bottom:60px}
 }
 
 @media (max-width:900px){
