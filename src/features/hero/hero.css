@@ -113,10 +113,12 @@
 .sl-x{position:static;white-space:normal}
 .sl-x .sl-n{left:0;width:max-content;max-width:min(26em,calc(100vw - 32px))}
 .sl-x .sl-t{width:auto;white-space:normal}
-/* one sentence per line, each split into even lines */
+/* a new line per sentence or colon, each split into even lines */
 .sl-s{display:block;text-wrap:balance}
 .intro:has(.sl-x) .cta{margin-top:128px}
-@media (min-width:901px){.sl-x .sl-n{left:50%;translate:-50% 0;text-align:center}.sl-x .sl-n svg{margin-inline:auto}}
+@media (min-width:901px){.sl-x .sl-n{left:50%;translate:-50% 0;text-align:center}.sl-x .sl-n svg{margin-inline:auto}
+ /* a bold phrase is one thought: on wide screens it never splits across lines */
+ .intro em{white-space:nowrap}}
 /* phone: no room to keep the note's space open, so the CTA steps aside while the note is out */
 @media (max-width:900px){.intro:has(.sl-x) .cta{margin-top:16px;transition:opacity 200ms cubic-bezier(.23,1,.32,1)}
  .intro:has(.sl-x.is-open) .cta,.intro:has(.sl-x:not(.is-shut) :focus-visible) .cta{opacity:0;pointer-events:none}}

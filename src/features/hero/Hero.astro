@@ -102,7 +102,7 @@ const nav = [
                         ) : (
                           <span class="sl-t" id={`sl-t-${p.id}`}>
                             {glue(seg.note)
-                              .split(/(?<=[.?!]) /)
+                              .split(/(?<=[.?!:]) /)
                               .map((line) => (
                                 <span class="sl-s">{line}</span>
                               ))}
