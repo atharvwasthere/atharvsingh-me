@@ -42,7 +42,7 @@
 @media (prefers-reduced-motion:reduce){.sig-name span,.sig:hover .sig-name span,.sig:focus-visible .sig-name span,.sig.is-named .sig-name span{transition:none}}
 .hero-nav{position:absolute;right:4%;top:5.2%;display:flex;gap:1.7cqw;font:700 max(18.7px,1.3cqw)/1.2 'Satoshi',sans-serif}
 .hero-nav a{color:var(--h-nav);text-decoration:none;padding:.5em 0}
-.hero-nav a:hover{text-decoration:underline;text-underline-offset:5px}
+@media (hover:hover) and (pointer:fine){.hero-nav a:hover{text-decoration:underline;text-underline-offset:5px}}
 /* the recruiter's way in: the one solid thing in the hero, top right */
 .hire{position:absolute;right:4%;top:calc(5.2% + max(18.7px,1.3cqw) * 1.2 + 1.6em);display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#2A1B11;color:#FBF8F1;font:700 max(16px,1.05cqw)/1 'Satoshi',sans-serif;text-decoration:none;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
 .hire:active{transform:scale(.97)}
