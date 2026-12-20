@@ -7,17 +7,13 @@
 /* persona accents: bridge orange, bay blue, pine, hill ochre, bark */
 .hero{--a-anyone:#C2452D;--a-recruiters:#1C4A6B;--a-pm:#3F6328;--a-finance:#9A6B22;--a-designers:#7A3A2A}
 /* key words: the accent darkened 18% so every persona clears 4.5:1 on the paper and on its own highlighter band
-   (worst: finance on the band, 4.8:1). Hovering or focusing a persona's tab swipes a 20% band under its keys. */
+   (worst: finance on the band, 4.9:1). A 20% band swipes under them when the paragraph's pen note opens. */
 .hero{--h-key:color-mix(in oklab,var(--h-accent),#000 18%)}
 .k{position:relative;isolation:isolate;white-space:nowrap;color:var(--h-key)}
 .k::before{content:"";position:absolute;z-index:-1;inset:.14em -.06em .04em;background:color-mix(in srgb,var(--h-accent) 20%,transparent);transform:scaleX(0);transform-origin:left;transition:transform 250ms cubic-bezier(.23,1,.32,1)}
-@media (hover:hover) and (pointer:fine){
- .hero:has(label:hover>#for-anyone) [data-for=anyone] .k::before,.hero:has(label:hover>#for-recruiters) [data-for=recruiters] .k::before,
- .hero:has(label:hover>#for-pm) [data-for=pm] .k::before,.hero:has(label:hover>#for-finance) [data-for=finance] .k::before,
- .hero:has(label:hover>#for-designers) [data-for=designers] .k::before{transform:none}}
-.hero:has(#for-anyone:focus-visible) [data-for=anyone] .k::before,.hero:has(#for-recruiters:focus-visible) [data-for=recruiters] .k::before,
-.hero:has(#for-pm:focus-visible) [data-for=pm] .k::before,.hero:has(#for-finance:focus-visible) [data-for=finance] .k::before,
-.hero:has(#for-designers:focus-visible) [data-for=designers] .k::before{transform:none}
+/* the band comes in with the paragraph's pen note: same hover, tap or focus, and leaves when the note is shut */
+@media (hover:hover) and (pointer:fine){.intro p:hover:not(:has(.sl.is-shut)) .k::before{transform:none}}
+.intro p:has(.sl.is-open,.sl:not(.is-shut) :focus-visible) .k::before{transform:none}
 @media (prefers-reduced-motion:reduce){.k::before{transition:none}}
 .hero:has(#for-anyone:checked){--h-accent:var(--a-anyone)}.hero:has(#for-recruiters:checked){--h-accent:var(--a-recruiters)}
 .hero:has(#for-pm:checked){--h-accent:var(--a-pm)}.hero:has(#for-finance:checked){--h-accent:var(--a-finance)}.hero:has(#for-designers:checked){--h-accent:var(--a-designers)}

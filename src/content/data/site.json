@@ -39,7 +39,7 @@
         { "t": "Hi, I’m Atharv.\nI build " },
         { "t": "backend systems", "em": true },
         { "t": " in Bangalore, read " },
-        { "t": "old CS papers", "em": true, "key": true },
+        { "t": "old CS papers", "em": true },
         { "t": " in cafés, and keep asking why things are " },
         { "t": "slow", "em": true, "note": "load", "key": true },
         { "t": "." }
