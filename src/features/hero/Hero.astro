@@ -18,6 +18,8 @@ const nav = [
   { label: 'Photos', href: '/photos/' },
   { label: 'Writing', href: site.links.blog },
 ];
+// the A is the first letter; the rest of the name is spelled out beside it on hover, focus or tap
+const rest = site.person.name.slice(1);
 ---
 
 <section
@@ -42,7 +44,14 @@ const nav = [
     />
   </div>
   <div class="hero-ui">
-    <a class="sig" href="/" aria-label={`${site.person.name}, home`}><Signature /></a>
+    <a class="sig" href="/" aria-label={`${site.person.name}, home`}>
+      <Signature />
+      <span class="sig-name" aria-hidden="true" style={`--n:${rest.length - 1}`}>
+        {[...rest].map((c, i) => (
+          <span style={`--i:${i}`}>{c === ' ' ? '\u00a0' : c}</span>
+        ))}
+      </span>
+    </a>
     <a class="hire" href="/work/">Hiring? The 60-second version</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="hero-nav">Menu</button>
     <nav class="hero-nav" id="hero-nav" aria-label="Main">

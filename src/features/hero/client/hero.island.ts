@@ -187,8 +187,28 @@ const requestFilm = (sl: HTMLElement, btn: HTMLElement, ms: HTMLElement, set: (o
   });
 };
 
+// touch has no hover: a tap on the A spells the name instead of reloading home; a tap elsewhere or Escape hides it
+const nameEgg = (hero: HTMLElement) => {
+  const sig = $<HTMLAnchorElement>('.sig', hero);
+  if (!sig) return;
+  let touch = false;
+  sig.addEventListener('pointerdown', (e) => (touch = e.pointerType !== 'mouse'));
+  sig.addEventListener('click', (e) => {
+    if (!touch) return;
+    e.preventDefault();
+    sig.classList.toggle('is-named');
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (!sig.contains(e.target as Node)) sig.classList.remove('is-named');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') sig.classList.remove('is-named');
+  });
+};
+
 export const mount = (hero: HTMLElement) => {
   personas(hero);
   menu(hero);
+  nameEgg(hero);
   $$('.sl', hero).forEach(penNote);
 };
