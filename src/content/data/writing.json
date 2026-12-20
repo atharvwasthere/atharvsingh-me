@@ -22,16 +22,6 @@
     }
   ],
   "series": {
-    "name": "I shipped this, then read the paper that invented it",
-    "papers": [
-      "Scaling Memcache at Facebook (NSDI '13)",
-      "TAO (ATC '13)",
-      "Dapper (Google, 2010)",
-      "Life Beyond Distributed Transactions (Helland, CIDR '07)",
-      "The Tail at Scale (CACM '13)"
-    ],
-    "next": [
-      "Raft"
-    ]
+    "name": "I shipped this, then read the paper that invented it"
   }
 }

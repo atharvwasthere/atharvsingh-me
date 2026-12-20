@@ -1,15 +1,18 @@
 ---
 import './writing.css';
 import { glue } from '@/shared/glue';
-import type { Site, Writing } from '@/content/schema';
+import type { Papers, Site, Writing } from '@/content/schema';
 
 interface Props {
   writing: Writing;
+  papers: Papers['papers'];
   blog: Site['blog'];
   blogUrl: string;
 }
-const { writing, blog, blogUrl } = Astro.props;
+const { writing, papers, blog, blogUrl } = Astro.props;
 const { series } = writing;
+const ORDER = { done: 0, now: 1, next: 2 } as const;
+const shelf = [...papers].sort((a, b) => ORDER[a.status] - ORDER[b.status]);
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const pretty = (iso: string) => {
   const [y, m, d] = iso.split('-').map(Number);
@@ -39,8 +42,7 @@ const pretty = (iso: string) => {
       <details class="wr-s">
         <summary><h3>{series.name}</h3></summary>
         <ol>
-          {series.papers.map((paper) => <li>{glue(paper)}</li>)}
-          {series.next.map((paper) => <li class="nx">{glue(paper)} <span>next</span></li>)}
+          {shelf.map((p) => (p.status === 'done' ? <li>{glue(p.short)}</li> : <li class="nx">{glue(p.short)} <span>{p.status}</span></li>))}
         </ol>
       </details>
     </div>

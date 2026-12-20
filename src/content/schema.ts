@@ -100,11 +100,13 @@ export const projectsSchema = z.object({
 
 export const writingSchema = z.object({
   posts: z.array(z.object({ title: z.string(), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), href: url })),
-  series: z.object({ name: z.string(), papers: z.array(z.string()), next: z.array(z.string()) }),
+  /** the series' paper list is the /projects shelf (papers.json), so the two can't disagree */
+  series: z.object({ name: z.string() }),
 });
 
 export const papersSchema = z.object({
-  papers: z.array(z.object({ title: z.string(), venue: z.string(), url, status: z.enum(['done', 'now', 'next']) })),
+  /** short: the name the home page's series list uses */
+  papers: z.array(z.object({ title: z.string(), short: z.string(), venue: z.string(), url, status: z.enum(['done', 'now', 'next']) })),
 });
 
 const film = z.object({

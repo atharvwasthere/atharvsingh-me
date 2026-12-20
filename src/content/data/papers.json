@@ -2,36 +2,42 @@
   "papers": [
     {
       "title": "Scaling Memcache at Facebook",
+      "short": "Scaling Memcache at Facebook (NSDI ’13)",
       "venue": "NSDI ’13",
       "url": "https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala",
       "status": "done"
     },
     {
       "title": "TAO: Facebook’s Distributed Data Store for the Social Graph",
+      "short": "TAO (ATC ’13)",
       "venue": "USENIX ATC ’13",
       "url": "https://www.usenix.org/conference/atc13/technical-sessions/presentation/bronson",
       "status": "done"
     },
     {
       "title": "Dapper, a Large-Scale Distributed Systems Tracing Infrastructure",
+      "short": "Dapper (Google, 2010)",
       "venue": "Google, 2010",
       "url": "https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/",
       "status": "next"
     },
     {
       "title": "Life Beyond Distributed Transactions",
+      "short": "Life Beyond Distributed Transactions (Helland, CIDR ’07)",
       "venue": "Helland, CIDR ’07",
       "url": "https://www.cidrdb.org/cidr2007/papers/cidr07p15.pdf",
       "status": "now"
     },
     {
       "title": "The Tail at Scale",
+      "short": "The Tail at Scale (CACM ’13)",
       "venue": "CACM ’13",
       "url": "https://cacm.acm.org/research/the-tail-at-scale/",
       "status": "next"
     },
     {
       "title": "In Search of an Understandable Consensus Algorithm (Raft)",
+      "short": "Raft",
       "venue": "USENIX ATC ’14",
       "url": "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
       "status": "next"

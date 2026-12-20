@@ -2,7 +2,7 @@
 import Case from './Case.astro';
 ---
 
-<Case item="vertex" id="case-vertex" class="cs-vx" at="SurgeGrowth · Vertex AI batch pipeline" title="Thirteen thousand jobs became one" before="5–6 h" after="14–24 min" x="at about 50% of the cost" ctx="The product analysed competitor ad videos from spreadsheets users uploaded. One row, one video in GCS.">
+<Case item="vertex" id="case-vertex" class="cs-vx" at="SurgeGrowth · Vertex AI batch pipeline" title="Thirteen thousand jobs became one" before="5 h" after="14–24 min" x="at about 50% of the cost" ctx="The product analysed competitor ad videos from spreadsheets users uploaded. One row, one video in GCS.">
  <div class="cs-ctl"><ol class="cs-steps" aria-label="Steps"><li><button type="button" class="cs-step" data-s="1" aria-pressed="true"><span class="cs-sn">1</span>Before</button></li><li><button type="button" class="cs-step" data-s="2" aria-pressed="false"><span class="cs-sn">2</span>Serialise</button></li><li><button type="button" class="cs-step" data-s="3" aria-pressed="false"><span class="cs-sn">3</span>Submit once</button></li><li><button type="button" class="cs-step" data-s="4" aria-pressed="false"><span class="cs-sn">4</span>Poll</button></li><li><button type="button" class="cs-step" data-s="5" aria-pressed="false"><span class="cs-sn">5</span>Re-map</button></li></ol></div>
  <div class="vx" data-s="1">
   <div class="vx-lane vx-b" data-on="1">
@@ -10,7 +10,7 @@ import Case from './Case.astro';
    <div class="vx-rows" aria-hidden="true"></div><p class="vx-lb vx-l1"><b>13K rows</b> = 13K jobs</p>
    <svg class="vx-fun" viewBox="0 0 120 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4C60 8 70 46 120 52M0 116C60 112 70 74 120 68" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
    <div class="vx-gate"><div class="vx-slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="vx-lb"><b>~25–30</b> at a time, one quota for every sheet, workspace and user</p></div>
-   <svg class="cs-arr" viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24m-5-4 5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><p class="vx-t"><b>5–6 h</b></p>
+   <svg class="cs-arr" viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24m-5-4 5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><p class="vx-t"><b>5 h</b></p>
   </div>
   <div class="vx-lane vx-a">
    <p class="vx-k">After</p>
@@ -25,6 +25,6 @@ import Case from './Case.astro';
    <p class="vx-t vx-t-a"><b>14–24 min</b></p>
   </div>
  </div>
- <p class="cs-cap" id="vx-cap" aria-live="polite">Every row was its own Vertex job: 13K rows meant 13K jobs, queued against a quota of about 25–30 concurrent jobs shared by every sheet, workspace and user. A big sheet took 5–6 hours.</p>
+ <p class="cs-cap" id="vx-cap" aria-live="polite">Every row was its own Vertex job: 13K rows meant 13K jobs, queued against a quota of about 25–30 concurrent jobs shared by every sheet, workspace and user. A big sheet took 5 hours.</p>
  <script is:inline type="application/json" id="vx-caps">["Every row was its own Vertex job: 13K rows meant 13K jobs, queued against a quota of about 25\u201330 concurrent jobs shared by every sheet, workspace and user. A big sheet took 5\u20136 hours.", "All the rows go into one JSONL file, each line carrying its row ID, uploaded to GCS.", "One Batch Prediction job. Vertex parallelises inside it, outside the concurrent-job quota. The Batch API takes up to 200K rows.", "Vertex has no webhooks. On submit the sheet job is marked \u201cpartial success\u201d; a poller runs every 10 minutes, finds those jobs and GETs their status.", "On completion the poller downloads the output JSONL. Output order isn\u2019t guaranteed, so each response is matched back to its row by ID before the database is updated."]</script>
 </Case>

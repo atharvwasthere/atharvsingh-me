@@ -11,7 +11,7 @@ import CafesFrame from '@/features/cafes/CafesFrame.astro';
 import CuriositiesSection from '@/features/curiosities/CuriositiesSection.astro';
 import DayTimeline from '@/features/week/DayTimeline.astro';
 import { homeGraph } from '@/features/seo/jsonld';
-import { curiosities, films, howIWork, lights, quotes, schedule, site, work, writing } from '@/content';
+import { curiosities, films, howIWork, lights, papers, quotes, schedule, site, work, writing } from '@/content';
 ---
 
 <BaseLayout {...site.seo.home} path="/" type="profile" jsonld={homeGraph()} bodyClass="home" skipTo="#work" footer="home">
@@ -21,7 +21,7 @@ import { curiosities, films, howIWork, lights, quotes, schedule, site, work, wri
     <WorkSection work={work} />
     <HowIWorkTeaser home={howIWork.home} />
     <NightsSection lights={lights} />
-    <WritingSection writing={writing} blog={site.blog} blogUrl={site.links.blog} />
+    <WritingSection writing={writing} papers={papers.papers} blog={site.blog} blogUrl={site.links.blog} />
     <CafesFrame />
     <CuriositiesSection interests={site.interests} curiosities={curiosities} films={films} quotes={quotes} />
     <DayTimeline schedule={schedule} />
