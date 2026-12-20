@@ -20,8 +20,8 @@
       "pageWhat": "Series B construction-tech company (backed by Accel and Surge). Procurement and cash-flow infrastructure on top of project-management software. In 171 days: 227 PRs merged (122 web, 97 backend), 59 reviewed; 52 bug tickets and 137 support requests resolved.",
       "homeBullets": [
         {"text": "I re-architected the bulk download service, which turns a project's files into one zip. It's about 3× faster (13.8 GB: ~463 s → 152 s) and designed to handle about 2 TB per job.", "link": {"label": "write-up", "href": "https://blogs.atharvsingh.me/blog/how-i-designed-a-bulk-download-system-that-could-actually-scale"}},
-        {"text": "Rebuilt the report exports. Our biggest customer's attendance report never finished; now it completes in one pass. All 38 reports stream, with 92% less memory per row."},
         {"text": "Co-built a Sentry skill that reproduces a crash before fixing it. 7 engineers, 30 PRs, 25 merged fixes, and 88% of the crashes it took on were fixed by the first fix."},
+        {"text": "Report exports now read each row once instead of once per page. Our largest attendance report went from ~723M reads to 429K and finishes in one pass. All 38 reports stream, with 92% less memory per row."},
         {"text": "Pick up 30–35 business-requirement tickets a sprint; their turnaround went from about 7 days to 2."}
       ],
       "homeMore": [
