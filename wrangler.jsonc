@@ -5,5 +5,5 @@
   "main": "worker/index.ts",
   "assets": { "directory": "./dist", "not_found_handling": "404-page", "binding": "ASSETS", "run_worker_first": ["/e"] },
   // events table: migrations/; read it with npm run stats
-  "d1_databases": [{ "binding": "DB", "database_name": "atharvsingh-me-events" }]
+  "d1_databases": [{ "binding": "DB", "database_name": "atharvsingh-me-events", "database_id": "b7180f9d-a04c-4789-8c1a-8a59df3aaaf2" }]
 }
