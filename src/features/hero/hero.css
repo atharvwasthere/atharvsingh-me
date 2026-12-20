@@ -15,16 +15,21 @@
 @media (scripting:enabled){.hero-film img:not(.in){opacity:0}.hero-film img{transition:opacity 400ms cubic-bezier(.23,1,.32,1)}}
 .hero-ui{position:absolute;inset:0;z-index:2;pointer-events:none}
 .hero-ui>*{pointer-events:auto}
-.sig{position:absolute;left:4.2%;top:4.6%;width:5.6cqw;color:var(--h-mark);display:block;padding:4px}
+/* --u is one font unit of the A drawing in px, so the name egg can be sized in the same units */
+.sig{--sig-w:5.6cqw;--u:calc((var(--sig-w) - 8px) / 2182);position:absolute;left:4.2%;top:4.6%;width:var(--sig-w);color:var(--h-mark);display:block;padding:4px}
 .sig-svg{display:block;width:100%;height:auto}
 .sig:focus-visible,.hero-nav a:focus-visible{outline:2px solid var(--h-ink);outline-offset:4px;border-radius:2px}
 /* name egg: the A spells out the rest of the name, a letter at a time; it leaves faster, last letter first */
-.sig-name{position:absolute;left:calc(100% - 4px);bottom:16%;white-space:nowrap;pointer-events:none;color:var(--pen);font:400 clamp(1.35rem,1.05rem + .8vw,1.75rem)/1 var(--hand);letter-spacing:0}
-.sig-name span{display:inline-block;opacity:0;transform:translateY(5px);transition:opacity 120ms cubic-bezier(.23,1,.32,1),transform 120ms cubic-bezier(.23,1,.32,1);transition-delay:calc((var(--n) - var(--i)) * 12ms)}
+/* the letters are the A's own font at the A's size, set on its baseline right where its advance ends */
+.sig>.sig-name{position:absolute;top:4px;left:calc(4px + var(--u) * var(--sig-x));display:flex;width:max-content;height:calc(var(--u) * 1997);pointer-events:none}
+.sig-name svg{display:block;width:100%;height:100%;overflow:visible;fill:currentColor}
+.sig-name span{display:block;flex:none;width:calc(var(--u) * var(--g));height:100%;opacity:0;transform:translateY(5px);transition:opacity 120ms cubic-bezier(.23,1,.32,1),transform 120ms cubic-bezier(.23,1,.32,1);transition-delay:calc((var(--n) - var(--i)) * 12ms)}
 .sig:focus-visible .sig-name span,.sig.is-named .sig-name span{opacity:1;transform:none;transition-duration:240ms;transition-delay:calc(var(--i) * 35ms)}
 @media (hover:hover) and (pointer:fine){.sig:hover .sig-name span{opacity:1;transform:none;transition-duration:240ms;transition-delay:calc(var(--i) * 35ms)}}
-/* phone: the hiring pill sits right of the A, so the name hangs under it */
-@media (max-width:900px){.sig-name{left:6px;top:100%;bottom:auto}}
+@media (max-width:900px){
+ /* phone: the hiring pill sits where the name writes itself, so it steps aside while the name is out */
+ .hero .hire{transition:transform 160ms cubic-bezier(.23,1,.32,1),opacity 200ms cubic-bezier(.23,1,.32,1)}
+ .hero:has(.sig.is-named,.sig:focus-visible) .hire{opacity:0;pointer-events:none}}
 @media (prefers-reduced-motion:reduce){.sig-name span,.sig:hover .sig-name span,.sig:focus-visible .sig-name span,.sig.is-named .sig-name span{transition:none}}
 .hero-nav{position:absolute;right:4%;top:5.2%;display:flex;gap:1.7cqw;font:700 max(18.7px,1.3cqw)/1.2 'Satoshi',sans-serif}
 .hero-nav a{color:var(--h-nav);text-decoration:none;padding:.5em 0}
@@ -61,7 +66,7 @@
  .hero-film{aspect-ratio:4/3;max-height:calc(100svh - 0px)}
  .hero{--h-pos:28% 50%}
  .hero-copy{left:10.5%;top:24%;width:60%}
- .sig{left:3%;width:8cqw}
+ .sig{left:3%;--sig-w:8cqw}
  .hero-nav{gap:2.4cqw}
  .intro p{max-width:25ch}
 }
@@ -79,7 +84,7 @@
  .hero-film{aspect-ratio:auto;height:min(100svh,1000px);min-height:640px}
  .hero{--h-pos:22% 100%}
  .hero-film img{top:auto;height:58%;-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}
- .sig{left:12px;top:10px;width:58px}
+ .sig{left:12px;top:10px;--sig-w:58px}
  .hero-nav{display:none}
  .hero-nav.open{display:flex;flex-direction:column;gap:2px;top:68px;right:16px;padding:10px 16px;border-radius:12px;background:rgba(20,26,22,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
  .hire{right:95px;top:18px;min-height:38px;padding:0 12px;font-size:13px}
@@ -94,7 +99,7 @@
  .intro p{font-size:1.55rem;max-width:17ch}
  .cta{font-size:1.17rem;margin-top:16px}
 }
-@media (min-width:600px) and (max-width:900px){.hero-copy{left:4%;top:11%}.intro p{font-size:2rem;max-width:20ch}.sig{left:4%;width:72px}
+@media (min-width:600px) and (max-width:900px){.hero-copy{left:4%;top:11%}.intro p{font-size:2rem;max-width:20ch}.sig{left:4%;--sig-w:72px}
 }
 /* phone menu: an opaque sheet above everything in the hero; the hero copy steps aside while it is open */
 @media (max-width:900px){.hero-nav.open{z-index:6;background:rgba(251,248,241,.55);-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);box-shadow:inset 0 0 0 1px rgba(42,27,17,.12),0 12px 32px rgba(42,27,17,.16)}.hero-nav.open a{padding:12px 4px;font-size:18.7px;color:var(--ink)}.hero-nav.open a:focus-visible{outline-color:var(--ink)}.hero-nav.open{transform-origin:top right;transition:opacity 180ms cubic-bezier(.23,1,.32,1),transform 180ms cubic-bezier(.23,1,.32,1)}@starting-style{.hero-nav.open{opacity:0;transform:scale(.96)}}.hero-copy{transition:opacity 180ms cubic-bezier(.23,1,.32,1)}.hero.menu-open .hero-copy{opacity:.55;pointer-events:none}.menu-btn{z-index:7}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.hero-nav.open{background:var(--bright)}}

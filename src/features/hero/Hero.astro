@@ -3,6 +3,7 @@ import './hero.css';
 import Signature from '@/features/site/Signature.astro';
 import { mediaUrl } from '@/shared/media';
 import { glue } from '@/shared/glue';
+import { SIG_A_ADVANCE, SIG_REST, SIG_VIEW } from './sig-name';
 import type { Site } from '@/content/schema';
 
 interface Props {
@@ -18,8 +19,8 @@ const nav = [
   { label: 'Photos', href: '/photos/' },
   { label: 'Writing', href: site.links.blog },
 ];
-// the A is the first letter; the rest of the name is spelled out beside it on hover, focus or tap
-const rest = site.person.name.slice(1);
+// the next letter starts where the A's advance ends, in the A drawing's own units
+const sigX = SIG_A_ADVANCE - SIG_VIEW.left;
 ---
 
 <section
@@ -46,9 +47,13 @@ const rest = site.person.name.slice(1);
   <div class="hero-ui">
     <a class="sig" href="/" aria-label={`${site.person.name}, home`}>
       <Signature />
-      <span class="sig-name" aria-hidden="true" style={`--n:${rest.length - 1}`}>
-        {[...rest].map((c, i) => (
-          <span style={`--i:${i}`}>{c === ' ' ? '\u00a0' : c}</span>
+      <span class="sig-name" aria-hidden="true" style={`--n:${SIG_REST.length - 1};--sig-x:${sigX}`}>
+        {SIG_REST.map((g, i) => (
+          <span style={`--i:${i};--g:${g.w}`}>
+            <svg viewBox={`0 ${SIG_VIEW.top} ${g.w} ${SIG_VIEW.height}`} preserveAspectRatio="none" focusable="false">
+              {g.d && <path d={g.d} />}
+            </svg>
+          </span>
         ))}
       </span>
     </a>
