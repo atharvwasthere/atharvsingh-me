@@ -39,5 +39,17 @@ const { bodyClass, skipTo = '#main', footer, ...seo } = Astro.props;
     <script>
       import '@/shared/islands';
     </script>
+    <!-- away title: the tab speaks while the page is hidden, and the page's own title comes back on return -->
+    <script is:inline>
+      (() => {
+        let title = document.title;
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            title = document.title;
+            document.title = ' psst… you left mid-sentence';
+          } else document.title = title;
+        });
+      })();
+    </script>
   </body>
 </html>
