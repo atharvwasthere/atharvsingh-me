@@ -53,11 +53,16 @@
       "id": "recruiters",
       "label": "Recruiters",
       "text": [
-        { "t": "Engineer at " },
-        { "t": "Powerplay", "em": true },
-        { "t": ". Before that SurgeGrowth, where a " },
-        { "t": "5-hour Vertex AI pipeline became 14–24 minutes", "em": true },
-        { "t": ". Go, Python, AWS, GCP." }
+        { "t": "Backend engineer", "em": true },
+        { "t": " at Powerplay: " },
+        { "t": "distributed systems", "em": true },
+        { "t": ", going all\u00a0in on " },
+        { "t": "infra and LLM inference", "em": true },
+        { "t": ".\nI " },
+        { "t": "own a production service end to end", "em": true, "note": "the bulk download service: a project’s files as one zip. about 3× faster, and the cap went from 10 GB to ~2 TB per job." },
+        { "t": " and " },
+        { "t": "cut API costs 75%", "em": true },
+        { "t": " with a caching layer." }
       ],
       "cta": { "label": "The 60-second version", "href": "/work/" }
     },
@@ -67,9 +72,9 @@
       "text": [
         { "t": "I started out " },
         { "t": "building interfaces", "em": true },
-        { "t": ", so I still notice friction. A script I kept re-running for support tickets " },
-        { "t": "became a product feature", "em": true },
-        { "t": "." }
+        { "t": ", so I still notice friction.\nI ask " },
+        { "t": "“what’s the actual problem?”", "em": true, "note": "we moved billing from dollars to credits. partly multi-currency, partly because “10 credits” reads better to a user than $0.04." },
+        { "t": " before “how do we build it?”" }
       ],
       "cta": { "label": "What working with me is like", "href": "/working-with-me/" }
     },
@@ -77,9 +82,11 @@
       "id": "finance",
       "label": "Finance folks",
       "text": [
-        { "t": "Finance geek, not a pro.", "em": true },
-        { "t": " I read about markets for fun and still can’t tell if " },
-        { "t": "that dip is worth buying", "em": true },
+        { "t": "Finance geek, not\u00a0a\u00a0pro.", "em": true },
+        { "t": "\nI like figuring out " },
+        { "t": "how a company actually makes money", "em": true, "note": "who pays, what it costs them to serve, why customers stay. the same questions I ask about any product." },
+        { "t": ", and I still can’t " },
+        { "t": "time a dip", "em": true },
         { "t": "." }
       ],
       "cta": { "label": "What I’m into right now", "href": "#curiosities" }
@@ -91,7 +98,7 @@
         { "t": "I’m " },
         { "t": "design-driven", "em": true },
         { "t": " and " },
-        { "t": "while(I’m\u00a0≠\u00a0designer)", "em": true },
+        { "t": "while(I’m\u00a0≠\u00a0designer)", "em": true, "note": "I built a skill that throws the ugliest real data at every screen: long Hindi names, thousand-row lists. then I go looking for what breaks." },
         { "t": " I know my way around design tools & can speak “creatively” with you." }
       ],
       "cta": { "label": "Things I’ve built", "href": "#work" }

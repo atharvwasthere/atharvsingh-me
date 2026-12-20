@@ -2,6 +2,7 @@
 import './hero.css';
 import Signature from '@/features/site/Signature.astro';
 import { mediaUrl } from '@/shared/media';
+import { glue } from '@/shared/glue';
 import type { Site } from '@/content/schema';
 
 interface Props {
@@ -69,24 +70,44 @@ const nav = [
             <div class="intro" data-for={p.id}>
               <p>
                 {p.text.map((seg) => {
-                  if (seg.note !== 'load') return seg.em ? <em>{seg.t}</em> : seg.t;
+                  if (!seg.note) return seg.em ? <em>{seg.t}</em> : seg.t;
+                  const load = seg.note === 'load';
                   return (
-                    <span class="sl">
+                    <span class:list={['sl', { 'sl-x': !load }]}>
                       <em>
-                        <button type="button" class="sl-b" aria-expanded="false" aria-describedby="sl-t">
-                          {seg.t}
-                        </button>
+                        {load ? (
+                          <button type="button" class="sl-b" aria-expanded="false" aria-describedby={`sl-t-${p.id}`}>
+                            {seg.t}
+                          </button>
+                        ) : (
+                          // a <button> lays out as one block, so a long segment couldn't wrap with the sentence
+                          <span class="sl-b" role="button" tabindex="0" aria-expanded="false" aria-describedby={`sl-t-${p.id}`}>
+                            {seg.t}
+                          </span>
+                        )}
                       </em>
                       <span class="sl-n">
                         <svg viewBox="0 0 46 34" aria-hidden="true">
                           <path d="M4 2 C 6 14, 12 24, 30 28 M30 28 l-8 -5 M30 28 l-7 4" />
                         </svg>
-                        <span class="sl-t" id="sl-t">
-                          this page took <b data-ms>…</b> ms to reach you
-                        </span>
-                        <a class="sl-how" href="/req/?live">
-                          how?
-                        </a>
+                        {load ? (
+                          <>
+                            <span class="sl-t" id={`sl-t-${p.id}`}>
+                              this page took <b data-ms>…</b> ms to reach you
+                            </span>
+                            <a class="sl-how" href="/req/?live">
+                              how?
+                            </a>
+                          </>
+                        ) : (
+                          <span class="sl-t" id={`sl-t-${p.id}`}>
+                            {glue(seg.note)
+                              .split(/(?<=[.?!]) /)
+                              .map((line) => (
+                                <span class="sl-s">{line}</span>
+                              ))}
+                          </span>
+                        )}
                       </span>
                     </span>
                   );

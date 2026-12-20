@@ -70,15 +70,15 @@ const menu = (hero: HTMLElement) => {
   });
 };
 
-const slowNote = (hero: HTMLElement) => {
-  const sl = $('.sl', hero);
-  const btn = $<HTMLButtonElement>('.sl-b', hero);
-  const ms = $('[data-ms]', hero);
-  const line = sl?.closest('p');
-  if (!sl || !line || !btn || !ms) return;
+// every pen note under a persona's segment; only the "slow" one carries the live timing and the request film
+const penNote = (sl: HTMLElement) => {
+  const btn = $('.sl-b', sl);
+  const ms = $('[data-ms]', sl);
+  const line = sl.closest('p');
+  if (!line || !btn) return;
   const fill = () => {
     const { total } = loadTimings();
-    if (total) ms.textContent = String(Math.round(total));
+    if (ms && total) ms.textContent = String(Math.round(total));
   };
   const set = (open: boolean) => {
     sl.classList.toggle('is-open', open);
@@ -94,9 +94,18 @@ const slowNote = (hero: HTMLElement) => {
   });
   sl.addEventListener('focusin', fill);
   btn.addEventListener('click', () => set(!sl.classList.contains('is-open')));
+  if (!(btn instanceof HTMLButtonElement))
+    btn.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      btn.click();
+    });
   line.addEventListener('pointerleave', unshut);
   sl.addEventListener('focusout', (e) => {
-    if (!sl.contains(e.relatedTarget as Node | null)) unshut();
+    if (sl.contains(e.relatedTarget as Node | null)) return;
+    // a text note covers the CTA on phones, so tabbing on closes it
+    if (!ms) set(false);
+    unshut();
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && (sl.matches('.is-open, :focus-within') || line.matches(':hover'))) set(false);
@@ -104,11 +113,11 @@ const slowNote = (hero: HTMLElement) => {
   document.addEventListener('click', (e) => {
     if (sl.classList.contains('is-open') && !sl.contains(e.target as Node)) set(false);
   });
-  requestFilm(sl, btn, ms, set);
+  if (ms) requestFilm(sl, btn, ms, set);
 };
 
 // "how?" plays the request film in a full-screen frame, fed this visit's timings; at its end the total flies home
-const requestFilm = (sl: HTMLElement, btn: HTMLButtonElement, ms: HTMLElement, set: (open: boolean) => void) => {
+const requestFilm = (sl: HTMLElement, btn: HTMLElement, ms: HTMLElement, set: (open: boolean) => void) => {
   const how = $<HTMLAnchorElement>('.sl-how', sl);
   const text = $('.sl-t', sl);
   if (!how || !text) return;
@@ -181,5 +190,5 @@ const requestFilm = (sl: HTMLElement, btn: HTMLButtonElement, ms: HTMLElement, s
 export const mount = (hero: HTMLElement) => {
   personas(hero);
   menu(hero);
-  slowNote(hero);
+  $$('.sl', hero).forEach(penNote);
 };

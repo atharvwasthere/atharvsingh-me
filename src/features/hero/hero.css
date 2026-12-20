@@ -103,10 +103,23 @@
 .sl-n svg{display:block;width:40px;height:30px;margin-left:-4px;overflow:visible}
 .sl-n path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:80;stroke-dashoffset:80;transition:stroke-dashoffset 160ms cubic-bezier(.23,1,.32,1) 700ms}
 .sl-t,.sl-how{display:block;width:max-content;opacity:0;transition:opacity 160ms cubic-bezier(.23,1,.32,1) 700ms}
-.sl-t{margin-top:-2px;padding:0 4px;border-radius:2px;background:rgba(247,242,232,.9)}
+/* no box: a paper halo round each letter keeps the pen legible where it crosses the drawing */
+.sl-t{margin-top:-2px;padding:0 4px;text-shadow:0 0 2px var(--paper),0 0 4px var(--paper),0 0 8px var(--paper)}
 .sl-t b{font-weight:400}
 .sl-how{visibility:hidden;pointer-events:auto;margin-top:2px;padding:6px 4px;color:var(--pen);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;transition:opacity 160ms cubic-bezier(.23,1,.32,1) 700ms,visibility 0s 860ms}
 .sl-how:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+/* a text note's segment can wrap, so its note hangs from the paragraph, not the word */
+.intro p{position:relative}
+.sl-x{position:static;white-space:normal}
+.sl-x .sl-n{left:0;width:max-content;max-width:min(26em,calc(100vw - 32px))}
+.sl-x .sl-t{width:auto;white-space:normal}
+/* one sentence per line, each split into even lines */
+.sl-s{display:block;text-wrap:balance}
+.intro:has(.sl-x) .cta{margin-top:128px}
+@media (min-width:901px){.sl-x .sl-n{left:50%;translate:-50% 0;text-align:center}.sl-x .sl-n svg{margin-inline:auto}}
+/* phone: no room to keep the note's space open, so the CTA steps aside while the note is out */
+@media (max-width:900px){.intro:has(.sl-x) .cta{margin-top:16px;transition:opacity 200ms cubic-bezier(.23,1,.32,1)}
+ .intro:has(.sl-x.is-open) .cta,.intro:has(.sl-x:not(.is-shut) :focus-visible) .cta{opacity:0;pointer-events:none}}
 .intro[data-for="anyone"] .cta{margin-top:clamp(64px,6vw,84px)}
 @media (hover:hover) and (pointer:fine){
  .intro p:hover>.sl:not(.is-shut) path{stroke-dashoffset:0;transition:stroke-dashoffset 320ms cubic-bezier(.23,1,.32,1)}
