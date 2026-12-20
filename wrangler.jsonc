@@ -1,6 +1,9 @@
 {
   "name": "atharvsingh-me",
   "compatibility_date": "2026-12-11",
-  // static assets only: no Worker script, so no request runs code
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+  // the Worker runs only for /e, the analytics beacon (worker/index.ts); every page is still a static asset
+  "main": "worker/index.ts",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page", "binding": "ASSETS", "run_worker_first": ["/e"] },
+  // events table: migrations/; read it with npm run stats
+  "d1_databases": [{ "binding": "DB", "database_name": "atharvsingh-me-events" }]
 }

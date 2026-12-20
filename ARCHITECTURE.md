@@ -282,7 +282,7 @@ Slot    = { photoId, x, y, w, h, objectPosition?, z?, lift? } | { island, x, y, 
 
 ## 8. Deployment and caching
 
-**Site: Cloudflare Workers static assets.** Cloudflare's docs recommend it over Pages for new static sites. The config is a `wrangler.jsonc` pointing at `dist/`, with no Worker script.
+**Site: Cloudflare Workers static assets.** Cloudflare's docs recommend it over Pages for new static sites. The config is a `wrangler.jsonc` pointing at `dist/`. A small Worker (`worker/index.ts`) runs only for `POST /e`, the analytics beacon from `src/shared/track.ts`: it writes one row per beacon to the D1 database `atharvsingh-me-events` (schema in `migrations/`, no IP, no cookies) and `npm run stats` prints the report. Every page is still served straight from assets.
 
 **Media: the R2 bucket on its custom domain.** A custom domain is required for R2 objects to be cached at the edge (docs).
 
