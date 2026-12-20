@@ -95,7 +95,9 @@ const parts = (seg: Site['personas'][number]['text'][number]) => {
             <div class="intro" data-for={p.id}>
               <p>
                 {p.text.map((seg) => {
-                  const txt = parts(seg).map((x) => (x.k ? <span class="k">{x.t}</span> : x.t));
+                  const txt = parts(seg).map((x) =>
+                    x.k ? <span class="k">{x.t}</span> : x.t.split('@').flatMap((s, i) => (i ? [<span class="at">@</span>, s] : [s])),
+                  );
                   if (!seg.note) return seg.em ? <em>{txt}</em> : txt;
                   const load = seg.note === 'load';
                   return (

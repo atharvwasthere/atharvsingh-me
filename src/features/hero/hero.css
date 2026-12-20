@@ -9,6 +9,8 @@
 /* key words: the accent darkened 18% so every persona clears 4.5:1 on the paper and on its own highlighter band
    (worst: finance on the band, 4.9:1). A 20% band swipes under them when the paragraph's pen note opens. */
 .hero{--h-key:color-mix(in oklab,var(--h-accent),#000 18%)}
+/* the @ in "Backend @ Powerplay" is set small so the words either side carry the line */
+.intro .at{font-size:.7em;vertical-align:.1em}
 .k{position:relative;isolation:isolate;white-space:nowrap;color:var(--h-key)}
 .k::before{content:"";position:absolute;z-index:-1;inset:.14em -.06em .04em;background:color-mix(in srgb,var(--h-accent) 20%,transparent);transform:scaleX(0);transform-origin:left;transition:transform 250ms cubic-bezier(.23,1,.32,1)}
 /* the band comes in with the paragraph's pen note: same hover, tap or focus, and leaves when the note is shut */
