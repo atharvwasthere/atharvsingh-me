@@ -5,6 +5,7 @@ import Seo from '@/features/seo/Seo.astro';
 import Footer, { type FooterPage } from '@/features/site/Footer.astro';
 import serif from '@/assets/fonts/GeistSerif-Variable.woff2?url';
 import sans from '@/assets/fonts/Satoshi-Variable.woff2?url';
+import { readFileSync } from 'node:fs';
 
 interface Props {
   title: string;
@@ -19,6 +20,9 @@ interface Props {
   footer: FooterPage | false;
 }
 const { bodyClass, skipTo = '#main', footer, ...seo } = Astro.props;
+// the away-tab favicon: the site's own icon at 40% opacity, read from the file so the two can't drift
+const favicon = readFileSync('public/favicon.svg', 'utf8').trim();
+const awayIcon = `data:image/svg+xml,${encodeURIComponent(favicon.replace(/^(<svg[^>]*>)/, '$1<g opacity=".4">').replace(/<\/svg>$/, '</g></svg>'))}`;
 ---
 
 <!doctype html>
@@ -39,17 +43,36 @@ const { bodyClass, skipTo = '#main', footer, ...seo } = Astro.props;
     <script>
       import '@/shared/islands';
     </script>
-    <!-- away title: the tab speaks while the page is hidden, and the page's own title comes back on return -->
-    <script is:inline>
-      (() => {
-        let title = document.title;
-        document.addEventListener('visibilitychange', () => {
-          if (document.hidden) {
-            title = document.title;
-            document.title = ' psst… you left mid-sentence';
-          } else document.title = title;
-        });
-      })();
+    <!-- away tab: while the page is hidden the tab cycles through lines (continuing across pages in one visit)
+         and the favicon fades; both come back on return -->
+    <script is:inline define:vars={{ awayIcon }}>
+      const LINES = ['hello?', 'still there?', 'anyone?', 'psst…', 'it’s quiet…', 'I’ll wait.'];
+      const link = document.querySelector('link[rel="icon"]');
+      const icon = link?.getAttribute('href');
+      let title = document.title;
+      let n = 0;
+      // leaving the page also fires "hidden"; pagehide comes first, so a page on its way out keeps its title
+      let leaving = false;
+      addEventListener('pagehide', () => (leaving = true));
+      addEventListener('pageshow', () => (leaving = false));
+      document.addEventListener('visibilitychange', () => {
+        if (leaving) return;
+        if (!document.hidden) {
+          document.title = title;
+          if (icon) link.setAttribute('href', icon);
+          return;
+        }
+        title = document.title;
+        try {
+          n = Number(sessionStorage.getItem('away-tab')) || 0;
+        } catch {}
+        document.title = LINES[n % LINES.length];
+        n = (n + 1) % LINES.length;
+        try {
+          sessionStorage.setItem('away-tab', String(n));
+        } catch {}
+        link?.setAttribute('href', awayIcon);
+      });
     </script>
   </body>
 </html>
