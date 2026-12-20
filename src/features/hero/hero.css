@@ -120,6 +120,8 @@
 
 /* r9 "slow": hovering anywhere on the line, focus or tap draws a pen note; leaving keeps it 700ms so the pointer can reach "how?" */
 :root{--pen:#2337C6}
+/* in the hero the pen writes in the persona's key colour, so the note reads with the words it explains */
+.hero{--pen:var(--h-key)}
 .sl{position:relative;white-space:nowrap}
 .sl-b{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;letter-spacing:inherit}
 .sl-b:focus-visible{outline:2px solid var(--pen);outline-offset:3px;border-radius:2px}
