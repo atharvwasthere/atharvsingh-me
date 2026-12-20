@@ -4,6 +4,8 @@
   // the Worker runs only for /e, the analytics beacon (worker/index.ts); every page is still a static asset
   "main": "worker/index.ts",
   // the Worker is the origin for both hostnames; Cloudflare keeps their DNS records and certificates
+  // with routes set, workers.dev turns off unless asked for; keep it as the preview address
+  "workers_dev": true,
   "routes": [
     { "pattern": "atharvsingh.me", "custom_domain": true },
     { "pattern": "www.atharvsingh.me", "custom_domain": true }
