@@ -6,7 +6,8 @@ import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const BINARY = /\.(png|jpe?g|gif|webp|avif|heic|heif|tiff?|bmp|ico|psd|raw|cr2|nef|dng|mp4|m4v|webm|mov|avi|mkv|ogv|3gp|mp3|m4a|ogg|opus|wav)$/i;
-const ALLOW = new Set(['public/favicon.svg']);
+// the two icons are drawn from favicon.svg at build time (src/pages/*.ts), never stored in git
+const ALLOW = new Set(['public/favicon.svg', 'dist/favicon.ico', 'dist/apple-touch-icon.png']);
 const buildDir = process.argv[2] ?? 'dist';
 
 const repoFiles = execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { encoding: 'utf8' })

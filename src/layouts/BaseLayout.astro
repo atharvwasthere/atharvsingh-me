@@ -27,6 +27,8 @@ const { bodyClass, skipTo = '#main', footer, ...seo } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
@@ -47,7 +49,7 @@ const { bodyClass, skipTo = '#main', footer, ...seo } = Astro.props;
     <script is:inline>
       (() => {
         const LINES = ['hello?', 'still there?', 'anyone?', 'psst…', 'it’s quiet…', 'I’ll wait.'];
-        const link = document.querySelector('link[rel="icon"]');
+        const link = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
         const icon = link.href;
         let title = document.title, n = 0, leaving = false, faded;
         // leaving the page also fires "hidden"; pagehide comes first, so a page on its way out keeps its title
