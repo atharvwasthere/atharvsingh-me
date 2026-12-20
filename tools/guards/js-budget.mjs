@@ -9,7 +9,8 @@ import { routeJs } from './route-js.mjs';
 const DIR = process.argv[2] ?? 'dist';
 // /projects: 5 KB plus the Hairline drawer, which loads on mount (ARCHITECTURE.md). /404: the same for the plug.
 // /req/: the request film's island, its bundled timeline and the loader.
-const BUDGETS = { '/': 15, '/work/': 5, '/working-with-me/': 5, '/projects/': 11, '/photos/': 15, '/404.html': 11, '/req/': 10 };
+// every page also carries ~1.6 KB from BaseLayout: the away tab (0.6) and the analytics beacon (1.0)
+const BUDGETS = { '/': 15, '/work/': 6.5, '/working-with-me/': 6.5, '/projects/': 12.5, '/photos/': 15, '/404.html': 11, '/req/': 10 };
 const assets = readdirSync(join(DIR, '_astro')).filter((f) => f.endsWith('.js'));
 const gz = (s) => gzipSync(s).length;
 const ON_CLICK = [];
