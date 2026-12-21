@@ -3,13 +3,10 @@
   "compatibility_date": "2026-12-11",
   // the Worker runs only for /e, the analytics beacon (worker/index.ts); every page is still a static asset
   "main": "worker/index.ts",
-  // the Worker is the origin for both hostnames; Cloudflare keeps their DNS records and certificates
   // with routes set, workers.dev turns off unless asked for; keep it as the preview address
   "workers_dev": true,
-  "routes": [
-    { "pattern": "atharvsingh.me", "custom_domain": true },
-    { "pattern": "www.atharvsingh.me", "custom_domain": true }
-  ],
+  // the Worker is the origin for the apex; www is a proxied placeholder record that a zone Redirect Rule sends here (301, same path)
+  "routes": [{ "pattern": "atharvsingh.me", "custom_domain": true }],
   "assets": { "directory": "./dist", "not_found_handling": "404-page", "binding": "ASSETS", "run_worker_first": ["/e"] },
   // events table: migrations/; read it with npm run stats
   "d1_databases": [{ "binding": "DB", "database_name": "atharvsingh-me-events", "database_id": "b7180f9d-a04c-4789-8c1a-8a59df3aaaf2" }]
