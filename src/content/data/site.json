@@ -6,6 +6,9 @@
     "home": "Bhopal",
     "role": "Backend & Applied AI Engineer",
     "employer": "Powerplay",
+    "employerUrl": "https://www.getpowerplay.in/",
+    "employerSameAs": ["https://www.linkedin.com/company/getpowerplay/", "https://twitter.com/Powerplay_app"],
+    "handle": "atharvwasthere",
     "since": "23 Jun 2026",
     "description": "Backend-first engineer who drifts toward product, incentives and how people actually use things."
   },
@@ -15,10 +18,11 @@
     "github": "https://github.com/atharvwasthere",
     "email": "singhatharv1919@gmail.com",
     "linkedin": "https://linkedin.com/in/atharvwasthere",
+    "x": "https://x.com/Atharvwasthere",
     "resume": "resume/atharv-singh-resume.pdf"
   },
   "blog": { "name": "Not a Blogger", "tagline": "I break systems so you don't have to." },
-  "knowsAbout": ["Go", "Python", "AWS", "GCP", "Backend systems"],
+  "knowsAbout": ["Distributed systems", "Backend systems", "LLM inference", "Go", "Python", "AWS (Lambda, SQS, S3)", "GCP (Vertex AI, Gemini)", "Caching", "ClickHouse", "Observability"],
   "alumniOf": "VIT",
   "interests": [
     { "label": "How things work under the hood", "note": "right now: how an LLM actually serves a token. KV cache, PagedAttention, from zero ML." },

@@ -15,9 +15,9 @@ const seoEntry = z.object({ title: z.string().min(1), description: z.string().mi
 export const siteSchema = z.object({
   person: z.object({
     name: z.string(), short: z.string(), city: z.string(), home: z.string(), role: z.string(),
-    employer: z.string(), since: z.string(), description: z.string(),
+    employer: z.string(), employerUrl: url, employerSameAs: z.array(url), handle: z.string(), since: z.string(), description: z.string(),
   }),
-  links: z.object({ site: url, blog: url, github: url, email: orTbc(z.email()), linkedin: orTbc(url), resume: orTbc(z.string().regex(/^resume\/[\w.-]+\.pdf$/)) }),
+  links: z.object({ site: url, blog: url, github: url, email: orTbc(z.email()), linkedin: orTbc(url), x: url, resume: orTbc(z.string().regex(/^resume\/[\w.-]+\.pdf$/)) }),
   blog: z.object({ name: z.string(), tagline: z.string() }),
   knowsAbout: z.array(z.string()),
   alumniOf: z.string(),
