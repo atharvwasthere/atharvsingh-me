@@ -1,0 +1,20 @@
+{
+  "home": {
+    "key": "og/home-6434594760.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Atharv Singh, Bangalore. Builds backend systems. Keeps asking why things are slow. A man in a blue shirt walks along an empty metro platform at night."
+  },
+  "work": {
+    "key": "og/work-6ef48bbcfe.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Atharv Singh, for recruiters: backend engineer at Powerplay. Distributed systems, infra, LLM inference. 75% lower API cost with a caching layer, about 3× faster bulk downloads, about 2 TB per download job, up from 10 GB. Atharv leaning at a bar."
+  },
+  "wwm": {
+    "key": "og/wwm-9db81ea9e3.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "“The game rewards the player who seeks no reward but the game itself.” What is it like to work with Atharv? A dusk sky over hills and trees."
+  }
+}

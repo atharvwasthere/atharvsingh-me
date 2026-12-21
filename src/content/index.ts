@@ -14,6 +14,7 @@ import githubCalendarJson from './data/github-calendar.json';
 import lightsJson from './data/lights.json';
 import photosDayJson from './data/photos-day.json';
 import registryJson from './photos/registry.json';
+import ogJson from './data/og.json';
 
 const load = <T extends z.ZodType>(name: string, schema: T, data: unknown): z.infer<T> => {
   const result = schema.safeParse(data);
@@ -36,6 +37,7 @@ export const githubCalendar = load('data/github-calendar.json', s.githubCalendar
 export const lights = load('data/lights.json', s.lightsSchema, lightsJson);
 export const photosDay = load('data/photos-day.json', s.photosDaySchema, photosDayJson);
 export const registry = load('photos/registry.json', s.registrySchema, registryJson);
+export const og = load('data/og.json', s.ogSchema, ogJson);
 
 const byId = new Map(registry.map((p) => [p.id, p]));
 if (byId.size !== registry.length) throw new Error('photos/registry.json has duplicate photo ids');

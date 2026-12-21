@@ -2,6 +2,8 @@
 import RequestFilm from '@/features/request-film/RequestFilm.astro';
 import serif from '@/assets/fonts/GeistSerif-Variable.woff2?url';
 import mono from '@/assets/fonts/GeistMono-subset.woff2?url';
+import { og } from '@/content';
+import { mediaUrl } from '@/shared/media';
 ---
 
 <!doctype html>
@@ -12,6 +14,13 @@ import mono from '@/assets/fonts/GeistMono-subset.woff2?url';
     <meta name="robots" content="noindex" />
     <meta name="description" content="What happened in the milliseconds this page took to reach you." />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:image" content={new URL(mediaUrl(og.home.key), Astro.site).href} />
+    <meta property="og:image:width" content={String(og.home.width)} />
+    <meta property="og:image:height" content={String(og.home.height)} />
+    <meta property="og:image:alt" content={og.home.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={mono} as="font" type="font/woff2" crossorigin />
     <title>How this page reached you — Atharv Singh</title>

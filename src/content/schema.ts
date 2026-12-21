@@ -184,6 +184,10 @@ export const photoSchema = z.object({
 });
 export const registrySchema = z.array(photoSchema);
 
+// share cards (og:image) on the media origin; the files sit in .media/og/ and on R2 under og/
+const shareCardSchema = z.object({ key: z.string(), width: z.number(), height: z.number(), alt: z.string() });
+export const ogSchema = z.object({ home: shareCardSchema, work: shareCardSchema, wwm: shareCardSchema });
+
 export type Site = z.infer<typeof siteSchema>;
 export type Work = z.infer<typeof workSchema>;
 export type HowIWork = z.infer<typeof howIWorkSchema>;
