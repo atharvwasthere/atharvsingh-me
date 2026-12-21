@@ -18,7 +18,7 @@
     "resume:upload": "npx -y wrangler@4 r2 object put portfolio-assets/resume/atharv-singh-resume.pdf --file .media/resume/atharv-singh-resume.pdf --content-type application/pdf --cache-control 'public, max-age=300' --remote",
     "stats": "node tools/stats.mjs",
     "seo": "node tools/guards/seo.mjs",
-    "deploy": "PUBLIC_MEDIA_BASE=https://cdn.atharvsingh.me astro build && npx -y wrangler@4 deploy"
+    "deploy": "PUBLIC_MEDIA_BASE=https://cdn.atharvsingh.me astro build && node tools/guards/seo.mjs && npx -y wrangler@4 deploy"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.5",

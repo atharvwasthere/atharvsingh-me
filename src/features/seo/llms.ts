@@ -8,6 +8,8 @@ const lines = (...parts: Array<string | false | undefined>) => parts.filter((p) 
 const { person } = site;
 const before = work.employers.filter((e) => e.name !== person.employer);
 const education = work.page.education;
+// /work tells the items in page.cases as drawn cases (#case-<key>) and lists the rest under their employer (#<key>)
+const workAnchor = (key: string) => (work.page.cases.includes(key) ? `case-${key}` : key);
 
 const pages = [
   { title: 'Home', path: '/', description: site.seo.home.description },
@@ -45,7 +47,7 @@ const employers = (detail: boolean) =>
       isTbc(e.pageRole) ? e.pageWhat : `${e.pageRole}. ${e.pageWhat}`,
       '',
       ...(detail
-        ? e.items.map((i) => `- [${i.title}](${url(`/work/#${i.key}`)})${i.metric ? ` (${i.metric})` : ''}: ${i.detail}`)
+        ? e.items.map((i) => `- [${i.title}](${url(`/work/#${workAnchor(i.key)}`)})${i.metric ? ` (${i.metric})` : ''}: ${i.detail}`)
         : [...e.homeBullets, ...(e.homeMore ?? [])].map((b) => `- ${b.text}`)),
       '',
     ]),
