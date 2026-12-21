@@ -6,10 +6,10 @@ const ORIGIN = site.links.site;
 export const PERSON_ID = `${ORIGIN}/#person`;
 const WEBSITE_ID = `${ORIGIN}/#website`;
 const LANG = 'en-IN';
-const CITY = 'Bangalore';
 const abs = (path: string) => new URL(path, `${ORIGIN}/`).href;
 
 const { person: me, links } = site;
+const CITY = me.city;
 const [givenName, ...rest] = me.name.split(' ');
 // the photo at the top of /work
 const portrait = photo('ddbf37fb');

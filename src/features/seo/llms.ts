@@ -14,6 +14,7 @@ const pages = [
   { title: 'Work, the 60-second version (for recruiters)', path: '/work/', description: site.seo.work.description },
   { title: site.seo.workingWithMe.title, path: '/working-with-me/', description: site.seo.workingWithMe.description },
   { title: 'Projects', path: '/projects/', description: site.seo.projects.description },
+  { title: 'Photos', path: '/photos/', description: site.seo.photos.description },
 ];
 
 const intro = () =>
@@ -22,7 +23,14 @@ const intro = () =>
     '',
     `> ${person.role} at ${person.employer}, ${person.city}. ${person.description}`,
     '',
-    `${person.name} is based in ${person.city}, from ${person.home}. ${person.role} at ${person.employer} since ${person.since}.${before.map((e) => ` Before that: ${e.role.toLowerCase()} at ${e.name}.`).join('')} Studied at ${education.school} (${education.years}). Works with ${site.knowsAbout.join(', ')}.`,
+    '## Facts',
+    '',
+    `- ${person.name} is a ${person.role} at ${person.employer}, since ${person.since}.`,
+    ...before.map((e) => `- Before ${person.employer}: ${isTbc(e.pageRole) ? e.role : e.pageRole} at ${e.name}.`),
+    `- He lives in ${person.city}, India, and is from ${person.home}.`,
+    `- He studied${isTbc(education.degree) ? '' : ` ${education.degree}`} at ${education.school} (${education.years}).`,
+    `- What he works on: ${site.knowsAbout.join(', ')}.`,
+    `- Read more: ${url('/')} (this site), ${site.links.blog} (his blog) and ${site.links.github} (his code).`,
   );
 
 const pageList = () => lines('## Pages', '', ...pages.map((p) => `- [${p.title}](${url(p.path)}): ${p.description}`));
@@ -123,9 +131,8 @@ export const llmsFullTxt = (): string =>
     '',
     '## Working with him',
     '',
-    howIWork.page.lede,
-    '',
-    ...howIWork.page.groups.flatMap((g) => g.questions.map((q) => `- [${q.q}](${url(`/working-with-me/#${q.id}`)})`)),
+    // the beliefs have no anchors of their own, so each links to the page
+    ...howIWork.ledger.rows.map((r) => `- [${r.stance}](${url('/working-with-me/')})`),
     '',
     writingList(),
     '',
