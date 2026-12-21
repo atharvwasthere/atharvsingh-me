@@ -10,7 +10,10 @@ const href = z.string().regex(/^(https?:\/\/|\/|#)/);
 const link = z.object({ label: z.string(), href });
 const photoId = z.string().min(1);
 
-const seoEntry = z.object({ title: z.string().min(1), description: z.string().min(50) });
+// 155 is about where search results cut a description off
+const seoEntry = z.object({ title: z.string().min(1), description: z.string().min(50).max(155) });
+const distinct = (key: 'title' | 'description') => (seo: Record<string, z.infer<typeof seoEntry>>) =>
+  new Set(Object.values(seo).map((e) => e[key])).size === Object.keys(seo).length;
 
 export const siteSchema = z.object({
   person: z.object({
@@ -34,7 +37,10 @@ export const siteSchema = z.object({
       .refine((s) => typeof s.key !== 'string' || s.t.includes(s.key), 'key must appear in t')),
     cta: z.object({ label: z.string(), href }),
   })).length(5),
-  seo: z.object({ home: seoEntry, work: seoEntry, workingWithMe: seoEntry, projects: seoEntry, photos: seoEntry, notFound: seoEntry }),
+  seo: z
+    .object({ home: seoEntry, work: seoEntry, workingWithMe: seoEntry, projects: seoEntry, photos: seoEntry, notFound: seoEntry })
+    .refine(distinct('title'), 'two routes share a title')
+    .refine(distinct('description'), 'two routes share a description'),
 });
 
 const workItem = z.object({

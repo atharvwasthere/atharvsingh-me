@@ -107,12 +107,12 @@
   ],
   "seo": {
     "home": {
-      "title": "Atharv Singh · Bangalore",
-      "description": "Atharv Singh, a backend-first engineer in Bangalore. Nights from his camera roll, where he has worked and what he does there, how he works, his writing, the films he goes back to, and a day in hours."
+      "title": "Atharv Singh · Backend & Applied AI Engineer in Bangalore",
+      "description": "Atharv Singh, a backend-first engineer in Bangalore: where he has worked and what he does there, how he works, his writing and nights from his camera roll."
     },
     "work": {
       "title": "Atharv Singh · Work, the 60-second version",
-      "description": "Atharv Singh, Backend & Applied AI Engineer at Powerplay in Bangalore; before that an internship at SurgeGrowth. Results with real numbers, experience, three engineering cases drawn step by step, projects, skills, education and contact."
+      "description": "Atharv Singh, Backend & Applied AI Engineer at Powerplay in Bangalore; before that an internship at SurgeGrowth. Results with real numbers and projects."
     },
     "workingWithMe": {
       "title": "What is it like to work with Atharv?",
@@ -120,7 +120,7 @@
     },
     "projects": {
       "title": "Atharv Singh · Projects",
-      "description": "What Atharv Singh has built on his own, the papers on his shelf, what he is learning about inference, how he uses his tools, and the projects that came before."
+      "description": "What Atharv Singh has built on his own, the papers on his shelf, what he is learning about inference, and the projects that came before."
     },
     "photos": {
       "title": "Atharv Singh · Photos",
