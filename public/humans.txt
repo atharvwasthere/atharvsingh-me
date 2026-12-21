@@ -1,0 +1,9 @@
+/* TEAM */
+Name: Atharv Singh
+Site: https://atharvsingh.me
+GitHub: https://github.com/atharvwasthere
+From: Bangalore, India
+
+/* SITE */
+Built with: Astro
+Hosted on: Cloudflare Workers

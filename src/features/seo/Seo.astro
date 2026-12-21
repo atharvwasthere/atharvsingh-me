@@ -51,5 +51,6 @@ const me = [links.github, ...(isTbc(links.linkedin) ? [] : [links.linkedin]), li
 <meta name="twitter:image:alt" content={card.alt} />
 <meta name="theme-color" content="#F4EFE6" />
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+<link rel="author" type="text/plain" href="/humans.txt" />
 {me.map((href) => <link rel="me" href={href} />)}
 <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
