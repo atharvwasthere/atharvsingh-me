@@ -1,4 +1,28 @@
+# Every search engine and AI crawler is welcome. A plain-text summary for language models: https://atharvsingh.me/llms.txt
 User-agent: *
 Allow: /
+Disallow: /req/
+Disallow: /dev/
+
+# Named too: some crawlers only read their own group, and naming them leaves no doubt.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: DuckDuckBot
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Meta-ExternalAgent
+User-agent: CCBot
+Allow: /
+Disallow: /req/
+Disallow: /dev/
 
 Sitemap: https://atharvsingh.me/sitemap-index.xml
