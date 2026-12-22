@@ -1,2 +1,14 @@
 # the resume lives on the media origin; old links to the site copy still land on it
 /atharv-singh-resume.pdf https://cdn.atharvsingh.me/resume/atharv-singh-resume.pdf 302
+
+# addresses the old portfolio's sitemap gave search engines
+/about / 301
+/background /work/ 301
+/value /working-with-me/ 301
+/contact /#contact 301
+/resume https://cdn.atharvsingh.me/resume/atharv-singh-resume.pdf 302
+/blogs https://blogs.atharvsingh.me/ 301
+/Blogs https://blogs.atharvsingh.me/ 301
+/projects /projects/ 301
+/project/* /projects/ 301
+/sitemap.xml /sitemap-index.xml 301
