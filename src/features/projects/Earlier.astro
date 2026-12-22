@@ -10,6 +10,6 @@ const { earlier } = Astro.props;
 <section class="wrap ep-wrap" aria-labelledby="ep-h">
   <h2 id="ep-h" class="pj-h2">Earlier projects</h2>
   <ul class="ep">
-    {earlier.map((e) => <li><b>{e.name}</b> <span>{e.what}</span> <a href={e.href}>{e.label}<span class="ext" aria-hidden="true">↗</span></a></li>)}
+    {earlier.map((e) => <li><b>{e.name}</b> <span>{e.what}</span>{e.href && <Fragment> <a href={e.href}>{e.label}<span class="ext" aria-hidden="true">↗</span></a></Fragment>}</li>)}
   </ul>
 </section>

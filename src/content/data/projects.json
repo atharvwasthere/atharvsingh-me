@@ -40,6 +40,6 @@
     { "name": "Signal", "what": "A C++17 chat system on Boost.Asio: a 4-byte length-prefixed protocol, multi-room routing, per-session queues, backpressure for slow readers.", "href": "https://github.com/atharvwasthere/signal", "label": "github.com/atharvwasthere/signal" },
     { "name": "TuneIt", "what": "A Node.js CLI for downloading YouTube videos and Google Drive files, with a queue, proxy and conversion support.", "href": "https://github.com/atharvwasthere/tuneit", "label": "github.com/atharvwasthere/tuneit" },
     { "name": "EveSpark", "what": "A full-stack campus events app: registration, discovery and administration in one place.", "href": "https://github.com/atharvwasthere/EveSpark", "label": "github.com/atharvwasthere/EveSpark" },
-    { "name": "OSTools", "what": "A C++ recreation of core OS ideas: memory management, process scheduling, pipelines, deadlock handling.", "href": "https://github.com/atharvwasthere/OS", "label": "github.com/atharvwasthere/OS" }
+    { "name": "OSTools", "what": "A C++ recreation of core OS ideas: memory management, process scheduling, pipelines, deadlock handling." }
   ]
 }

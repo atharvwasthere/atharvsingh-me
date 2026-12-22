@@ -101,7 +101,8 @@ export const projectsSchema = z.object({
     link: orTbc(link),
   })),
   buildsMore: z.string(), shelfLede: z.string(),
-  earlier: z.array(z.object({ name: z.string(), what: z.string(), href: url, label: z.string() })),
+  /** no href when the repo is private */
+  earlier: z.array(z.object({ name: z.string(), what: z.string(), href: url.optional(), label: z.string().optional() })),
 });
 
 export const writingSchema = z.object({

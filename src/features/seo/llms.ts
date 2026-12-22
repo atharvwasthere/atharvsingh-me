@@ -62,7 +62,7 @@ const builds = (detail: boolean) =>
       // facts that link elsewhere (people, other sites) stay on the page itself
       ...(detail ? b.facts.filter((f) => !f.link).map((f) => `  - ${f.text}`) : []),
     ]),
-    ...(detail ? ['', 'Earlier projects:', ...projects.earlier.map((p) => `- [${p.name}](${p.href}): ${p.what}`)] : []),
+    ...(detail ? ['', 'Earlier projects:', ...projects.earlier.map((p) => `- ${p.href ? `[${p.name}](${p.href})` : p.name}: ${p.what}`)] : []),
   );
 
 const writingList = () =>
