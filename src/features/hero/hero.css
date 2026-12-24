@@ -23,7 +23,6 @@
 /* desktop: a window a little taller than 16:9 still ends on the drawing, not a strip of page */
 @media (min-width:1200px){.hero-film{min-height:min(100svh,62.5vw)}}
 .hero-film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--h-pos,50% 50%)}
-@media (scripting:enabled){.hero-film img:not(.in){opacity:0}.hero-film img{transition:opacity 400ms cubic-bezier(.23,1,.32,1)}}
 .hero-ui{position:absolute;inset:0;z-index:2;pointer-events:none}
 .hero-ui>*{pointer-events:auto}
 /* --u is one font unit of the A drawing in px, so the name egg can be sized in the same units */
