@@ -1,5 +1,5 @@
-@font-face{font-family:'Satoshi';src:url(../assets/fonts/Satoshi-Variable.woff2) format('woff2');font-weight:300 900;font-display:optional}
-@font-face{font-family:'Satoshi';src:url(../assets/fonts/Satoshi-VariableItalic.woff2) format('woff2');font-weight:300 900;font-style:italic;font-display:optional}
+@font-face{font-family:'Satoshi';src:url(../assets/fonts/Satoshi-Variable.woff2) format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:'Satoshi';src:url(../assets/fonts/Satoshi-VariableItalic.woff2) format('woff2');font-weight:300 900;font-style:italic;font-display:swap}
 @font-face{font-family:'Geist Serif';src:url(../assets/fonts/GeistSerif-Variable.woff2) format('woff2');font-display:optional}
 @font-face{font-family:'Nanum Pen Script';src:url(../assets/fonts/NanumPenScript-latin.woff2) format('woff2');font-display:swap;font-weight:400}
 /* Refined (Round C). Shared by every route: tokens, reset, sub-page bar, footer, placeholders, controls.
