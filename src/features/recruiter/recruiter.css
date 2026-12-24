@@ -360,7 +360,6 @@
 @media (max-width:959px){.gh-scroll{direction:rtl}}
 .gh-grid{display:block;max-width:none;height:auto;direction:ltr;font:400 10px var(--sans);fill:var(--ink-3)}
 .gh-0{fill:#ECE4D6}.gh-1{fill:#EBC3B3}.gh-2{fill:#DD9177}.gh-3{fill:#C9603F}.gh-4{fill:#8E2E1B}
-.gh-f{fill:none;stroke:#ECE4D6}
 .gh-pn{left:0;top:0;padding:3px 8px 4px;border-radius:3px;background:var(--bright);box-shadow:0 0 0 1px var(--rule);line-height:1.05;text-align:center}
 .gh-pn.on{opacity:1;transform:translate(-50%,10px) rotate(-3deg);transition-duration:.2s}
 .gh-dot{display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:currentColor;vertical-align:middle}

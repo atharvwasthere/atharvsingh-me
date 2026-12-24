@@ -148,9 +148,9 @@ export const scheduleSchema = z.object({
   dayTypes: z.record(z.enum(['weekday', 'saturday', 'sunday']), z.object({ day: z.string(), label: z.string() })),
 });
 
-/** The GitHub contribution calendar for one year, as the GraphQL API returned it: [date, count] per day. */
+/** The last year of GitHub contributions, as the profile page counts them: [date, count] per day. */
 export const githubCalendarSchema = z.object({
-  login: z.string(), year: z.number().int(), fetchedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), total: z.number().int().nonnegative(),
+  login: z.string(), fetchedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), total: z.number().int().nonnegative(),
   days: z.array(z.tuple([z.string().regex(/^\d{4}-\d{2}-\d{2}$/), z.number().int().nonnegative()])).min(365),
 });
 
